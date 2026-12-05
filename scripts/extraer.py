@@ -90,9 +90,9 @@ COMILLAS = r"[\"'‘’“”«»]"
 PAT_EMPRESA = [
     re.compile(COMILLAS + r"([^\"'‘’“”«»]{2,40})" + COMILLAS),  # nombre entre comillas
     re.compile(r"empresa (?:de transportes? )?(?:y servicios )?((?:[A-ZÁÉÍÓÚÑ0-9][\wÁÉÍÓÚÑáéíóúñ\.]*\s?){1,4})"),
-    re.compile(r"(?:bus|buses|unidad|combi|custer|cúster|chofer|conductor|cobrador) de (?:la )?((?:El|La|Los|Las|Línea|Linea)\s[\wÁÉÍÓÚÑáéíóúñ0-9]+(?:\s[A-ZÁÉÍÓÚÑ0-9][\wáéíóúñ]*)?)"),
-    re.compile(r"\b((?:línea|linea|ruta)\s+[0-9]{1,4}[A-Z]?|(?:línea|linea)\s+[A-Z]{1,2})\b", re.I),
-    re.compile(r"(?:línea|linea) ([A-ZÁÉÍÓÚÑ][\wáéíóúñ]{3,}(?:\s[A-ZÁÉÍÓÚÑ][\wáéíóúñ]+)?)"),  # "línea Pesqueros"
+    re.compile(r"(?:bus|buses|unidad|combi|custer|cúster|chofer|conductor|cobrador) (?:de (?:la )?)?((?:El|La|Los|Las|Línea|Linea)\s[\wÁÉÍÓÚÑáéíóúñ0-9]+(?:\s[A-ZÁÉÍÓÚÑ0-9][\wáéíóúñ]*)?)"),
+    re.compile(r"\b((?:línea|linea|ruta)\s+[0-9]{1,4}[A-Z]?|(?:línea|linea)\s+(?-i:[A-Z]{1,2}))\b", re.I),
+    re.compile(r"(?:línea|linea) ((?:El |La |Los |Las )?[A-ZÁÉÍÓÚÑ][\wáéíóúñ]{3,}(?:\s[A-ZÁÉÍÓÚÑ][\wáéíóúñ]+)?)"),  # "línea Pesqueros"
     # "bus de Translima", "chofer de Etmosa": una palabra con mayúscula que no sea distrito
     re.compile(r"(?:bus|buses|ómnibus|omnibus|combi|cúster|custer|chofer|conductor|cobrador|unidad) de ([A-ZÁÉÍÓÚÑ][\wáéíóúñ]{3,}(?:\s(?:del?\s)?[A-ZÁÉÍÓÚÑ][\wáéíóúñ]+)?)"),
     re.compile(r"\b(?:la|de la)\s+([0-9]{1,3}[A-Z]?)\b"),  # "la 91", "de la 10E"
@@ -106,6 +106,12 @@ NO_EMPRESA = re.compile(r"^(lima|callao|el callao|la victoria|los olivos|la moli
                         r"pagaba|no pago|cupo|cupos|el|la|callao unido|los injertos|los malditos|"
                         r"los pulpos|la jauria|el monstruo|unidad|perla argentina|la perla argentina)$")
 
+
+# empresas de buses interprovinciales: no son transporte urbano (D-14); quedan en ataques.csv
+# con ambito=interprovincial, pero fuera del mapa y de las propuestas de ruta
+INTERPROVINCIAL = {"z buss", "peru bus", "hre express", "el dorado", "civa", "cruz del sur", "oltursa",
+                   "movil bus", "flores hermanos", "ittsa", "tepsa"}
+INTERPROV = re.compile(r"(interprovincial|agencia de viajes|terminal terrestre)")
 
 # nombres que la prensa escribe de varias formas (clave: sin espacios)
 SINONIMOS = {"zbuss": "z buss", "chino": "el chino", "chinos": "el chino", "etuchisa": "el chino",
@@ -121,7 +127,12 @@ def limpiar_empresa(s):
     n = norm(s)
     n = re.sub(r"^(empresa|linea)\s+", lambda m: m.group(0) if m.group(1) == "linea" else "", n)
     n = re.sub(r"\s+(s\.?a\.?c?\.?|sac|sa)$", "", n).strip()
+    n = re.sub(r"\.\s+(la|el|los|las)$", "", n)  # "JC. La víctima…" → "jc"
+    n = re.sub(r"^([0-9]{1,3}) ([a-z])$", r"linea \1\2", n)  # "empresa 10 E" → "linea 10e"
+    n = re.sub(r"^([a-z]{4,}) linea(?: [a-z0-9]{1,2})?$", r"\1", n)  # "etupsa linea a" → "etupsa"
     n = re.sub(r"^(?:la|de la|ruta|linea)\s+([0-9]{1,4}[a-z]?)$", r"linea \1", n)
+    if any(n == a for a, _ in ALIAS):  # "bus Los Olivos" es distrito, no empresa
+        return None
     n = re.sub(r"^(?:la|las|los)\s+(?=[a-z]{4,})", "", n) if not n.startswith(("la 5", "la 9")) else n
     if not n or n in VACIAS or NO_EMPRESA.match(n) or any(n == a for a, _ in ALIAS):
         return None
@@ -223,6 +234,8 @@ def agrupar(notas):
             titular=max(ns, key=lambda x: len(x["titulo"]))["titulo"],
             urls=" ".join(x["url"] for x in ns[:5]),
         ))
+        e, t = filas[-1]["empresa"], " ".join(norm(x["titulo"]) for x in ns)
+        filas[-1]["ambito"] = "interprovincial" if e in INTERPROVINCIAL or INTERPROV.search(t) else "urbano"
     return filas
 
 

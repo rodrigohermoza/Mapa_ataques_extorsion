@@ -98,3 +98,19 @@ Las teselas `basemaps.cartocdn.com` respondieron con "API KEY REQUIRED". Se camb
 
 1. En `peru_distrital_simple.geojson`, **Santa Anita y La Punta** no tienen geometría (y Mi Perú no existe: la fuente es anterior a 2014). Para esos dos, el centro se pide a Nominatim y "dentro del distrito" se aproxima como ≤3 km del centro; no se dibuja su límite.
 2. `make archivar` volvió a recibir 429 de Google tras 28 notas (pausa de 8 s). Se agregó `--primero-ataques` para que lo poco que se archive en cada corrida sea lo que sirve para ubicar ataques. Con solo ~60 textos archivados, la mayoría de los lugares sale del titular: 27 ataques con lugar, 262 solo con distrito, 53 sin ubicación. Cada `make diario` archivará unas 25 notas más y `ubicar.py` las aprovechará.
+
+## P-12 — Revisión de lugares y cruces (2026-12-05)
+**Fecha:** 2026-12-05
+
+1. **Google bloquea con muy pocas notas:** en `make diario`, el archivado recibió 429 tras solo 6 notas, porque la recolección había hecho antes ~40 consultas RSS. Los enlaces de Google Noticias están cifrados (`AU_yqL…`), así que hace falta Google para sacar el enlace real. Se agregó `make archivar-largo` (`--paciente`): ante un 429 espera 30 min, 1 h, 2 h, hasta 4 h, y sigue por hasta 12 h en segundo plano. El avance queda en `data/raw/archivo_texto.log`. No se debe correr `make diario` mientras siga activo: los dos escriben `archivo.jsonl`.
+2. **"Paradero de Comas"** se ubicaba en un paradero cualquiera de Comas. Ahora un lugar del tipo "X de <distrito>" se descarta.
+3. **Empresas mal extraídas:**
+   - "línea El Triángulo" daba "linea el";
+   - "empresa 10 E" daba "10 e" (ahora "linea 10e");
+   - "Etupsa Línea A" daba "etupsa linea" (ahora "etupsa");
+   - "JC. La víctima" daba "jc. la";
+   - "bus Los Olivos" daba "olivos" (ahora se descarta);
+   - "bus El Chino" no se detectaba.
+   Al corregirlas se unieron 4 notas que eran el mismo hecho: 360 → 356 hechos.
+4. **"Avenida Colonial" en el Callao:** Nominatim la ubica como Av. Óscar R. Benavides fuera del polígono del distrito Callao, así que el ataque del 2026-07-20 quedó en la Av. Argentina, que es la siguiente vía de la nota. Queda así, con error de ~1 km.
+5. **Translima, 17-18 nov:** tres hechos parecidos (explosivo en cúster en Los Olivos y SMP). No se unieron porque uno no tiene empresa y otro no tiene distrito. Puede ser un solo ataque; falta revisarlo a mano.

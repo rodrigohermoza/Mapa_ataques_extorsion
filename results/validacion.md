@@ -1,6 +1,6 @@
 # Validación contra el Ministerio Público
 
-Hechos en la base: **342** (todas las fechas).
+Hechos en la base: **356** (todas las fechas).
 
 ## Por periodo (comparable: ago-2024 a may-2026)
 
@@ -8,9 +8,9 @@ Hechos en la base: **342** (todas las fechas).
 |---|---|---|---|
 | 2024 (ago-dic) | 12 | 20 | 60% |
 | 2025 | 59 | 107 | 55% |
-| 2026 (ene-may) | 46 | 87 | 53% |
-| **Total** | **117** | **214** | **55%** |
-| Total sin mototaxis ni taxis | 117 | 164 | **71%** |
+| 2026 (ene-may) | 45 | 87 | 52% |
+| **Total** | **116** | **214** | **54%** |
+| Total sin mototaxis ni taxis | 116 | 164 | **71%** |
 
 Además hay 111 ataques sin víctimas en el periodo (el Ministerio Público no los incluye aquí).
 
@@ -18,7 +18,7 @@ Además hay 111 ataques sin víctimas en el periodo (el Ministerio Público no l
 
 | Zona | Base propia | Ministerio Público |
 |---|---|---|
-| Lima Norte | 36 | 70 |
+| Lima Norte | 35 | 70 |
 | Lima Sur | 29 | 44 |
 | Lima Este | 19 | 43 |
 | Lima Centro | 9 | 21 |
@@ -28,23 +28,23 @@ Además hay 111 ataques sin víctimas en el periodo (el Ministerio Público no l
 
 ## Calidad de la extracción
 
-- Con empresa/línea: 215 de 342 (63%)
-- Con distrito: 299 de 342
-- Con muerte mencionada: 108
-- Con código de ruta ATU: 176 de 215 con empresa (82%)
+- Con empresa/línea: 220 de 356 (62%)
+- Con distrito: 311 de 356
+- Con muerte mencionada: 117
+- Con código de ruta ATU: 183 de 220 con empresa (83%)
 
 ## Empresas / líneas con más ataques (todas las fechas)
 
 | Empresa / línea | Ataques | Distritos | Rutas ATU (cruce) |
 |---|---|---|---|
 | santa catalina | 9 | San Juan de Lurigancho, Villa El Salvador | 1057 1059 1108 |
-| el chino | 7 | Los Olivos, Puente Piedra, Villa El Salvador, Villa María del Triunfo | 1185 1239 |
+| el chino | 8 | Los Olivos, Puente Piedra, Villa El Salvador, Villa María del Triunfo | 1185 1239 |
+| translima | 8 | Carabayllo, Los Olivos, San Martín de Porres | 1011 1013 1031 1113 1159 1377 |
+| el rapido | 7 | Callao, Carabayllo, Cercado de Lima, Los Olivos, San Martín de Porres | 1021 1195 1237 1243 |
 | vipusa | 6 | Ancón, Puente Piedra, San Juan de Miraflores, Santa Anita, Villa El Salvador | 1131 1240 1468 |
-| el rapido | 6 | Callao, Carabayllo, Cercado de Lima, Los Olivos, San Martín de Porres | 1021 1195 1237 1243 |
 | rojitos | 6 | San Juan de Miraflores | 1388 |
 | linea 41 | 5 | Chorrillos, Villa El Salvador | 1041 1262 1341 1391 |
 | linea 73 | 5 | San Juan de Miraflores, Villa María del Triunfo | 1025 1111 1244 (familia) |
-| translima | 5 | Carabayllo, Los Olivos, San Martín de Porres | 1011 1013 1031 1113 1159 1377 |
 | z buss | 5 | Independencia, Los Olivos, San Martín de Porres | — |
 | el mandarino | 4 | Comas, San Juan de Lurigancho | — |
 | huascar | 4 | Lurín, San Juan de Lurigancho, San Martín de Porres | 1052 1058 |
@@ -62,8 +62,8 @@ Además hay 111 ataques sin víctimas en el periodo (el Ministerio Público no l
 | etupsa 73 | 3 | San Martín de Porres, Villa María del Triunfo | 1025 1111 1244 |
 | linea 22 | 2 | San Juan de Miraflores | 1272 1483 |
 | etcimosa | 2 | Chorrillos, San Juan de Miraflores | — |
+| chama | 2 | Lurín | 1090 1110 1123 |
 | linea t | 2 | Chorrillos | 1326 |
 | el tigrillo | 2 | San Juan de Lurigancho | 1287 |
 | emptonsa | 2 | Carabayllo | 1018 1130 |
 | huandoy | 2 | Carabayllo | 1462 |
-| linea 505 | 2 |  | 1278 1279 1477 |

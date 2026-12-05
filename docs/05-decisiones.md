@@ -108,3 +108,21 @@ Además: el GeoJSON simplificado y los datos públicos de la ATU van a git (`dat
 - **Distrito:** si no hay lugar, el ataque va al centro del distrito y en el mapa se dibuja como círculo agregado, nunca como punto exacto.
 - Caché de consultas en `data/processed/geocache.json` (va a git): cada lugar se consulta una vez.
 - En el mapa no se muestran titulares (pueden nombrar a víctimas); sí fecha, distrito, rol, empresa, lugar y enlaces a las notas.
+
+## D-13 — Rutas: acotar por distrito y proponer para ataques sin código
+**Fecha:** 2026-12-05 · **Estado:** decidido por el autor (pidió hacer los pendientes c y d)
+
+- **Acotar por distrito** (`cruce_rutas.py`): si un ataque tiene varias rutas candidatas (p. ej. "La 41" → 4 códigos) y un distrito, se quedan solo las rutas cuyo trazado entra en ese distrito, si alguna entra. Esto cambia el reparto 1/n de D-10 (57 ataques acotados el 2026-12-05). Se marca `+distrito` en `cruce_ruta` y se reescribe `ataques.csv` para que el mapa use lo mismo. Las rutas retiradas no tienen trazado, así que salen cuando otra candidata sí pasa por el distrito.
+- **Proponer rutas** (`proponer_rutas.py`) para ataques **sin** código. Se usan tres pistas, siempre dentro del distrito del ataque:
+  - las rutas a ≤300 m del lugar ubicado;
+  - las vías nombradas en la nota que aparecen en la ficha técnica de la ruta;
+  - el nombre de la empresa dentro de la razón social oficial.
+  Las pistas se cruzan entre sí. La confianza depende de cuántas rutas quedan: alta (≤2), media (3–5), baja (6–10). Con más de 10 rutas no se propone ninguna.
+- Las propuestas **no se cuentan** en el reparto ni en los rankings. Solo se muestran en el detalle del mapa ("Rutas posibles (propuesta…; no se cuenta)") y en `results/rutas_propuestas.md`, para revisarlas a mano.
+
+## D-14 — Buses interprovinciales fuera del mapa
+**Fecha:** 2026-12-05 · **Estado:** criterio de Claude a partir del objetivo (transporte urbano); el autor puede revertirlo
+
+- Los ataques a empresas interprovinciales (Z Buss, Perú Bus, HRE Express, El Dorado, Civa, Cruz del Sur…) y los titulares con "interprovincial", "agencia de viajes" o "terminal terrestre" se marcan con `ambito=interprovincial` en `ataques.csv` (12 hechos el 2026-12-05).
+- Se quedan en `ataques.csv` y en la validación frente al Ministerio Público. No aparecen en el mapa ni en las propuestas de ruta, porque no corresponden a rutas de la ATU.
+- La lista está en `INTERPROVINCIAL` (`scripts/extraer.py`).

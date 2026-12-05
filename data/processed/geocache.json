@@ -148,6 +148,23 @@
 "nombre": "Avenida Comandante Pérez Salmón, Condominio Villanova 2, Callao, Lima Metropolitana, Callao, 07011, Perú"
 }
 ],
+"Avenida Elmer Faucett, San Miguel, Lima, Perú": [
+{
+"lat": -12.0718588,
+"lon": -77.0989473,
+"nombre": "Avenida Elmer Faucett, Maranga 4, San Miguel, Lima, Lima Metropolitana, Lima, 15087, Perú"
+},
+{
+"lat": -12.0720238,
+"lon": -77.0989241,
+"nombre": "Avenida Elmer Faucett, Maranga 4, San Miguel, Lima, Lima Metropolitana, Lima, 15087, Perú"
+},
+{
+"lat": -12.0646302,
+"lon": -77.0973126,
+"nombre": "Avenida Elmer Faucett, Villalba, San Miguel, Lima, Lima Metropolitana, Lima, 06011, Perú"
+}
+],
 "Avenida Guardia Civil, Chorrillos, Lima, Perú": [
 {
 "lat": -12.1837469,
@@ -401,6 +418,23 @@
 ],
 "Urbanización La Capitana, Lurigancho-Chosica, Lima, Perú": [],
 "Óvalo Chepén, Lurín, Lima, Perú": [],
+"Óvalo Cocharcas, San Juan de Miraflores, Lima, Perú": [
+{
+"lat": -12.1924538,
+"lon": -76.9609909,
+"nombre": "Óvalo Cocharcas, José Carlos Mariátegui, San Juan de Miraflores, Lima, Lima Metropolitana, Lima, 15829, Perú"
+},
+{
+"lat": -12.1926435,
+"lon": -76.9611718,
+"nombre": "Óvalo Cocharcas, Villa El Salvador, Lima, Lima Metropolitana, Lima, 15829, Perú"
+},
+{
+"lat": -12.1926378,
+"lon": -76.9609817,
+"nombre": "Ovalo Cocharcas, Villa El Salvador, Lima, Lima Metropolitana, Lima, Perú"
+}
+],
 "Óvalo La Perla, La Perla, Lima, Perú": [
 {
 "lat": -12.0650644,

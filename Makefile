@@ -2,7 +2,7 @@
 PY = python3 -I
 PYV = .venv/bin/python -I  # venv del proyecto (pypdf)
 
-.PHONY: diario procesar historico archivar wayback ver
+.PHONY: diario procesar historico archivar archivar-largo wayback ver
 
 # Fines de semana: trae lo nuevo desde la última nota bajada y regenera todo (~20–60 s)
 diario:
@@ -20,6 +20,7 @@ procesar:
 	$(PY) scripts/validar.py > /dev/null
 	$(PY) scripts/cruce_rutas.py
 	$(PY) scripts/ubicar.py
+	$(PY) scripts/proponer_rutas.py
 	$(PY) scripts/mapa.py
 	@echo "Listo: ataques.csv, ataques_por_ruta.csv, results/validacion.md, results/rutas_atu.md y results/mapa.html"
 
@@ -30,6 +31,14 @@ historico:
 # Guarda enlace real + texto de cada nota nueva (~5 s por nota; textos solo en disco, D-09)
 archivar:
 	$(PY) scripts/archivar.py --reintentar --primero-ataques
+
+# Archivo largo sin vigilancia (P-11): ante un 429 espera 30 min, 1 h, 2 h, 4 h… y sigue, hasta 12 h.
+# Corre en segundo plano aunque se cierre la terminal; avance en data/raw/archivo_texto.log.
+# No correr make diario ni make archivar mientras siga (ver: pgrep -f archivar.py).
+archivar-largo:
+	nohup $(PY) scripts/archivar.py --reintentar --primero-ataques --paciente --horas 12 \
+		>> data/raw/archivo_texto.log 2>&1 &
+	@echo "Archivando en segundo plano; avance: tail -f data/raw/archivo_texto.log"
 
 # Copias en Internet Archive de lo archivado (~30-50 s por nota). Se puede cortar con Ctrl+C y retomar.
 wayback:

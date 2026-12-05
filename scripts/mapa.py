@@ -57,8 +57,14 @@ def main():
         rutas[f["properties"]["ruta"]]["lineas"] += f["geometry"]["coordinates"]
 
     real = enlaces_reales()
+    propuestas = {}  # D-13: rutas propuestas para ataques sin código (no cuentan en el reparto)
+    if (P / "rutas_propuestas.csv").exists():
+        propuestas = {r["id"]: (r["rutas_propuestas"].split(), r["confianza"])
+                      for r in leer("rutas_propuestas.csv") if r["rutas_propuestas"]}
     ataques = []
     for a in leer("ataques_ubicados.csv"):
+        if a.get("ambito") == "interprovincial":
+            continue  # D-14: el mapa es del transporte urbano
         urls = a["urls"].split()
         ataques.append({
             "f": a["fecha"], "d": a["distrito"], "p": a["precision"],
@@ -66,6 +72,8 @@ def main():
             "l": a["lugar"], "c": [c for c in a["codigos_ruta"].split() if c in rutas],
             "m": a["hubo_muerte"] == "True", "r": a["roles"].replace(";", ", "), "e": a["empresa"],
             "u": [real.get(u, u) for u in urls[:3]]})
+        if a["id"] in propuestas:
+            ataques[-1]["pr"], ataques[-1]["pc"] = propuestas[a["id"]]
     ataques.sort(key=lambda a: a["f"])
     distritos = json.loads((P / "distritos_lima.geojson").read_text(encoding="utf-8"))
     meta = dict(generado=datetime.date.today().isoformat())
@@ -391,7 +399,8 @@ function mostrarAtaques(titulo, lista) {
     const enl = a.u.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">nota ${i + 1}</a>`).join(" · ");
     return `<li><b>${esc(a.f)}</b>${a.m ? " · con muerte" : ""}${a.r ? ` · ${esc(a.r)}` : ""}` +
       `${a.e ? `<br>Empresa en la noticia: ${esc(a.e)}` : ""}${a.l ? `<br>Lugar: ${esc(a.l)} (aprox.)` : ""}` +
-      `${a.c.length ? `<br>Rutas candidatas: ${a.c.join(", ")}` : ""}<br>${enl}</li>`;
+      `${a.c.length ? `<br>Rutas candidatas: ${a.c.join(", ")}` : ""}` +
+      `${a.pr ? `<br>Rutas posibles (propuesta, confianza ${esc(a.pc)}; no se cuenta): ${a.pr.join(", ")}` : ""}<br>${enl}</li>`;
   }).join("");
   detalle(`<b>${esc(titulo)}</b><ul>${items}</ul>`);
 }

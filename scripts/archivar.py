@@ -34,6 +34,7 @@ PARAMS = json.loads((RAIZ / "params.json").read_text(encoding="utf-8"))
 PAUSA = PARAMS.get("pausa_segundos", 1.5)
 PAUSA_WAYBACK = PARAMS.get("pausa_wayback_segundos", 6)
 PAUSA_GOOGLE = PARAMS.get("pausa_google_segundos", 8)  # más rápido → Google bloquea (429) tras ~30 notas
+ESPERA_INICIAL, ESPERA_MAX = 30 * 60, 4 * 3600  # --paciente: espera tras un 429 (se duplica)
 UA = "Mozilla/5.0 (Macintosh) mapa-crimen/0.1"
 MAX_HTML = 5_000_000  # no leer páginas de más de 5 MB
 
@@ -194,6 +195,9 @@ def main():
     ap.add_argument("--reintentar", action="store_true", help="volver a intentar el texto de las que fallaron")
     ap.add_argument("--primero-ataques", action="store_true",
                     help="archivar primero las notas de data/processed/ataques.csv (sirven para ubicar los ataques)")
+    ap.add_argument("--paciente", action="store_true",
+                    help="ante un 429 de Google, esperar (30 min, luego el doble, hasta 4 h) y seguir, en vez de parar")
+    ap.add_argument("--horas", type=float, default=12, help="con --paciente: tiempo máximo total de la corrida")
     a = ap.parse_args()
     hechos = cargar_estado()
     notas = [json.loads(l) for l in NOTICIAS.open(encoding="utf-8")]
@@ -216,17 +220,31 @@ def main():
     print(f"{len(pendientes)} notas por {'copiar en Wayback' if a.wayback else 'archivar'} "
           f"({len(hechos)} en el registro)")
     t0 = time.time()
-    for i, n in enumerate(pendientes, 1):
+    espera, seguidas = ESPERA_INICIAL, 0
+    i = 0
+    while i < len(pendientes):
+        n = pendientes[i]
+        i += 1
         if a.wayback:
             e = hechos[n["guid"]]
             e["wayback"], e["wayback_estado"] = wayback(e["url_real"])
         else:
             try:
                 e = archivar_texto(n, hechos)
+                seguidas += 1
             except Bloqueo:
-                print(f"Google limitó las consultas (429) en la nota {i}. Se detiene; lo pendiente se "
-                      "retoma en la próxima corrida (esperar unas horas).")
-                break
+                quedan = a.horas * 3600 - (time.time() - t0)
+                if not a.paciente or quedan < espera:
+                    print(f"Google limitó las consultas (429) en la nota {i}. Se detiene; lo pendiente se "
+                          "retoma en la próxima corrida (esperar unas horas).")
+                    break
+                print(f"{time.strftime('%H:%M')} 429 tras {seguidas} notas seguidas; espero {espera // 60} min",
+                      flush=True)
+                time.sleep(espera)
+                espera, seguidas = min(espera * 2, ESPERA_MAX), 0
+                i -= 1  # reintentar la misma nota
+                continue
+            espera = ESPERA_INICIAL
         hechos[n["guid"]] = e
         guardar_estado(hechos)  # se guarda tras cada nota: se puede cortar con Ctrl+C sin perder nada
         print(f"[{i}/{len(pendientes)}] {n['medio'][:18]:18} texto={e['texto']:<15} {e['chars']:>6} car. "

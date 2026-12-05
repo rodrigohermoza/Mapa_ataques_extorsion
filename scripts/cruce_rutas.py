@@ -19,6 +19,10 @@ import collections
 import csv
 import json
 import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import ubicar  # noqa: E402  (polígonos de distritos)
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 P = RAIZ / "data" / "processed"
@@ -61,6 +65,25 @@ def main():
             "distrito_fin": (o or {}).get("distrito_fin", ""),
             "ataques_ponderados": 0.0, "ataques_posibles": 0, "ataques_seguros": 0,
             "muertes_ponderadas": 0.0}
+
+    # ---- desambiguar por distrito (D-13) ----
+    # Si un ataque tiene varias rutas candidatas y un distrito, se quedan solo las que pasan por ese
+    # distrito (si alguna pasa). Se reescribe ataques.csv para que ubicar.py y mapa.py usen lo mismo.
+    lineas = collections.defaultdict(list)
+    for f in geo["features"]:
+        lineas[f["properties"]["ruta"]].extend(f["geometry"]["coordinates"])
+    por_distrito = ubicar.rutas_por_distrito(lineas)
+    acotados = 0
+    for a in ataques:
+        cods = a["codigos_ruta"].split()
+        d = ubicar.norm(a["distrito"])
+        d = ubicar.ALIAS.get(d, d)
+        if len(cods) > 1 and d in por_distrito and "+distrito" not in a["cruce_ruta"]:
+            dentro = [c for c in cods if c in por_distrito[d]]
+            if dentro and len(dentro) < len(cods):
+                a["codigos_ruta"], a["cruce_ruta"] = " ".join(dentro), a["cruce_ruta"] + "+distrito"
+                acotados += 1
+    escribir("ataques.csv", ataques)
 
     # ---- reparto de ataques ----
     empresas = collections.defaultdict(lambda: {"ataques_ponderados": 0.0, "ataques_posibles": 0,
@@ -139,6 +162,7 @@ def main():
          f"| Rutas con ida y vuelta | {sum(v == 2 for v in sentidos.values())} de {len(sentidos)} |",
          f"| Coordenadas dentro de Lima y Callao | {'sí' if en_lima else 'NO'} "
          f"(lat {min(lat):.3f} a {max(lat):.3f}, lon {min(lon):.3f} a {max(lon):.3f}) |",
+         f"| Ataques con rutas candidatas acotadas al distrito del ataque (D-13) | {acotados} |",
          f"| Longitud del trazado vs. campo LONGITUD (±5 %) | {len(oficiales) - len(km_dif)} de {len(oficiales)} coinciden |",
          f"| Código antiguo distinto entre Plan 2024 y shapefile | {len(ant_dif)} {' '.join(ant_dif[:10])} |",
          f"| Catálogo unificado | {len(filas)} rutas: {est['vigente']} vigentes, {est['nueva']} nuevas, "
@@ -165,7 +189,8 @@ def main():
         L.append(f"| {e['empresa'][:60]} | {e['ruc']} | {e['rutas_vigentes']} | "
                  f"{e['ataques_ponderados']:.2f} | {e['ataques_posibles']} |")
     REPORTE.write_text("\n".join(L) + "\n", encoding="utf-8")
-    print(f"{len(filas)} rutas, {len(filas_e)} empresas con ataques → results/rutas_atu.md")
+    print(f"{len(filas)} rutas, {len(filas_e)} empresas con ataques; {acotados} ataques acotados por distrito "
+          "→ results/rutas_atu.md")
 
 
 if __name__ == "__main__":

@@ -118,6 +118,27 @@ def dist_a_ruta(lon, lat, lineas):
     return mejor
 
 
+def rutas_por_distrito(rutas):
+    """{distrito normalizado: rutas cuyo trazado entra en él}. rutas = {código: [líneas]}.
+    Solo distritos de Lima y Callao con polígono (Santa Anita y La Punta no tienen, P-11)."""
+    geo = json.loads(LIMITES.read_text(encoding="utf-8"))
+    polis = {norm(f["properties"]["NOMBDIST"]): f["geometry"] for f in geo["features"]
+             if f["properties"]["NOMBPROV"] in ("LIMA", "CALLAO") and f["geometry"]}
+    cajas = {}
+    for k, g in polis.items():
+        xs = [x for poly in anillos(g) for x, _ in poly[0]]
+        ys = [y for poly in anillos(g) for _, y in poly[0]]
+        cajas[k] = (min(xs), min(ys), max(xs), max(ys))
+    out = {k: set() for k in polis}
+    for cod, lineas in rutas.items():
+        for linea in lineas:
+            for x, y in linea[::3]:  # cada 3 vértices basta (trazado simplificado a ~5 m)
+                for k, (x1, y1, x2, y2) in cajas.items():
+                    if cod not in out[k] and x1 <= x <= x2 and y1 <= y <= y2 and dentro(x, y, polis[k]):
+                        out[k].add(cod)
+    return out
+
+
 # ---------- textos ----------
 def lugares(texto):
     """Vías o lugares nombrados en el texto, en orden de aparición, sin repetir."""
@@ -223,7 +244,7 @@ def main():
         fila = {"id": a["id"], "fecha": a["fecha"], "distrito": a["distrito"], "lat": "", "lon": "",
                 "precision": "", "lugar": "", "dist_ruta_m": "", "codigos_ruta": a["codigos_ruta"],
                 "empresa": a["empresa"], "roles": a["roles"], "hubo_muerte": a["hubo_muerte"],
-                "n_notas": a["n_notas"], "urls": a["urls"]}
+                "n_notas": a["n_notas"], "urls": a["urls"], "ambito": a.get("ambito", "urbano")}
         ts, con_texto = textos(a["urls"].split())
         n_texto += con_texto > 0
         if d in centros:
@@ -231,6 +252,9 @@ def main():
             fila["precision"] = "distrito"
             nom_d = NOMBRE_MAPA.get(d, a["distrito"])
             for lugar in lugares(" \n".join(ts))[:4]:
+                resto = re.sub(r"^(?:de|del)\s+", "", lugar.split(" ", 1)[1]) if " de" in lugar else ""
+                if ALIAS.get(norm(resto), norm(resto)) in distritos:
+                    continue  # "paradero de Comas" no dice dónde: es solo el distrito
                 res = geocodificar(f"{lugar}, {nom_d}, Lima, Perú", cache, estado) or []
                 ok = [r for r in res if en_distrito(r["lon"], r["lat"], d)]
                 cods = [c for c in a["codigos_ruta"].split() if c in rutas]

@@ -130,3 +130,23 @@
 - `scripts/ubicar.py`: extrae lugares del titular y del texto, consulta Nominatim (48 consultas, caché en `geocache.json`), acepta solo dentro del distrito y cerca de la ruta (D-12). Resultado: 27 con lugar, 262 solo distrito, 53 sin ubicar. Una avenida ubicada a 17 km de su ruta se descartó con la regla de ≤1 km.
 - `scripts/mapa.py` rehecho: puntos (relleno = con muerte), círculos por distrito, rutas recalculadas para el periodo, histograma mensual arrastrable, botones por año, ▶ avance, tablas de distritos/rutas/empresas del periodo, detalle con enlaces a las notas (sin titulares). Probado en el navegador integrado: escritorio, celular, claro y oscuro.
 - Sin agentes. Descargas: solo los límites (1.9 MB), aprobadas.
+
+## 2026-12-05 · Sesión 7: pendientes a, b, c y d
+- **(a) `make diario`** (5 min): 174 notas nuevas (1 902 → 2 076) y 18 hechos nuevos (342 → 360) entre el 8-nov y el 5-dic. Algunos:
+  - Línea A2 (SJM);
+  - Chama (Lurín);
+  - tres a Translima con explosivo;
+  - El Chino (VMT);
+  - un suboficial asesinado mientras resguardaba a El Rápido (SMP);
+  - La Bala (Rímac).
+  Google cortó el archivado tras 6 notas.
+- **(b) Archivado:** los enlaces de Google Noticias están cifrados, así que no hay atajo. Nuevo `make archivar-largo` (`archivar.py --paciente`): en segundo plano, ante un 429 espera 30 min → 4 h y sigue, hasta 12 h. Lanzado hoy a las 11:13. Log en `data/raw/archivo_texto.log`.
+- **(c) Rutas para ataques sin código:** `scripts/proponer_rutas.py` cruza tres pistas (punto ubicado, vías de la nota en las fichas de la ATU, razón social oficial) con el distrito. De 161 ataques sin código, 10 tienen propuesta (3 alta, 1 media, 6 baja). No se cuentan (D-13); se ven en el detalle del mapa y en `results/rutas_propuestas.md`.
+- **(d) Revisión:**
+  - las rutas candidatas se acotan al distrito del ataque: 57 ataques quedaron con menos rutas (D-13);
+  - empresas mal extraídas corregidas, con lo que 360 → 356 hechos;
+  - descartado "paradero de Comas";
+  - 12 hechos interprovinciales (Z Buss, Civa, Cruz del Sur…) marcados y fuera del mapa (D-14);
+  - detalle en P-12.
+- Resultado: 356 hechos, 344 urbanos en el mapa (26 con lugar, 265 por distrito).
+- Probado en el navegador integrado (sin errores en la consola). Sin agentes. Nada instalado ni descargado.

@@ -19,7 +19,7 @@ Recopilar los ataques (balaceras, explosivos, asesinatos) contra cobradores, cho
 | `docs/` | Cuaderno del proyecto. Índice en `docs/README.md`. |
 | `BITACORA.md` | Log por sesión: qué se hizo y cómo retomar. |
 | `params.json` | Consultas a Google Noticias y pausa entre peticiones. Cambiar aquí, no en el código. |
-| `Makefile` | `make diario` (lo corre el autor los fines de semana; retoma desde la última nota, archiva el texto de las nuevas y procesa, ~1–5 min), `make procesar`, `make historico` (~70 min). |
+| `Makefile` | `make diario` (lo corre el autor los fines de semana; retoma desde la última nota, archiva el texto de las nuevas y procesa, ~1–5 min), `make procesar`, `make historico` (~70 min), `make archivar-largo` (archiva en segundo plano esperando los bloqueos de Google, hasta 12 h; P-12). |
 | `scripts/recolectar.py` | Google Noticias RSS → `data/raw/noticias.jsonl` (solo se agregan notas nuevas, nunca se borra). Usa `curl` (P-05). |
 | `scripts/archivar.py` | Para que las notas no se pierdan: enlace real del medio + texto → `data/raw/articulos/` (**solo en disco**, fuera de git por derechos de autor) y copia en Internet Archive. Registro en `data/raw/archivo.jsonl` (sí va a git). `make archivar`, `make wayback` (D-09). |
 | `scripts/extraer.py` | Titulares → filtro → distrito, empresa, rol, víctimas → agrupa notas del mismo hecho → `data/processed/ataques.csv` y `notas_clasificadas.csv`. Sin IA. |
@@ -28,8 +28,9 @@ Recopilar los ataques (balaceras, explosivos, asesinatos) contra cobradores, cho
 | `scripts/rutas_atu.py` | Tabla oficial de 462 rutas del Plan Regulador (código antiguo ↔ nuevo ↔ empresa) + sobrenombres del blog → `data/processed/rutas_atu.csv`. |
 | `scripts/trazados_atu.py` | Shapefile de la ATU (UTM 18S, northing negativo) → `data/processed/rutas_trazados.geojson` (lat/lon, simplificado a ~5 m, 2.5 MB) y `rutas_oficiales.csv` (445 rutas con RUC). Python estándar. |
 | `scripts/fichas_atu.py` | 445 fichas técnicas PDF → `data/processed/fichas_atu.csv` (vías del itinerario). Usa pypdf. |
-| `scripts/cruce_rutas.py` | Catálogo unificado (494 rutas: vigentes, nuevas, retiradas) + reparto de ataques (D-10) → `ataques_por_ruta.csv`, `ataques_por_empresa.csv` y `results/rutas_atu.md`. |
+| `scripts/cruce_rutas.py` | Catálogo unificado (494 rutas: vigentes, nuevas, retiradas), candidatas acotadas al distrito del ataque (D-13) + reparto de ataques (D-10) → `ataques_por_ruta.csv`, `ataques_por_empresa.csv` y `results/rutas_atu.md`. |
 | `scripts/ubicar.py` | Ubica cada ataque (D-12): lugar (avenida, paradero…) del titular o del texto archivado → Nominatim/OpenStreetMap, aceptado solo si cae dentro del distrito (y a ≤1 km de su ruta, si la tiene); si no, centro del distrito. Caché en `data/processed/geocache.json`. → `ataques_ubicados.csv`, `distritos_lima.geojson`. |
+| `scripts/proponer_rutas.py` | Rutas posibles para ataques sin código (D-13): punto ubicado, vías de la nota en `fichas_atu.csv` y razón social, dentro del distrito → `rutas_propuestas.csv` y `results/rutas_propuestas.md`. No se cuentan en el reparto. |
 | `scripts/mapa.py` | Mapa de ataques (puntos con lugar + círculos por distrito) y rutas coloreadas por ataques (D-10), con filtro por mes/año y ▶ avance → `results/mapa.html`: un solo HTML con los datos dentro (2.5 MB). Verlo con `make ver` → http://127.0.0.1:8765/mapa.html. Usa Leaflet 1.9.4 (unpkg) y OpenStreetMap en gris al verlo. **Publicado en https://rodrigohermoza.github.io/Mapa_ataques_extorsion/** (GitHub Pages; `.github/workflows/pages.yml` lo vuelve a publicar en cada push que cambie el mapa). |
 | `data/raw/atu/` | Respuesta de la ATU del 24-nov-2026 (10 MB): shapefile y fichas en sus ZIP originales, y la relación de rutas en CSV. La carta y el memorando quedan en `data/ATU/` (fuera de git). |
 | `solicitudes/` | Borradores de solicitudes de acceso a la información (Ley 27806). El autor las envía; aquí se anota el seguimiento. |
