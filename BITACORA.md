@@ -157,3 +157,5 @@
 - Tabla por año: 2024 (ago–dic) 28; 2025 113; 2026 (hasta el 5-dic) 203. En los mismos meses (ene–nov), 105 → 200 (+90 %) y, con muerte, 34 → 73. Ojo: puede influir la cobertura de la prensa.
 - Arreglo: un solo lienzo para distritos, rutas y puntos; antes, el lienzo de arriba no dejaba tocar los de abajo. Los distritos llevan el nombre con tildes de la prensa ("Rímac", "San Juan de Lurigancho").
 - Probado en el navegador integrado: escritorio y celular, modo claro y oscuro, sin errores en la consola. Sin agentes ni descargas.
+- Le llegó al autor un correo de GitHub por un fallo de publicación: error pasajero de Pages (P-13). Se relanzó con `gh run rerun` y salió bien; el mapa publicado ya tiene lo nuevo.
+- Cierre: el archivado largo (`make archivar-largo`, PID 45089) sigue en segundo plano desde las 11:13; terminará solo, a más tardar ~23:13. Cómo retomar: `docs/00-retomar.md`.

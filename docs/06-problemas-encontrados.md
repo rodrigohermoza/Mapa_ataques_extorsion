@@ -114,3 +114,8 @@ Las teselas `basemaps.cartocdn.com` respondieron con "API KEY REQUIRED". Se camb
    Al corregirlas se unieron 4 notas que eran el mismo hecho: 360 → 356 hechos.
 4. **"Avenida Colonial" en el Callao:** Nominatim la ubica como Av. Óscar R. Benavides fuera del polígono del distrito Callao, así que el ataque del 2026-07-20 quedó en la Av. Argentina, que es la siguiente vía de la nota. Queda así, con error de ~1 km.
 5. **Translima, 17-18 nov:** tres hechos parecidos (explosivo en cúster en Los Olivos y SMP). No se unieron porque uno no tiene empresa y otro no tiene distrito. Puede ser un solo ataque; falta revisarlo a mano.
+
+## P-13 — La publicación en GitHub Pages falló una vez
+**Fecha:** 2026-12-05
+
+GitHub envió un correo porque el flujo "Publicar mapa" falló en el paso `deploy-pages`, con el mensaje "Deployment failed, try again later". Fue un error pasajero de GitHub, no del código. Se arregló relanzando el flujo: `gh run rerun <id>`, o "Re-run jobs" en la pestaña Actions. Para ver el error: `gh run list --limit 3` y `gh run view <id> --log-failed`.

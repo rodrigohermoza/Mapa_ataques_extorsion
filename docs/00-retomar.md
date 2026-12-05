@@ -30,6 +30,7 @@ Base automática de ataques al transporte de Lima y Callao armada desde Google N
 - `make procesar` (~20 s + consultas nuevas a Nominatim) = lineas → rutas_atu → trazados_atu → fichas_atu → extraer → validar → cruce_rutas → ubicar → mapa. `make diario` = recolectar + procesar.
 
 ## Próximos pasos
+- Si GitHub avisa por correo que falló "Publicar mapa": suele ser un error pasajero de Pages; relanzar con `gh run rerun <id>` (P-13).
 - **Archivado largo en curso** (lanzado el 2026-12-05 a las 11:13, hasta 12 h): `tail data/raw/archivo_texto.log`. Mientras siga (`pgrep -f archivar.py`), no correr `make diario`. Al terminar, correr `make procesar`: `ubicar.py` y `proponer_rutas.py` aprovecharán los textos nuevos. Luego hacer commit de `data/raw/archivo.jsonl`, `geocache.json` y el mapa.
 1. Revisar `results/rutas_propuestas.md`; las de confianza alta se podrían pasar a `codigos_ruta`.
 2. Ver si los tres ataques a Translima del 17 y 18 de noviembre son uno solo (P-12).
