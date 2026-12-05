@@ -289,7 +289,10 @@ def main():
         w = csv.DictWriter(f, fieldnames=list(filas[0]))
         w.writeheader()
         w.writerows(filas)
-    feats = [{"type": "Feature", "properties": {"distrito": NOMBRE_MAPA.get(k, f["properties"]["NOMBDIST"].title()),
+    def titulo(t):  # "SAN JUAN DE LURIGANCHO" → "San Juan de Lurigancho"
+        return " ".join(w.lower() if i and w.lower() in ("de", "del", "la", "las", "los") else w.capitalize()
+                        for i, w in enumerate(t.split()))
+    feats = [{"type": "Feature", "properties": {"distrito": NOMBRE_MAPA.get(k, titulo(f["properties"]["NOMBDIST"])),
                                                 "clave": k, "centro": centros[k]},
               "geometry": f["geometry"]} for k, f in sorted(distritos.items()) if k in centros]
     (P / "distritos_lima.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": feats},

@@ -126,3 +126,16 @@ Además: el GeoJSON simplificado y los datos públicos de la ATU van a git (`dat
 - Los ataques a empresas interprovinciales (Z Buss, Perú Bus, HRE Express, El Dorado, Civa, Cruz del Sur…) y los titulares con "interprovincial", "agencia de viajes" o "terminal terrestre" se marcan con `ambito=interprovincial` en `ataques.csv` (12 hechos el 2026-12-05).
 - Se quedan en `ataques.csv` y en la validación frente al Ministerio Público. No aparecen en el mapa ni en las propuestas de ruta, porque no corresponden a rutas de la ATU.
 - La lista está en `INTERPROVINCIAL` (`scripts/extraer.py`).
+
+## D-15 — Distritos coloreados, tendencia y comparación de años en el mapa
+**Fecha:** 2026-12-05 · **Estado:** pedido por el autor (opción "e")
+
+- **Distritos** (selector en el panel):
+  - **Color según los ataques del periodo** (por defecto): una escala naranja de un solo tono, con 5 clases por cuantiles que se recalculan con cada periodo. En este modo los círculos por distrito no se dibujan, porque dirían lo mismo; los puntos con lugar llevan un anillo para verse sobre el color.
+  - **Cambio entre años**: ataques del último año menos los del año anterior, en los mismos meses completos (hoy ene–nov). Escala divergente azul (bajó) – gris (igual) – rojo (subió). El punto de corte para el tono fuerte es un tercio de la mayor diferencia, con mínimo 2. En este modo no se dibujan las rutas, porque el azul de las rutas se confundiría con el azul de "bajó".
+  - **Solo límites** u **Ocultar**.
+  - Al tocar un distrito se ven sus ataques del periodo. Santa Anita y La Punta no tienen polígono (P-11), así que no se colorean.
+- **Tendencia:** sobre el histograma, una línea con el promedio móvil de 3 meses (solo meses completos). Debajo, los últimos 3 meses completos frente a los 3 anteriores.
+- **Comparar años:** una tabla por año (ataques, con muerte y promedio por mes completo) y la comparación de los mismos meses entre los dos últimos años.
+- Aviso en el mapa: más ataques en las noticias también puede ser más cobertura de la prensa.
+- Técnico: distritos, rutas y puntos van en **un solo lienzo** (canvas). Con un lienzo por capa, el de arriba recibía todos los clics. El orden de dibujo lo fija `actualizar()`.

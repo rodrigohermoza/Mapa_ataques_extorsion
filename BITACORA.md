@@ -150,3 +150,10 @@
   - detalle en P-12.
 - Resultado: 356 hechos, 344 urbanos en el mapa (26 con lugar, 265 por distrito).
 - Probado en el navegador integrado (sin errores en la consola). Sin agentes. Nada instalado ni descargado.
+
+## 2026-12-05 · Sesión 7b: mejoras del mapa (opción e)
+- Distritos coloreados por los ataques del periodo (escala naranja por cuantiles) y modo "cambio entre años". Este modo compara 2026 con 2025 en ene–nov y usa una escala divergente; en él no se dibujan las rutas. Al tocar un distrito se ven sus ataques (D-15).
+- Tendencia: promedio móvil de 3 meses en el histograma. Sep–nov 2026 tuvo 68 ataques, frente a 48 en jun–ago (+42 %).
+- Tabla por año: 2024 (ago–dic) 28; 2025 113; 2026 (hasta el 5-dic) 203. En los mismos meses (ene–nov), 105 → 200 (+90 %) y, con muerte, 34 → 73. Ojo: puede influir la cobertura de la prensa.
+- Arreglo: un solo lienzo para distritos, rutas y puntos; antes, el lienzo de arriba no dejaba tocar los de abajo. Los distritos llevan el nombre con tildes de la prensa ("Rímac", "San Juan de Lurigancho").
+- Probado en el navegador integrado: escritorio y celular, modo claro y oscuro, sin errores en la consola. Sin agentes ni descargas.

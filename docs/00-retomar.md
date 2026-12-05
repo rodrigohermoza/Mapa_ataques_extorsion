@@ -1,9 +1,9 @@
 # Retomar
 
-**Última actualización:** 2026-12-05 (sesión 7: diario, archivado largo, rutas propuestas y revisión de cruces). Leer primero `../CLAUDE.md`.
+**Última actualización:** 2026-12-05 (sesiones 7 y 7b: diario, archivado largo, rutas propuestas, revisión de cruces y mejoras del mapa). Leer primero `../CLAUDE.md`.
 
 ## En una frase
-Base automática de ataques al transporte de Lima y Callao armada desde Google Noticias (356 hechos al 5-dic-2026; 71% de cobertura frente al Ministerio Público), con código de ruta ATU para el 82% de los ataques que mencionan empresa. **Los trazados oficiales de la ATU (445 rutas) ya están en GeoJSON y cruzados con los ataques** (`results/rutas_atu.md`). **Mapa publicado** (https://rodrigohermoza.github.io/Mapa_ataques_extorsion/): ataques urbanos ubicados (26 con lugar aproximado, 265 por distrito; D-12), con rutas candidatas acotadas al distrito y rutas propuestas para los ataques sin código (D-13). Rutas coloreadas por ataques del periodo y filtro por mes/año con ▶ avance. Los interprovinciales quedan fuera (D-14). Sin datos personales del autor en lo público (D-11).
+Base automática de ataques al transporte de Lima y Callao armada desde Google Noticias (356 hechos al 5-dic-2026; 71% de cobertura frente al Ministerio Público), con código de ruta ATU para el 82% de los ataques que mencionan empresa. **Los trazados oficiales de la ATU (445 rutas) ya están en GeoJSON y cruzados con los ataques** (`results/rutas_atu.md`). **Mapa publicado** (https://rodrigohermoza.github.io/Mapa_ataques_extorsion/): ataques urbanos ubicados (26 con lugar aproximado, 265 por distrito; D-12), con rutas candidatas acotadas al distrito y rutas propuestas para los ataques sin código (D-13). Rutas coloreadas por ataques del periodo, distritos coloreados por ataques o por el cambio entre años, tendencia de 3 meses y tabla por año (D-15), con filtro por mes/año y ▶ avance. Los interprovinciales quedan fuera (D-14). Sin datos personales del autor en lo público (D-11).
 
 ## Estado
 **Repositorio:** https://github.com/rodrigohermoza/Mapa_ataques_extorsion (público, rama `main`). Commits con seudónimo (Mapa-crimen). Los titulares de noticias, aunque nombren a víctimas, se quedan públicos (D-08).
@@ -34,7 +34,7 @@ Base automática de ataques al transporte de Lima y Callao armada desde Google N
 1. Revisar `results/rutas_propuestas.md`; las de confianza alta se podrían pasar a `codigos_ruta`.
 2. Ver si los tres ataques a Translima del 17 y 18 de noviembre son uno solo (P-12).
 3. `make wayback` (copias en Internet Archive; ~20 h, por partes).
-4. Mapa: colorear los distritos según los ataques, mostrar la tendencia o comparar años (opción "e").
+4. Mapa: hecho (D-15). Idea pendiente: ataques por habitante, que necesitaría la población por distrito del INEI (descarga a aprobar).
 5. Mejorar la cobertura de Lima Este y Lima Noroeste (consultas con nombres de distritos).
 
 ## Límites conocidos

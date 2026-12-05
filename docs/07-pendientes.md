@@ -34,3 +34,5 @@
 - [ ] Copias en Internet Archive de todo el histórico (`make wayback`, ~20 h; correr por partes).
 - [ ] Ver si se puede sacar el texto de La República (página armada con JavaScript); por ahora solo Wayback.
 - [ ] Opcional: trazados de OSM para las ~53 rutas que existen.
+- [x] Mapa: distritos coloreados, cambio entre años, tendencia de 3 meses y tabla por año (2026-12-05, D-15).
+- [ ] Opcional: ataques por habitante (población por distrito del INEI; pedir aprobación para la descarga).
