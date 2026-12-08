@@ -1,17 +1,17 @@
 # Retomar
 
-**Última actualización:** 2026-12-07 (sesiones 8 y 8b: textos del archivado largo procesados y rutas propuestas revisadas a mano, D-16). Leer primero `../CLAUDE.md`.
+**Última actualización:** 2026-12-07 (sesiones 8, 8b y 8c: textos del archivado largo, rutas revisadas a mano D-16 y empresa desde el texto D-17). Leer primero `../CLAUDE.md`.
 
 ## En una frase
-Base automática de ataques al transporte de Lima y Callao armada desde Google Noticias (356 hechos al 5-dic-2026; 71% de cobertura frente al Ministerio Público), con código de ruta ATU para el 82% de los ataques que mencionan empresa. **Los trazados oficiales de la ATU (445 rutas) ya están en GeoJSON y cruzados con los ataques** (`results/rutas_atu.md`). **Mapa publicado** (https://rodrigohermoza.github.io/Mapa_ataques_extorsion/): ataques urbanos ubicados (49 con lugar aproximado, 242 por distrito; D-12), con rutas candidatas acotadas al distrito y rutas propuestas para los ataques sin código (D-13). Rutas coloreadas por ataques del periodo, distritos coloreados por ataques o por el cambio entre años, tendencia de 3 meses y tabla por año (D-15), con filtro por mes/año y ▶ avance. Los interprovinciales quedan fuera (D-14). Sin datos personales del autor en lo público (D-11).
+Base automática de ataques al transporte de Lima y Callao armada desde Google Noticias (356 hechos al 5-dic-2026; 71% de cobertura frente al Ministerio Público), con código de ruta ATU para el 82% de los ataques que mencionan empresa. **Los trazados oficiales de la ATU (445 rutas) ya están en GeoJSON y cruzados con los ataques** (`results/rutas_atu.md`). **Mapa publicado** (https://rodrigohermoza.github.io/Mapa_ataques_extorsion/): ataques urbanos ubicados (47 con lugar aproximado, 243 por distrito; D-12), con rutas candidatas acotadas al distrito y rutas propuestas para los ataques sin código (D-13). Rutas coloreadas por ataques del periodo, distritos coloreados por ataques o por el cambio entre años, tendencia de 3 meses y tabla por año (D-15), con filtro por mes/año y ▶ avance. Los interprovinciales quedan fuera (D-14). Sin datos personales del autor en lo público (D-11).
 
 ## Estado
 **Repositorio:** https://github.com/rodrigohermoza/Mapa_ataques_extorsion (público, rama `main`). Commits con seudónimo (Mapa-crimen). Los titulares de noticias, aunque nombren a víctimas, se quedan públicos (D-08).
 
 **Ataques** (`data/processed/ataques.csv`)
-- Fuente: Google Noticias RSS (`params.json`, 3 consultas), ago-2024 → hoy. 2 076 notas → 356 hechos (12 interprovinciales, D-14). Sin IA.
+- Fuente: Google Noticias RSS (`params.json`, 3 consultas), ago-2024 → hoy. 2 076 notas → 356 hechos (13 interprovinciales, D-14). Sin IA.
 - Cobertura frente al Ministerio Público (ataques con víctimas, ago-2024 a may-2026): 117/214 = 55%; **sin mototaxis ni taxis: 117/164 = 71%** (R-01, D-04).
-- 87% con distrito y 63% con empresa. Columnas `codigos_ruta` y `cruce_ruta` (exacto / familia / oficial / aproximado).
+- 87% con distrito y 66% con empresa (12 de ellos, desde el texto archivado: D-17). Columnas `codigos_ruta` y `cruce_ruta` (exacto / familia / oficial / aproximado).
 - Actualización: **El autor corre `make diario` a mano los fines de semana** (D-06). Retoma desde la última nota bajada.
 
 **Rutas**
@@ -32,7 +32,7 @@ Base automática de ataques al transporte de Lima y Callao armada desde Google N
 ## Próximos pasos
 - Si GitHub avisa por correo que falló "Publicar mapa": suele ser un error pasajero de Pages; relanzar con `gh run rerun <id>` (P-13).
 - **Archivado de textos:** 214 textos archivados (434 notas en el registro de 2 076). Para seguir: `make archivar-largo` en segundo plano (hasta 12 h; log en `data/raw/archivo_texto.log`) y, al terminar, `make procesar` y commit. Mientras corra (`pgrep -f archivar.py`), no correr `make diario`.
-1. Rutas propuestas: revisadas las de confianza alta y media (D-16; 3 confirmadas, 3 descartadas, en `data/manual/rutas_revisadas.csv`). Siguiente mejora: buscar la empresa también en el texto archivado. Por confirmar: posible duplicado SJM/VES del 19-nov (óvalo Cocharcas).
+1. Rutas propuestas: revisadas las de confianza alta y media (D-16; 3 confirmadas, 3 descartadas, en `data/manual/rutas_revisadas.csv`). Por confirmar: posible duplicado SJM/VES del 19-nov (óvalo Cocharcas).
 2. Ver si los tres ataques a Translima del 17 y 18 de noviembre son uno solo (P-12).
 3. `make wayback` (copias en Internet Archive; ~20 h, por partes).
 4. Mapa: hecho (D-15). Idea pendiente: ataques por habitante, que necesitaría la población por distrito del INEI (descarga a aprobar).

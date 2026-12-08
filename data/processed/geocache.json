@@ -292,6 +292,18 @@
 }
 ],
 "Avenida Enrique Meiggs, Cercado de Lima, Lima, Perú": [],
+"Avenida Faucett, Callao, Lima, Perú": [
+{
+"lat": -12.0624795,
+"lon": -77.0972446,
+"nombre": "Avenida Elmer Faucett, Bellavista, Callao, Lima Metropolitana, Callao, 06011, Perú"
+},
+{
+"lat": -12.0626291,
+"lon": -77.09704,
+"nombre": "Avenida Elmer Faucett, Villalba, San Miguel, Lima, Lima Metropolitana, Lima, 06011, Perú"
+}
+],
 "Avenida Guardia Civil, Chorrillos, Lima, Perú": [
 {
 "lat": -12.1837469,
@@ -900,6 +912,23 @@
 "lat": -12.010981,
 "lon": -77.0850236,
 "nombre": "Calle Antonio Raymondi, Urbanización Antares, Garagay, San Martín de Porres, Lima, Lima Metropolitana, Lima, 15031, Perú"
+}
+],
+"Calle Arica, Callao, Lima, Perú": [
+{
+"lat": -11.9920879,
+"lon": -77.1234838,
+"nombre": "Calle Arica, Piedra Liza, Taboada, Callao, Lima Metropolitana, Callao, 07046, Perú"
+},
+{
+"lat": -11.9283899,
+"lon": -77.1172642,
+"nombre": "Calle Arica, Parque Porcino, Ventanilla, Callao, Lima Metropolitana, Callao, 15113, Perú"
+},
+{
+"lat": -12.0723152,
+"lon": -77.1242819,
+"nombre": "Jirón Arica, I, La Perla, Callao, Lima Metropolitana, Callao, 07016, Perú"
 }
 ],
 "Calle Baca Flor, Callao, Lima, Perú": [

@@ -155,3 +155,18 @@ Las propuestas automáticas de `proponer_rutas.py` (D-13) se revisaron contra el
 - Archivo: `data/manual/rutas_revisadas.csv`. Columnas: fecha, distrito, trozo de un titular, código, empresa y motivo. Va por titular y no por id, porque los id `A-xxxx` cambian al reagrupar hechos. `extraer.py` lo aplica en cada `make procesar` y avisa si una fila no coincide con exactamente un hecho.
 - Lección: "confianza alta" (≤2 rutas) no basta. Una sola pista geográfica, o una vía que viene de otro hecho citado en la nota, da propuestas equivocadas. En 4 casos la empresa estaba en el texto archivado y no en el titular. Buscar la empresa también en el texto queda pendiente.
 - Posible duplicado: el 19-nov en SJM (óvalo Cocharcas) y el 19-nov en VES (Av. Pastor Sevilla, cerca del óvalo Cocharcas) parecen el mismo cobrador de la "ruta D". El óvalo está en el límite de los dos distritos. Falta confirmarlo.
+
+## D-17 — Empresa sacada del texto archivado
+**Fecha:** 2026-12-07 · **Estado:** aprobado por el autor
+
+- Si ningún titular del hecho nombra la empresa, `extraer.py` la busca en los primeros 800 caracteres del texto archivado de sus notas. Más abajo, las notas suelen citar otros ataques. Solo usa los patrones fuertes: nombre entre comillas con contexto, "empresa X", "línea X" y "ruta X". Si las notas no coinciden, gana la empresa más repetida.
+- Se hace **después de agrupar**, para no cambiar qué notas forman cada hecho.
+- Nueva columna `empresa_fuente` en `ataques.csv`: titular / texto / a mano (D-16).
+- Resultado: 12 hechos más con empresa (63 % → 66 %), todos revisados a mano y correctos:
+  - Nor Lima, Colonial, ETMOSA, Real Star, Etcipsa, Etsajosa, Translima y San Genaro: cruzan con una ruta;
+  - Planeta y Los Urbanitos: no cruzan con ninguna ruta;
+  - El Dorado: es interprovincial y sale del mapa (D-14).
+- Ataques sin código: 158 → 149. La propuesta automática para el de San Genaro (25-nov, SJM) era 1387/1392/1410, pero la empresa da la 1092. Es otra muestra de que las propuestas geográficas fallan.
+- Efecto en el mapa: dos ataques perdieron su lugar aproximado y quedaron en el centro del distrito, porque el lugar cae a más de 1 km de la ruta de la empresa (regla de D-12):
+  - Colonial: Calle Ricardo Palma, Callao;
+  - ETMOSA: Jirón Colina, Callao.

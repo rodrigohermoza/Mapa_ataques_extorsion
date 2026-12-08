@@ -182,3 +182,10 @@
 - Nuevo `data/manual/rutas_revisadas.csv`, que `extraer.py` aplica en cada `make procesar`. Ataques sin código: 161 → 158. Propuestas que quedan: alta 3, media 5, baja 13.
 - Posible duplicado SJM/VES del 19-nov (óvalo Cocharcas, "ruta D"), por confirmar.
 - Sin agentes, descargas ni consultas externas.
+
+## 2026-12-07 · Sesión 8c: empresa desde el texto archivado (D-17)
+- `extraer.py` busca la empresa al inicio del texto archivado cuando el titular no la nombra. Lo hace después de agrupar, así que no cambia los hechos. Nueva columna `empresa_fuente`.
+- 12 hechos más con empresa, revisados uno por uno y todos correctos. Hechos con empresa: 63 % → 66 %. Ataques sin código: 158 → 149.
+- El Dorado (Puente Piedra) resultó interprovincial: ahora son 13 interprovinciales y 343 ataques en el mapa (47 con lugar, 243 por distrito).
+- Uno de los ataques a Translima del 17-nov ahora tiene empresa, lo que ayuda a revisar si los tres son uno solo (P-12).
+- Sin agentes, descargas ni consultas externas (salvo 2 consultas a Nominatim en `make procesar`).

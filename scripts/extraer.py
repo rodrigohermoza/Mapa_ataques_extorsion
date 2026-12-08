@@ -145,6 +145,20 @@ def limpiar_empresa(s):
     return n
 
 
+def empresa_de(texto, patrones):
+    """Primera empresa que dan los patrones, en orden de prioridad."""
+    for i, p in enumerate(patrones):
+        for m in p.finditer(texto):
+            if i == 0:  # comillas: exigir contexto de transporte justo antes y nombre corto
+                antes = norm(texto[max(0, m.start() - 30):m.start()])
+                if not CONTEXTO_EMPRESA.search(antes) or len(m.group(1).split()) > 4:
+                    continue
+            e = limpiar_empresa(m.group(1))
+            if e:
+                return e
+    return ""
+
+
 def elegir_distrito(t):
     """Prefiere el distrito que sigue a 'en' o abre el titular ('SJM: ...'); si no, el primero."""
     hallados = []
@@ -169,20 +183,7 @@ def extraer(nota):
                           and not NO_HECHO.search(t) and not ACCIDENTE.search(t)
                           and not FUERA_DE_LIMA.search(t))
     r["distrito"] = elegir_distrito(t)
-    emp = ""
-    for i, p in enumerate(PAT_EMPRESA):
-        for m in p.finditer(titulo):
-            if i == 0:  # comillas: exigir contexto de transporte justo antes y nombre corto
-                antes = norm(titulo[max(0, m.start() - 30):m.start()])
-                if not CONTEXTO_EMPRESA.search(antes) or len(m.group(1).split()) > 4:
-                    continue
-            e = limpiar_empresa(m.group(1))
-            if e:
-                emp = e
-                break
-        if emp:
-            break
-    r["empresa"] = emp
+    r["empresa"] = empresa_de(titulo, PAT_EMPRESA)
     r["roles"] = ";".join(n for n, p in ROLES if re.search(p, t))
     r["muerte"] = bool(MUERTE.search(t))
     # el Ministerio Público solo cuenta ataques con fallecidos o lesionados
@@ -239,6 +240,49 @@ def agrupar(notas):
     return filas
 
 
+LARGO_TEXTO = 800  # solo el inicio de la nota: más abajo suelen citar otros ataques
+
+
+def empresa_del_texto(filas):
+    """Para los hechos sin empresa en el titular, busca la empresa al inicio del texto archivado
+    de sus notas (D-17). Se hace después de agrupar, para no cambiar qué notas forman cada hecho.
+    Solo los patrones fuertes (comillas con contexto, "empresa X", "línea X", "ruta X"); se queda
+    con la empresa más repetida entre las notas del hecho."""
+    raiz = pathlib.Path(__file__).resolve().parent.parent
+    guid_de_url = {}
+    for l in ENTRADA.open(encoding="utf-8"):
+        n = json.loads(l)
+        guid_de_url[n["url"]] = n["guid"]
+    id_de_guid = {}
+    archivo = raiz / "data" / "raw" / "archivo.jsonl"
+    if archivo.exists():
+        for l in archivo.open(encoding="utf-8"):
+            e = json.loads(l)
+            if e.get("texto") == "ok":
+                id_de_guid[e["guid"]] = e["id"]
+    nuevas = 0
+    for f in filas:
+        f["empresa_fuente"] = "titular" if f["empresa"] else ""
+        if f["empresa"]:
+            continue
+        votos = collections.Counter()
+        for u in f["urls"].split():
+            nid = id_de_guid.get(guid_de_url.get(u))
+            arch = raiz / "data" / "raw" / "articulos" / f"{nid}.json"
+            if not (nid and arch.exists()):
+                continue
+            texto = json.loads(arch.read_text(encoding="utf-8"))["texto"][:LARGO_TEXTO]
+            e = empresa_de(texto, PAT_EMPRESA[:5])
+            if e:
+                votos[e] += 1
+        if votos:
+            f["empresa"], f["empresa_fuente"] = votos.most_common(1)[0][0], "texto"
+            if f["empresa"] in INTERPROVINCIAL:
+                f["ambito"] = "interprovincial"
+            nuevas += 1
+    return nuevas
+
+
 def revisar_a_mano(filas, titulo_de_url):
     """Rutas asignadas a mano tras leer las notas (D-16): data/manual/rutas_revisadas.csv.
     Cada fila se identifica por fecha (±1 día), distrito y un trozo de un titular del hecho, porque
@@ -261,8 +305,8 @@ def revisar_a_mano(filas, titulo_de_url):
         # sin código: la propuesta automática se revisó y no se sostiene (no se vuelve a proponer)
         f["codigos_ruta"] = r["codigos_ruta"]
         f["cruce_ruta"] = "revisado" if r["codigos_ruta"] else "propuesta descartada"
-        if not f["empresa"]:
-            f["empresa"] = r["empresa"]
+        if r["empresa"] and f.get("empresa_fuente") != "titular":
+            f["empresa"], f["empresa_fuente"] = r["empresa"], "a mano"
 
 
 def main():
@@ -282,6 +326,7 @@ def main():
     # código de ruta ATU según el directorio de líneas (scripts/lineas.py)
     sys.path.insert(0, str(pathlib.Path(__file__).parent))
     import lineas
+    n_texto = empresa_del_texto(filas)
     idx = lineas.cargar_indice()
     for f in filas:
         cods, tipo = lineas.buscar(f["empresa"], idx) if f["empresa"] else ([], "")
@@ -295,6 +340,7 @@ def main():
     con_emp = sum(1 for x in filas if x["empresa"])
     con_dis = sum(1 for x in filas if x["distrito"])
     print(f"notas: {len(notas)} ({len(unicas)} únicas), relevantes: {len(rel)}")
+    print(f"empresa sacada del texto archivado (no del titular): {n_texto} hechos")
     print(f"hechos: {len(filas)}; con empresa {con_emp} ({con_emp/len(filas):.0%}), "
           f"con distrito {con_dis} ({con_dis/len(filas):.0%})")
 
