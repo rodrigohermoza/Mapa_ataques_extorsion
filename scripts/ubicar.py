@@ -46,7 +46,12 @@ TIPO = (r"(?i:avenida|av\.|jir[oó]n|jr\.|calle|carretera|autopista|v[ií]a expr
         r"asentamiento humano|aa\.?\s?hh\.?|cooperativa|parque|panamericana(?: norte| sur)?|"
         r"carretera central|ramiro pr[ií]al[eé])")
 # el nombre empieza con mayúscula o número (sin re.I: así no se cuela "en medio de…")
-NOMBRE = r"((?:(?:de|del|la|las|los|el|y)\s+)*(?:[A-ZÁÉÍÓÚÑ0-9][\wÁÉÍÓÚÑáéíóúñ'’-]*\.?\s*){1,5})"
+# "Antonio de Zela", "Dos de Mayo": los conectores también valen dentro del nombre.
+# \ufffd entra en la palabra para poder descartar textos mal decodificados ("Los H\ufffdroes").
+_CON = r"(?:(?:de|del|la|las|los|el|y)\s+)*"
+_PAL = r"[A-ZÁÉÍÓÚÑ0-9][\wÁÉÍÓÚÑáéíóúñ'’\ufffd-]*\.?"
+_CON_DENTRO = r"(?:(?:de|del|la|las|los|el)\s+)*"  # sin "y": "Plaza Dos de Mayo y el Callao" son dos lugares
+NOMBRE = rf"({_CON}{_PAL}(?:(?:\s+|(?<=\.)){_CON_DENTRO}{_PAL}){{0,4}})"
 LUGAR = re.compile(rf"\b({TIPO})\s+{NOMBRE}")
 # vías de muchos km: decir solo "en la Panamericana" no ubica el ataque
 SIN_NOMBRE = {"panamericana", "panamericana norte", "panamericana sur", "carretera central", "ramiro prialé",
@@ -145,7 +150,9 @@ def lugares(texto):
     vistos, out = set(), []
     for m in LUGAR.finditer(texto):
         tipo, nombre = m.group(1).strip(), m.group(2)
-        nombre = re.split(r"\.\s", nombre)[0].strip(" .,'’")  # corta en el punto seguido
+        nombre = re.split(r"\.\s|\.(?=[A-ZÁÉÍÓÚÑ][a-záéíóúñ])", nombre)[0].strip(" .,'’")  # punto seguido (también "Izaguirre.Al")
+        if "\ufffd" in nombre:
+            continue  # texto archivado con codificación rota
         nombre = re.sub(r"\s+(?:de|del|la|las|los|el|y)$", "", nombre)
         tipo_l = tipo.lower()
         if tipo_l in SIN_NOMBRE or norm(f"{tipo} {nombre}") in {norm(x) for x in SIN_NOMBRE} | NO_LUGAR or norm(nombre) in NO_LUGAR:

@@ -119,3 +119,11 @@ Las teselas `basemaps.cartocdn.com` respondieron con "API KEY REQUIRED". Se camb
 **Fecha:** 2026-12-05
 
 GitHub envió un correo porque el flujo "Publicar mapa" falló en el paso `deploy-pages`, con el mensaje "Deployment failed, try again later". Fue un error pasajero de GitHub, no del código. Se arregló relanzando el flujo: `gh run rerun <id>`, o "Re-run jobs" en la pestaña Actions. Para ver el error: `gh run list --limit 3` y `gh run view <id> --log-failed`.
+
+## P-14 — Lugares mal leídos en los textos archivados
+**Fecha:** 2026-12-07
+
+Con 157 textos nuevos aparecieron lugares cortados o rotos:
+- "Calle Antonio" (era Antonio de Zela), "Plaza Dos" (Dos de Mayo), "Avenida Primero" (Primero de Mayo): la regex no aceptaba "de" dentro del nombre. Ahora sí (pero no "y": "Plaza Dos de Mayo y el Callao" son dos lugares).
+- "Avenida Izaguirre.Al": punto seguido sin espacio. Ahora se corta.
+- "Avenida Los H": 19 textos archivados tienen "\ufffd" en lugar de tildes, porque la página venía en latin-1 y se leyó como UTF-8. `archivar.py` ahora prueba UTF-8 y, si falla, cp1252. Los 19 textos ya guardados no se pueden recuperar sin volver a bajarlos; los nombres con "\ufffd" se descartan.

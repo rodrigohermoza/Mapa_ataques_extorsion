@@ -159,3 +159,16 @@
 - Probado en el navegador integrado: escritorio y celular, modo claro y oscuro, sin errores en la consola. Sin agentes ni descargas.
 - Le llegó al autor un correo de GitHub por un fallo de publicación: error pasajero de Pages (P-13). Se relanzó con `gh run rerun` y salió bien; el mapa publicado ya tiene lo nuevo.
 - Cierre: el archivado largo (`make archivar-largo`, PID 45089) sigue en segundo plano desde las 11:13; terminará solo, a más tardar ~23:13. Cómo retomar: `docs/00-retomar.md`.
+
+## 2026-12-07 · Sesión 8: textos del archivado largo
+- El archivado largo terminó. Google bloqueó cinco veces entre las 11:13 y las 15:27; después pasaron unas 310 notas seguidas hasta el último 429. Resultado: el registro pasó de 75 a 434 notas y los textos archivados de **57 a 214** (+157). Muchas notas de Facebook quedan "sin cuerpo".
+- `make procesar` con los textos nuevos:
+  - ataques con lugar aproximado: 27 → **50** (en el mapa, 26 → 49);
+  - rutas propuestas para ataques sin código: 10 → **27** (alta 3 → 7, media 1 → 7, baja 6 → 13).
+- Arreglos en la lectura de lugares (P-14):
+  - nombres con "de" en medio ("Calle Antonio de Zela", "Plaza Dos de Mayo", "Av. Primero de Mayo");
+  - "Izaguirre.Al" (punto sin espacio);
+  - "avenida de San Martín de Porres" ahora se reconoce como distrito, no como lugar;
+  - textos con tildes rotas ("H\ufffdroes") se descartan;
+  - `archivar.py` ahora lee bien las páginas en latin-1.
+- Sin agentes. Nada instalado ni descargado; 94 consultas nuevas a Nominatim (parte de `make procesar`).

@@ -89,7 +89,10 @@ def enlace_real(url_google):
 
 def texto_articulo(crudo):
     """Título, fecha y cuerpo desde el HTML. Primero JSON-LD (articleBody), si no los <p>."""
-    t = crudo.decode("utf-8", "replace")
+    try:
+        t = crudo.decode("utf-8")
+    except UnicodeDecodeError:  # páginas en latin-1/cp1252 ("H\ufffdroes" si se fuerza utf-8)
+        t = crudo.decode("cp1252", "replace")
     titulo = fecha = cuerpo = ""
     for bloque in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', t, re.S | re.I):
         try:
