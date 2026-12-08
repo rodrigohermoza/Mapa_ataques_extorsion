@@ -102,6 +102,8 @@ def main():
             usadas = [usadas[pistas.index(cand)] + " (las demás pistas no coinciden)"]
             dudosa = True
         conf = confianza(len(cand)) if cand else ""
+        if a["cruce_ruta"] == "propuesta descartada":  # revisada a mano (data/manual/rutas_revisadas.csv, D-16)
+            conf, usadas = "", usadas + ["descartada a mano (D-16)"]
         if dudosa and conf:
             conf = {"alta": "media", "media": "baja", "baja": "baja"}[conf]
         filas.append({"id": a["id"], "fecha": a["fecha"], "distrito": a["distrito"], "empresa": a["empresa"],
@@ -116,7 +118,8 @@ def main():
 
     cuenta = {k: sum(f["confianza"] == k for f in filas) for k in ("alta", "media", "baja")}
     sin_pista = sum(not f["pistas"] for f in filas)
-    muchas = sum(bool(f["pistas"]) and not f["confianza"] for f in filas)
+    descartadas = sum("descartada a mano" in f["pistas"] for f in filas)
+    muchas = sum(bool(f["pistas"]) and not f["confianza"] for f in filas) - descartadas
     lin = ["# Rutas propuestas para ataques sin código (D-13)", "",
            "Generado por `scripts/proponer_rutas.py`. **No entran al conteo por ruta (D-10)**: son pistas para "
            "revisar a mano. Pistas: punto ubicado (rutas a ≤300 m), vías nombradas en la nota que están en la "
@@ -126,7 +129,9 @@ def main():
            f"- Con propuesta: alta (≤2 rutas) **{cuenta['alta']}**, media (3–5) **{cuenta['media']}**, "
            f"baja (6–10) **{cuenta['baja']}**",
            f"- Con pistas pero más de {MAX_CANDIDATAS} rutas posibles: {muchas}",
-           f"- Sin ninguna pista (solo distrito o nada): {sin_pista}", "",
+           f"- Sin ninguna pista (solo distrito o nada): {sin_pista}",
+           f"- Propuestas descartadas tras leer las notas: {descartadas} "
+           "(y las confirmadas pasan a `codigos_ruta`; ver `data/manual/rutas_revisadas.csv`, D-16)", "",
            "| Fecha | Distrito | Empresa (prensa) | Confianza | Rutas | Pistas |", "|---|---|---|---|---|---|"]
     orden = {"alta": 0, "media": 1, "baja": 2}
     for f in sorted((f for f in filas if f["confianza"]), key=lambda f: (orden[f["confianza"]], f["fecha"])):
@@ -134,7 +139,7 @@ def main():
                    f"{f['rutas_propuestas']} | {f['pistas']} |")
     (R / "rutas_propuestas.md").write_text("\n".join(lin) + "\n", encoding="utf-8")
     print(f"{len(filas)} ataques sin código: propuesta alta {cuenta['alta']}, media {cuenta['media']}, "
-          f"baja {cuenta['baja']}; demasiadas rutas {muchas}; sin pistas {sin_pista} → results/rutas_propuestas.md")
+          f"baja {cuenta['baja']}; demasiadas rutas {muchas}; sin pistas {sin_pista}; descartadas {descartadas} → results/rutas_propuestas.md")
 
 
 if __name__ == "__main__":

@@ -172,3 +172,13 @@
   - textos con tildes rotas ("H\ufffdroes") se descartan;
   - `archivar.py` ahora lee bien las páginas en latin-1.
 - Sin agentes. Nada instalado ni descargado; 94 consultas nuevas a Nominatim (parte de `make procesar`).
+
+## 2026-12-07 · Sesión 8b: revisión de rutas propuestas (opción b)
+- Se revisaron con el autor las 14 propuestas de confianza alta y media, leyendo las notas. Solo 3 tenían respaldo: la nota nombra la empresa o la línea. Pasan a `codigos_ruta`:
+  - Mariscal Ramón Castilla → 1135;
+  - Unidad de Villa → 1483;
+  - "ruta D" → 1119.
+- Otras 3 de confianza alta se descartaron porque la pista venía de otro hecho o de otra empresa (D-16).
+- Nuevo `data/manual/rutas_revisadas.csv`, que `extraer.py` aplica en cada `make procesar`. Ataques sin código: 161 → 158. Propuestas que quedan: alta 3, media 5, baja 13.
+- Posible duplicado SJM/VES del 19-nov (óvalo Cocharcas, "ruta D"), por confirmar.
+- Sin agentes, descargas ni consultas externas.

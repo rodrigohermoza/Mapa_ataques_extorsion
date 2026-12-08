@@ -28,10 +28,10 @@ Además hay 111 ataques sin víctimas en el periodo (el Ministerio Público no l
 
 ## Calidad de la extracción
 
-- Con empresa/línea: 220 de 356 (62%)
+- Con empresa/línea: 224 de 356 (63%)
 - Con distrito: 311 de 356
 - Con muerte mencionada: 117
-- Con código de ruta ATU: 183 de 220 con empresa (83%)
+- Con código de ruta ATU: 186 de 224 con empresa (83%)
 
 ## Empresas / líneas con más ataques (todas las fechas)
 

@@ -37,6 +37,7 @@ Recopilar los ataques (balaceras, explosivos, asesinatos) contra cobradores, cho
 | `data/raw/limites/` | Límites distritales del Perú (`peru_distrital_simple.geojson`, 1.9 MB, github.com/juaneladio/peru-geojson, MPL-2.0). Santa Anita y La Punta vienen sin polígono (P-11). |
 | `data/raw/rutas/` | Lista de rutas del blog (190 KB) y Plan Regulador de Rutas 2024 de la ATU (8.9 MB). |
 | `data/raw/` | `noticias.jsonl` (1 891 notas, 2.2 MB al 2026-11-07) y log del histórico. |
+| `data/manual/` | Correcciones hechas a mano tras leer las notas: `rutas_revisadas.csv` (D-16). `extraer.py` las aplica en cada corrida. |
 | `data/processed/`, `results/` | Se regeneran con `make procesar`. |
 
 Todo con Python estándar, salvo `scripts/rutas_atu.py` y `scripts/fichas_atu.py`, que usan `pypdf` del venv `~/.venvs/Mapa-crimen` (`.venv` es un enlace; instalar con `uv pip install --python .venv/bin/python pypdf`).

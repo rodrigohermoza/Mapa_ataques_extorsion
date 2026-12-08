@@ -139,3 +139,19 @@ Además: el GeoJSON simplificado y los datos públicos de la ATU van a git (`dat
 - **Comparar años:** una tabla por año (ataques, con muerte y promedio por mes completo) y la comparación de los mismos meses entre los dos últimos años.
 - Aviso en el mapa: más ataques en las noticias también puede ser más cobertura de la prensa.
 - Técnico: distritos, rutas y puntos van en **un solo lienzo** (canvas). Con un lienzo por capa, el de arriba recibía todos los clics. El orden de dibujo lo fija `actualizar()`.
+
+## D-16 — Rutas asignadas a mano tras leer las notas
+**Fecha:** 2026-12-07 · **Estado:** aprobado por el autor
+
+Las propuestas automáticas de `proponer_rutas.py` (D-13) se revisaron contra el texto de las notas:
+- **Confirmadas** (la nota nombra la empresa o la línea), que pasan a `codigos_ruta` con `cruce_ruta = revisado` y **sí entran al reparto por ruta (D-10)**:
+  - 7-jun, Callao: Mariscal Ramón Castilla → **1135**. La propuesta automática era la 1269, de otra empresa.
+  - 17-jun, Chorrillos: Unidad de Villa → **1483**.
+  - 19-nov, SJM, óvalo Cocharcas: "ruta D" → **1119**.
+- **Descartadas** (`cruce_ruta = propuesta descartada`, no se vuelven a proponer):
+  - 16-oct, Huachipa → 1100: la vía venía de otro ataque citado en la misma nota.
+  - 29-oct, Callao, empresa "JD" → 1481: es de otra empresa.
+  - 8-nov, SJM, "Línea A2" → 1468: no encaja.
+- Archivo: `data/manual/rutas_revisadas.csv`. Columnas: fecha, distrito, trozo de un titular, código, empresa y motivo. Va por titular y no por id, porque los id `A-xxxx` cambian al reagrupar hechos. `extraer.py` lo aplica en cada `make procesar` y avisa si una fila no coincide con exactamente un hecho.
+- Lección: "confianza alta" (≤2 rutas) no basta. Una sola pista geográfica, o una vía que viene de otro hecho citado en la nota, da propuestas equivocadas. En 4 casos la empresa estaba en el texto archivado y no en el titular. Buscar la empresa también en el texto queda pendiente.
+- Posible duplicado: el 19-nov en SJM (óvalo Cocharcas) y el 19-nov en VES (Av. Pastor Sevilla, cerca del óvalo Cocharcas) parecen el mismo cobrador de la "ruta D". El óvalo está en el límite de los dos distritos. Falta confirmarlo.

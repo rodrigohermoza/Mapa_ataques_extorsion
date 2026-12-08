@@ -239,6 +239,32 @@ def agrupar(notas):
     return filas
 
 
+def revisar_a_mano(filas, titulo_de_url):
+    """Rutas asignadas a mano tras leer las notas (D-16): data/manual/rutas_revisadas.csv.
+    Cada fila se identifica por fecha (±1 día), distrito y un trozo de un titular del hecho, porque
+    los id A-xxxx cambian cuando se reagrupan los hechos. Marca cruce_ruta = "revisado", o
+    "propuesta descartada" si la fila no trae código."""
+    arch = pathlib.Path(__file__).resolve().parent.parent / "data" / "manual" / "rutas_revisadas.csv"
+    if not arch.exists():
+        return
+    for r in csv.DictReader(arch.open(encoding="utf-8")):
+        fr = dt.date.fromisoformat(r["fecha"])
+        trozo = norm(r["titular_contiene"])
+        hits = [f for f in filas
+                if abs((dt.date.fromisoformat(f["fecha"]) - fr).days) <= 1
+                and norm(f["distrito"]) == norm(r["distrito"])
+                and any(trozo in norm(titulo_de_url.get(u, "")) for u in f["urls"].split())]
+        if len(hits) != 1:
+            print(f"  aviso: revisión manual {r['fecha']} {r['distrito']} coincide con {len(hits)} hechos; no se aplica")
+            continue
+        f = hits[0]
+        # sin código: la propuesta automática se revisó y no se sostiene (no se vuelve a proponer)
+        f["codigos_ruta"] = r["codigos_ruta"]
+        f["cruce_ruta"] = "revisado" if r["codigos_ruta"] else "propuesta descartada"
+        if not f["empresa"]:
+            f["empresa"] = r["empresa"]
+
+
 def main():
     notas = [json.loads(l) for l in ENTRADA.open(encoding="utf-8")]
     # mismo titular en varias consultas → una sola nota
@@ -261,6 +287,7 @@ def main():
         cods, tipo = lineas.buscar(f["empresa"], idx) if f["empresa"] else ([], "")
         f["codigos_ruta"] = " ".join(cods)
         f["cruce_ruta"] = tipo
+    revisar_a_mano(filas, {e["url"]: e["titulo"] for e in ext})
     with SALIDA.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(filas[0]))
         w.writeheader()

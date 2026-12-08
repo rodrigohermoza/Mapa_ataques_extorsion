@@ -27,7 +27,9 @@
 - [x] Archivar más textos pese al límite de Google (2026-12-05, P-12): `make archivar-largo` espera y reintenta solo, hasta 12 h. Los enlaces de Google están cifrados; no hay forma de evitar a Google.
 - [x] Revisión de lugares y cruces (2026-12-05, P-12): "Paradero de Comas" descartado, empresas mal extraídas corregidas, candidatas acotadas por distrito (D-13), interprovinciales fuera del mapa (D-14).
 - [ ] Revisar a mano si los tres ataques a Translima del 17 y 18 de noviembre son uno solo (P-12).
-- [ ] Revisar las propuestas de `results/rutas_propuestas.md`; las de confianza alta se podrían pasar a `codigos_ruta`.
+- [x] Revisar las propuestas de confianza alta y media (2026-12-07, D-16): 3 confirmadas a `codigos_ruta`, 3 descartadas (`data/manual/rutas_revisadas.csv`).
+- [ ] Buscar la empresa también en el texto archivado, no solo en el titular (D-16: en 4 de 14 casos estaba solo en el texto).
+- [ ] Ver si los ataques del 19-nov en SJM y VES (óvalo Cocharcas, "ruta D") son uno solo (D-16).
 - [x] Proponer rutas a los ataques sin código (2026-12-05, D-13): `proponer_rutas.py`. De 161, 10 tienen propuesta (3 de confianza alta); 134 no tienen ninguna pista además del distrito. Mejorará conforme se archiven textos.
 - [ ] Opcional: pedir a la ATU la ficha correcta de la ruta 1030 (P-09).
 - [ ] Archivar el texto de todas las notas (`make archivar`, D-09): 44 de 1 902 hechas; la primera pasada se detuvo por el límite de Google (P-08). Volver a correr dejando pasar unas horas (~6 h con pausa de 8 s; se puede cortar y retomar).

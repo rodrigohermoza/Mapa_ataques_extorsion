@@ -27,10 +27,10 @@ Rutas cuya longitud no cuadra (km): en todas, la ficha técnica coincide con el 
 
 ## Cruce con ataques
 
-- Ataques: 356; con código de ruta: 183; con al menos una ruta con trazado: 183.
-- Peso repartido entre rutas: 183.0 (debe ser igual a 183).
+- Ataques: 356; con código de ruta: 186; con al menos una ruta con trazado: 186.
+- Peso repartido entre rutas: 186.0 (debe ser igual a 186).
 - Rutas retiradas que aparecen en ataques (sin trazado actual): 1047, 1196, 1335.
-- Rutas con algún ataque: 128 de 494.
+- Rutas con algún ataque: 129 de 494.
 
 ### 15 rutas con más ataques (ponderados)
 
@@ -50,7 +50,7 @@ Rutas cuya longitud no cuadra (km): en todas, la ficha técnica coincide con el 
 | 1258 | EMPRESA DE TRANSPORTES  LAS FLORES  S.A. | vigente | 3.50 | 4 | 3 |
 | 1262 | EMPRESA DE TRANSPORTES 41 S.A. | vigente | 3.25 | 4 | 3 |
 | 1239 | EMPRESA DE SERVICIOS MULTIPLES "EL CONDOR" SOCIEDAD ANONIMA  | vigente | 3.00 | 6 | 0 |
-| 1021 | INVERSIONES Y SERVICIOS CKF S.A.C. | vigente | 2.92 | 9 | 0 |
+| 1483 | EMPRESA DE TRANSPORTES LA UNIDAD DE VILLA S.A. | nueva | 3.00 | 3 | 3 |
 
 ### 15 empresas con más ataques (ponderados)
 
