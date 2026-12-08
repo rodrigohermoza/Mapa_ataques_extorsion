@@ -1,28 +1,28 @@
 # Retomar
 
-**Última actualización:** 2026-12-07 (sesiones 8 a 8d: textos del archivado largo, rutas revisadas a mano D-16, empresa desde el texto D-17 y duplicados unidos D-18). Leer primero `../CLAUDE.md`.
+**Última actualización:** 2026-12-08 (sesión 9: consultas cortas y por zona D-20, P-15; auditoría con agentes y curaduría D-19). Leer primero `../CLAUDE.md`.
 
 ## En una frase
-Base automática de ataques al transporte de Lima y Callao armada desde Google Noticias (353 hechos al 5-dic-2026; 71% de cobertura frente al Ministerio Público), con código de ruta ATU para el 82% de los ataques que mencionan empresa. **Los trazados oficiales de la ATU (445 rutas) ya están en GeoJSON y cruzados con los ataques** (`results/rutas_atu.md`). **Mapa publicado** (https://rodrigohermoza.github.io/Mapa_ataques_extorsion/): ataques urbanos ubicados (46 con lugar aproximado, 242 por distrito; D-12), con rutas candidatas acotadas al distrito y rutas propuestas para los ataques sin código (D-13). Rutas coloreadas por ataques del periodo, distritos coloreados por ataques o por el cambio entre años, tendencia de 3 meses y tabla por año (D-15), con filtro por mes/año y ▶ avance. Los interprovinciales quedan fuera (D-14). Sin datos personales del autor en lo público (D-11).
+Base automática de ataques al transporte de Lima y Callao armada desde Google Noticias (341 hechos al 8-dic-2026; 87% de cobertura frente al Ministerio Público sin mototaxis ni taxis), con código de ruta ATU para el 78% de los ataques que mencionan empresa. **Los trazados oficiales de la ATU (445 rutas) ya están en GeoJSON y cruzados con los ataques** (`results/rutas_atu.md`). **Mapa publicado** (https://rodrigohermoza.github.io/Mapa_ataques_extorsion/): 327 ataques urbanos ubicados (52 con lugar aproximado, 244 por distrito; D-12), con rutas candidatas acotadas al distrito y rutas propuestas para los ataques sin código (D-13). Rutas coloreadas por ataques del periodo, distritos coloreados por ataques o por el cambio entre años, tendencia de 3 meses y tabla por año (D-15), con filtro por mes/año y ▶ avance. Los interprovinciales quedan fuera (D-14). Sin datos personales del autor en lo público (D-11).
 
 ## Estado
 **Repositorio:** https://github.com/rodrigohermoza/Mapa_ataques_extorsion (público, rama `main`). Commits con seudónimo (Mapa-crimen). Los titulares de noticias, aunque nombren a víctimas, se quedan públicos (D-08).
 
 **Ataques** (`data/processed/ataques.csv`)
-- Fuente: Google Noticias RSS (`params.json`, 3 consultas), ago-2024 → hoy. 2 076 notas → 353 hechos (13 interprovinciales, D-14; duplicados unidos a mano, D-18). Sin IA.
-- Cobertura frente al Ministerio Público (ataques con víctimas, ago-2024 a may-2026): 116/214 = 54%; **sin mototaxis ni taxis: 116/164 = 71%** (R-01, D-04).
-- 87% con distrito y 66% con empresa (12 de ellos, desde el texto archivado: D-17). Columnas `codigos_ruta` y `cruce_ruta` (exacto / familia / oficial / aproximado).
+- Fuente: Google Noticias RSS (`params.json`, 7 consultas cortas: víctima, unidad, empresa, Lima Este y Noroeste; D-20), ago-2024 → hoy. 4 914 notas → 341 hechos (14 interprovinciales, D-14). Duplicados, seguimientos y errores corregidos a mano tras una auditoría con agentes (`data/manual/`, D-18 y D-19). Sin IA en la tubería.
+- Cobertura frente al Ministerio Público (ataques con víctimas, ago-2024 a may-2026): 142/214 = 66%; **sin mototaxis ni taxis: 142/164 = 87%** (R-01, D-04).
+- 95% con distrito y 65% con empresa (10 de ellos, desde el texto archivado: D-17). Columnas `codigos_ruta` y `cruce_ruta` (exacto / familia / oficial / aproximado).
 - Actualización: **El autor corre `make diario` a mano los fines de semana** (D-06). Retoma desde la última nota bajada.
 
 **Rutas**
 - `data/processed/rutas_atu.csv`: **tabla oficial de 462 rutas** (Plan Regulador 2024, sección 14): código antiguo, código nuevo (1001–1462) y empresa, más los sobrenombres del blog infotransportenlima (386 de 462).
 - `data/processed/lineas.csv`: directorio del blog (410 rutas con sobrenombre y empresa).
-- **176 de 215 ataques con empresa (82%) tienen código de ruta.** Sin cruce: Z Buss, El Mandarino, Etcimosa, Acorsa, Midivisa.
+- **174 de 222 ataques con empresa (78%) tienen código de ruta.** Sin cruce: Z Buss, El Mandarino, Etcimosa, Acorsa, Midivisa.
 - **Trazados oficiales de la ATU** (respuesta SAIP del 24-nov, exp. [n.° reservado]; crudos en `data/raw/atu/`):
   - `rutas_trazados.geojson`: 890 líneas (445 rutas × ida/vuelta) en lat/lon, simplificadas a ~5 m (2.5 MB).
   - `rutas_oficiales.csv`: 445 rutas con RUC, operador, tipo, flota, km, distritos y resolución. `fichas_atu.csv`: vías de cada itinerario (444; la ficha 1030 vino mal, P-09).
   - `ataques_por_ruta.csv`: catálogo de 494 rutas (413 vigentes, 32 nuevas, 49 retiradas) con ataques ponderados / posibles / seguros (D-10). `ataques_por_empresa.csv`: 103 empresas con ataques.
-  - 140 rutas con algún ataque. Más atacadas (ponderado): 1388 San Pedro de Pamplona (6), 1084 Santo Cristo (5.5), 1471 Línea Peruana (5). Empresas: Santa Catalina y "Unidos de Pasajeros S.A. 73" (10 cada una).
+  - 119 rutas con algún ataque. Más atacadas (ponderado): 1388 San Pedro de Pamplona (6), 1180 Nueva América (5), 1185 Los Chinos (5). Empresas: Santa Catalina (9) y Translima (8).
   - 3 rutas atacadas ya no están autorizadas (1047, 1196, 1335): sin trazado actual.
 
 **Entorno**
@@ -35,10 +35,12 @@ Base automática de ataques al transporte de Lima y Callao armada desde Google N
 1. Rutas propuestas: revisadas las de confianza alta y media (D-16; 3 confirmadas, 3 descartadas, en `data/manual/rutas_revisadas.csv`).
 2. `make wayback` (copias en Internet Archive; ~20 h, por partes).
 3. Mapa: hecho (D-15). Idea pendiente: ataques por habitante, que necesitaría la población por distrito del INEI (descarga a aprobar).
-4. Mejorar la cobertura de Lima Este y Lima Noroeste (consultas con nombres de distritos).
+4. Lima Este y Noroeste: hecho (D-20). Siguiente: los pendientes de la auditoría (`docs/07-pendientes.md`), sobre todo partir a mano los hechos que mezclan dos ataques.
 
 ## Límites conocidos
 - El RSS de Google no es oficial; puede cambiar.
-- La empresa sale solo del titular.
+- La empresa sale del titular o del inicio del texto archivado (D-17).
+- La fecha del hecho es la de la primera nota publicada (se corrige a mano cuando se sabe).
+- Ninguna consulta debe pasar de ~14 términos con OR: Google ignora las fechas (P-15).
 - El blog de sobrenombres no es oficial (la tabla de la ATU sí).
 - Moovit queda descartado: sus condiciones prohíben armar bases con su contenido.

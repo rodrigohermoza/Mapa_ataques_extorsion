@@ -38,7 +38,7 @@ MAX_CONSULTAS = 400
 MAX_DIST_RUTA = 1000  # m: un lugar más lejos de todas sus rutas candidatas se descarta  # tope por corrida, por cortesía con el servicio
 LIMA_VIEWBOX = "-77.25,-11.55,-76.60,-12.55"  # lon1,lat1,lon2,lat2
 ALIAS = {"CERCADO DE LIMA": "LIMA", "LURIGANCHO-CHOSICA": "LURIGANCHO", "PUEBLO LIBRE": "MAGDALENA VIEJA",
-         "BRENA": "BRENA"}
+         "CARMEN DE LA LEGUA": "CARMEN DE LA LEGUA REYNOSO"}
 NOMBRE_MAPA = {"MAGDALENA VIEJA": "Pueblo Libre", "LIMA": "Cercado de Lima", "LURIGANCHO": "Lurigancho-Chosica"}
 
 TIPO = (r"(?i:avenida|av\.|jir[oó]n|jr\.|calle|carretera|autopista|v[ií]a expresa|[oó]valo|puente|paradero|"
@@ -145,6 +145,23 @@ def rutas_por_distrito(rutas):
 
 
 # ---------- textos ----------
+# nombres de pila frecuentes: si aparecen después del inicio del nombre del lugar, lo que sigue suele
+# ser una persona ("Avenida Los Rosales Juan Pérez, chofer…"); no debe ir a Nominatim ni al mapa
+NOMBRES_PILA = set("""JUAN JOSE LUIS CARLOS JORGE MIGUEL PEDRO MANUEL JESUS VICTOR CESAR ANGEL DAVID JULIO
+RAUL MARIO MARCO ANTONIO OSCAR ALEX ALEXANDER EDWIN ELMER WILSON JHON JOHN JHONNY KEVIN BRYAN BRAYAN ANTHONY CRISTIAN
+CHRISTIAN DIEGO DANIEL FERNANDO RICARDO ROBERTO WALTER HUGO HECTOR FRANK FREDDY RONALD JIMMY ENRIQUE
+MARIA ROSA ANA CARMEN LUZ ROCIO JULIA ELIZABETH KATHERINE MILAGROS YESENIA SANDRA PATRICIA GLORIA""".split())
+
+
+def cortar_persona(nombre):
+    toks = nombre.split()
+    for i, t in enumerate(toks[2:], 2):  # "José Carlos Mariátegui", "Víctor Raúl Haya…" son vías
+        if (norm(t) in NOMBRES_PILA and norm(toks[i - 1]) not in NOMBRES_PILA
+                and i + 1 < len(toks) and toks[i + 1][:1].isupper()):
+            return " ".join(toks[:i])
+    return nombre
+
+
 def lugares(texto):
     """Vías o lugares nombrados en el texto, en orden de aparición, sin repetir."""
     vistos, out = set(), []
@@ -153,6 +170,7 @@ def lugares(texto):
         nombre = re.split(r"\.\s|\.(?=[A-ZÁÉÍÓÚÑ][a-záéíóúñ])", nombre)[0].strip(" .,'’")  # punto seguido (también "Izaguirre.Al")
         if "\ufffd" in nombre:
             continue  # texto archivado con codificación rota
+        nombre = cortar_persona(nombre)
         nombre = re.sub(r"\s+(?:de|del|la|las|los|el|y)$", "", nombre)
         tipo_l = tipo.lower()
         if tipo_l in SIN_NOMBRE or norm(f"{tipo} {nombre}") in {norm(x) for x in SIN_NOMBRE} | NO_LUGAR or norm(nombre) in NO_LUGAR:
@@ -213,7 +231,7 @@ def geocodificar(consulta, cache, estado):
     try:
         res = [{"lat": float(x["lat"]), "lon": float(x["lon"]), "nombre": x.get("display_name", "")[:120]}
                for x in json.loads(r.stdout)]
-    except (ValueError, KeyError):
+    except (ValueError, KeyError, TypeError):
         return None  # error de red o límite: no se guarda, se reintenta otra vez
     cache[consulta] = res
     return res

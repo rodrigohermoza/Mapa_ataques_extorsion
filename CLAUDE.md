@@ -20,7 +20,7 @@ Recopilar los ataques (balaceras, explosivos, asesinatos) contra cobradores, cho
 | `BITACORA.md` | Log por sesión: qué se hizo y cómo retomar. |
 | `params.json` | Consultas a Google Noticias y pausa entre peticiones. Cambiar aquí, no en el código. |
 | `Makefile` | `make diario` (lo corre el autor los fines de semana; retoma desde la última nota, archiva el texto de las nuevas y procesa, ~1–5 min), `make procesar`, `make historico` (~70 min), `make archivar-largo` (archiva en segundo plano esperando los bloqueos de Google, hasta 12 h; P-12). |
-| `scripts/recolectar.py` | Google Noticias RSS → `data/raw/noticias.jsonl` (solo se agregan notas nuevas, nunca se borra). Usa `curl` (P-05). |
+| `scripts/recolectar.py` | Google Noticias RSS → `data/raw/noticias.jsonl` (solo se agregan notas nuevas, nunca se borra). Usa `curl` (P-05). `--solo q4a_este ...` corre solo esas consultas (para el histórico de una consulta nueva). Avisa si Google ignora las fechas (consultas de más de ~14 términos, P-15). |
 | `scripts/archivar.py` | Para que las notas no se pierdan: enlace real del medio + texto → `data/raw/articulos/` (**solo en disco**, fuera de git por derechos de autor) y copia en Internet Archive. Registro en `data/raw/archivo.jsonl` (sí va a git). `make archivar`, `make wayback` (D-09). |
 | `scripts/extraer.py` | Titulares → filtro → distrito, empresa, rol, víctimas → agrupa notas del mismo hecho → `data/processed/ataques.csv` y `notas_clasificadas.csv`. Si el titular no da la empresa, la busca al inicio del texto archivado (D-17); aplica `data/manual/` (D-16, D-18). Sin IA. |
 | `scripts/validar.py` | Compara con el Ministerio Público → `results/validacion.md` (cobertura y ranking de empresas). |
@@ -36,8 +36,8 @@ Recopilar los ataques (balaceras, explosivos, asesinatos) contra cobradores, cho
 | `solicitudes/` | Borradores de solicitudes de acceso a la información (Ley 27806). El autor las envía; aquí se anota el seguimiento. |
 | `data/raw/limites/` | Límites distritales del Perú (`peru_distrital_simple.geojson`, 1.9 MB, github.com/juaneladio/peru-geojson, MPL-2.0). Santa Anita y La Punta vienen sin polígono (P-11). |
 | `data/raw/rutas/` | Lista de rutas del blog (190 KB) y Plan Regulador de Rutas 2024 de la ATU (8.9 MB). |
-| `data/raw/` | `noticias.jsonl` (1 891 notas, 2.2 MB al 2026-11-07) y log del histórico. |
-| `data/manual/` | Correcciones hechas a mano tras leer las notas: `rutas_revisadas.csv` (D-16) y `hechos_unidos.csv` (D-18). `extraer.py` las aplica en cada corrida. |
+| `data/raw/` | `noticias.jsonl` (4 914 notas al 2026-12-08) y logs del histórico (fuera de git). |
+| `data/manual/` | Correcciones hechas a mano tras leer las notas: `rutas_revisadas.csv` (D-16), `hechos_unidos.csv` (uniones; un grupo de una fila corrige fecha, distrito o muerte; D-18, D-19) y `hechos_descartados.csv` (no son ataques nuevos; D-19). Cada fila se reconoce por fecha ±1 día y un trozo del titular. `extraer.py` las aplica en cada corrida y avisa si una fila no coincide. |
 | `data/processed/`, `results/` | Se regeneran con `make procesar`. |
 
 Todo con Python estándar, salvo `scripts/rutas_atu.py` y `scripts/fichas_atu.py`, que usan `pypdf` del venv `~/.venvs/Mapa-crimen` (`.venv` es un enlace; instalar con `uv pip install --python .venv/bin/python pypdf`).

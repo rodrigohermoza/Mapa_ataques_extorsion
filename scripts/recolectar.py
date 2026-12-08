@@ -5,6 +5,7 @@ Solo biblioteca estándar. Guarda cada nota una sola vez en data/raw/noticias.js
 Uso:
     python3 -I scripts/recolectar.py --diario              # desde la última nota bajada (-3 días)
     python3 -I scripts/recolectar.py --desde 2024-08-01    # histórico (ventanas adaptativas)
+    python3 -I scripts/recolectar.py --desde 2024-08-01 --solo q4_este   # histórico de una consulta nueva
 
 Google Noticias devuelve ~10 notas por consulta en fechas antiguas, así que el histórico
 parte en ventanas de 7 días y, si una ventana llega al tope, la divide en días.
@@ -92,6 +93,14 @@ def ventana(consulta_id, consulta, desde, hasta, vistos, fallos):
     if notas is None:
         fallos.append((consulta_id, desde.isoformat(), hasta.isoformat()))
         return 0
+    fuera = sum(not (desde - dt.timedelta(days=2) <= dt.date.fromisoformat(n["fecha"]) <= hasta + dt.timedelta(days=2))
+                for n in notas)
+    if fuera > len(notas) / 2:  # P-15: con consultas largas Google ignora after:/before:
+        print(f"  AVISO {consulta_id}: {fuera} de {len(notas)} notas fuera de {desde}–{hasta}; "
+              "Google ignoró las fechas (consulta demasiado larga, P-15)", file=sys.stderr, flush=True)
+        if consulta_id not in {f[0] for f in fallos}:
+            fallos.append((consulta_id, "fechas ignoradas", ""))
+        return guardar(notas, vistos, consulta_id)
     total = guardar(notas, vistos, consulta_id)
     dias = (hasta - desde).days
     if len(notas) >= TOPE and dias > 1:
@@ -107,7 +116,12 @@ def main():
     ap.add_argument("--desde", type=dt.date.fromisoformat)
     ap.add_argument("--hasta", type=dt.date.fromisoformat, default=dt.date.today() + dt.timedelta(days=1))
     ap.add_argument("--diario", action="store_true")
+    ap.add_argument("--solo", nargs="+", metavar="CONSULTA",
+                    help="solo estas consultas de params.json (p. ej. al agregar una nueva al histórico)")
     a = ap.parse_args()
+    consultas = {k: v for k, v in CONSULTAS.items() if not a.solo or k in a.solo}
+    if a.solo and len(consultas) != len(a.solo):
+        ap.error(f"consultas desconocidas: {set(a.solo) - set(CONSULTAS)}")
     SALIDA.parent.mkdir(parents=True, exist_ok=True)
     vistos = cargar_vistos()
     fallos = []
@@ -123,7 +137,7 @@ def main():
         d = a.desde
         while d < a.hasta:
             h = min(d + dt.timedelta(days=7), a.hasta)
-            nuevas = sum(ventana(cid, c, d, h, vistos, fallos) for cid, c in CONSULTAS.items())
+            nuevas = sum(ventana(cid, c, d, h, vistos, fallos) for cid, c in consultas.items())
             print(f"{d} → {h}: {nuevas} nuevas (total {len(vistos)})", flush=True)
             d = h
     else:

@@ -61,8 +61,8 @@ def buscar(empresa, idx):
         if k in idx:
             return sorted(idx[k]), "exacto"
     m = re.match(r"^linea\s+([0-9]{1,4})$", e)
-    if m:  # "línea 73" → 73A, 73B, 73-1…
-        cods = {c for k, v in idx.items() if re.fullmatch(rf"linea {m.group(1)}[a-z0-9]", k) for c in v}
+    if m:  # "línea 73" → 73A, 73B (solo letra: "línea 10" no debe arrastrar las 101–108)
+        cods = {c for k, v in idx.items() if re.fullmatch(rf"linea {m.group(1)}[a-z]", k) for c in v}
         if cods:
             return sorted(cods), "familia"
     if len(sin_art) >= 4:  # nombre dentro de la razón social oficial: "z buss" → "... Z BUSS S.A."

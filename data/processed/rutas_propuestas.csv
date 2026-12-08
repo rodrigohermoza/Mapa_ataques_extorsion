@@ -1,149 +1,316 @@
 id,fecha,distrito,empresa,pistas,n_candidatas,rutas_propuestas,confianza,rutas_en_distrito,titular
-A-0003,2024-08-28,Comas,el mandarino,,0,,,65,Guerra por cobro de cupos en Comas: Conductores de Transportes ‘El Mandarino’ toman desesperada decisión tras asesinato
-A-0004,2024-08-30,Villa María del Triunfo,,,0,,,80,Tiroteo descomunal en VMT: sicarios disparan más de 20 veces contra bus de transporte público
-A-0008,2024-09-18,San Martín de Porres,,,0,,,174,Extorsionadores disparan 7 veces contra buses Corazón de Jesús en SMP y amenazan con matar a conductor
-A-0010,2024-10-08,Callao,,punto (Avenida Canta Callao); vía Avenida Canta Callao,20,,,149,Atacan a bus de transporte público en la avenida Canta Callao en medio del paro de transportistas de este 11 de octubre
-A-0011,2024-10-09,Independencia,,,0,,,94,Independencia: detonan un artefacto explosivo en un paradero informal de combis en Payet
-A-0013,2024-10-23,Carabayllo,,,0,,,54,Nuevo ataque de presuntos extorsionadores contra bus en Carabayllo: “Pensé que ya estaba muerto”
-A-0015,2024-10-30,Villa María del Triunfo,,,0,,,80,Empresa de transporte extorsionada en VMT sufre atentado por “cambio de administración”: nueva banda criminal le exige pago
-A-0019,2024-11-11,Santa Anita,,,0,,,,Santa Anita: pasajeros de un bus fueron atacado a balazos %
-A-0020,2024-11-12,San Juan de Miraflores,,,0,,,127,Transportistas no están a salvo ni pagando ‘cupo’: balean bus con pasajeros en SJM por disputa de bandas
-A-0023,2024-12-04,Villa María del Triunfo,,,0,,,80,Atacan a balazos combi de ruta La Tablada en Villa María del Triunfo por presunto cobro de cupos
-A-0025,2024-12-15,San Martín de Porres,,,0,,,174,SMP: Chofer fue asesinado a balazos por no pagar cupo de 10 soles
-A-0028,2024-12-23,San Juan de Lurigancho,,,0,,,88,San Juan de Lurigancho: Explosivo detonó en el interior de bus de transporte público y dejó una persona herida
-A-0029,2024-12-29,Ate,,,0,,,144,Pistoleros en moto acribillan a bus con más de 40 pasajeros en Huaycán: Chofer fue herido en la pierna
-A-0031,2025-01-13,San Martín de Porres,,,0,,,174,San Martín de Porres: extorsionadores asesinan a chofer de cúster de siete balazos
-A-0032,2025-01-13,El Agustino,,,0,,,122,Extorsionador finge ser pasajero y balea a chofer en el Agustino %
-A-0035,2025-01-23,Chorrillos,,,0,,,53,Nuevo atentado contra el transporte público: Chofer herido de bala tras ataque a bus en Chorrillos
-A-0036,2025-01-23,San Juan de Miraflores,etcimosa,,0,,,127,Balean bus de la empresa Etcimosa en San Juan de Miraflores: niña de 6 años fue herida con bala perdida
-A-0037,2025-02-01,Callao,,punto (Avenida Argentina); vía Avenida Argentina,11,,,149,Balean combi de transporte con chofer abordo en el Callao: es su segundo atentado por extorsión en solo 3 días
-A-0039,2025-02-05,Lurín,,,0,,,51,Paro de transportistas contra la extorsión: sujetos balean bus lleno de pasajeros en Lurín y dejan varios heridos
-A-0044,2025-04-02,San Martín de Porres,,,0,,,174,SMP: asesinan a chofer de ruta ‘S’ y bus termina estrellándose | FOTOS
-A-0045,2025-04-03,Comas,,,0,,,65,"Sicarios atacan a combi en Comas y dejan un muerto y cuatro heridos, entre ellos un menor de 2 años grave"
-A-0048,2025-04-08,San Miguel,,punto (Avenida Venezuela); vía Avenida Venezuela,8,1007 1148 1149 1218 1223 1234 1286 1316,baja,107,"Extorsionadores matan a chofer de combi y balean a otro en Av. Venezuela, en San Miguel: “Pasajeros se tiraron al suelo”"
-A-0049,2025-04-13,San Martín de Porres,,,0,,,174,Extorsionadores balearon a conductor de bus que llevaba pasajeros en San Martín de Porres
-A-0050,2025-04-25,Ate,,,0,,,144,Un bus del Corredor Rojo fue atacado a balazos en Ate: empresa exige respuesta inmediata
-A-0051,2025-04-25,La Molina,,,0,,,24,La Molina: delincuentes disparan contra bus del Corredor Rojo y dejan nota extorsiva
-A-0056,2025-05-05,San Martín de Porres,,,0,,,174,"Chofer de bus Vipusa exige justicia tras ataque a balazos en SMP: ""Tres compañeros han perdido la vida"""
-A-0057,2025-05-05,Independencia,,,0,,,94,Independencia: Extorsionadores atacan a balazos a bus
-A-0059,2025-05-13,Cercado de Lima,,,0,,,257,Un conductor de transporte público fue asesinado a balazos en el Cercado de Lima
-A-0060,2025-05-19,Independencia,,,0,,,94,Niño muere tras ataque a balazos contra una combi en Independencia: familiares velan sus restos y exigen justicia
-A-0063,2025-06-05,Chorrillos,,,0,,,53,ATACAN COMBI CON PASAJEROS en Chorrillos por presunto cobro de cupos | VIDEO
-A-0065,2025-06-11,Callao,,punto (Avenida Perú),22,,,149,"Nuevo ataque extorsivo: disparan contra cobrador y chofer de combi en avenida Perú, en el Callao"
-A-0066,2025-06-11,Santa Anita,,,0,,,,Santa Anita: Extorsionadores balean bus de transporte con pasajeros y exigen cupos a la empresa
-A-0068,2025-06-23,San Juan de Lurigancho,,,0,,,88,Transportes Santa Catalina suspende servicio de buses tras ataque armado en SJL
-A-0069,2025-06-23,San Martín de Porres,,,0,,,174,SMP: falso pasajero asesina a balazos a chofer de cúster
-A-0071,2025-06-28,San Martín de Porres,,,0,,,174,Siguen los atentados contra transportistas en Lima: chofer de combi fue asesinado a balazos en SMP
-A-0076,2025-07-28,Los Olivos,,,0,,,115,"El Rápido pagaba S/300.000 a 5 bandas para no ser atacados, pero nueva organización asesinó a chofer en Los Olivos"
-A-0078,2025-08-08,San Martín de Porres,,,0,,,174,Sicarios atacaron a balazos un bus lleno de pasajeros en SMP: cobrador murió en el atentado
-A-0080,2025-08-12,Carabayllo,,,0,,,54,Extorsionadores detonan explosivo dentro de un bus con pasajeros: tres personas resultaron heridas en Carabayllo
-A-0083,2025-08-14,Los Olivos,,,0,,,115,Atacan a balazos a bus de transporte público y hieren a chofer en Los Olivos
-A-0086,2025-08-22,Callao,,punto (Avenida Canta Callao); vía Avenida Canta Callao,20,,,149,Atacan con explosivo a cúster en la Av. Canta Callao: conductor queda grave tras atentado
-A-0087,2025-08-22,Santa Anita,,,0,,,,Terror en el transporte público: Chofer de combi es acribillado en Santa Anita y otro herido por ataque explosivo en SMP
-A-0088,2025-08-23,San Martín de Porres,,,0,,,174,🔴🔵Extorsionadores lanzan granada al interior de custer: Explosivo detonó y dejó graves daños en SMP
-A-0092,2025-08-27,Santa Anita,,,0,,,,Santa Anita: Asesinan a balazos a chofer de cúster frente a pasajeros
-A-0093,2025-08-28,El Agustino,,,0,,,122,Chofer asesinado por sicarios al abordar bus en El Agustino
-A-0096,2025-09-04,Pachacámac,,,0,,,19,"Ataque a bus lleno de pasajeros en Manchay deja un muerto y tres heridos, en medio de la ola de extorsiones y sicariato en Lima"
-A-0098,2025-09-12,Villa El Salvador,,,0,,,67,Villa El Salvador: Matan a balazos a chofer de una combi por cobro de cupos
-A-0099,2025-09-12,Los Olivos,,,0,,,115,Sujetos balean bus lleno de pasajeros frente a la Municipalidad de Los Olivos
-A-0100,2025-09-13,Carabayllo,,,0,,,54,Bus lleno de pasajeros fue atacado a balazos en Carabayllo: chofer resultó herido
-A-0101,2025-09-15,Cercado de Lima,,,0,,,257,Terror en el Cercado de Lima: chofer y pasajera resultaron heridos tras ataque a balazos contra una combi
-A-0103,2025-09-17,Comas,,,0,,,65,Ataque de extorsionadores deja heridos a chofer de bus y a su hija en Comas: empresa de transportes sufrió otro atentado días atrás
-A-0110,2025-10-01,Callao,,,0,,,149,Un muerto y dos heridos en ataque armado contra combi llena de pasajeros en el Callao [VIDEO]
-A-0114,2025-10-07,Santa Anita,,,0,,,,Incendian bus de transporte público en plena vía pública en Santa Anita
-A-0115,2025-10-17,Lurín,,,0,,,51,Nuevo ataque extorsivo a combi en Lurín deja al menos un fallecido: sicarios dispararon contra unidad y dejaron otros pasajeros heridos
-A-0119,2025-10-24,Callao,,punto (Avenida Néstor Gambetta); vía Avenida Néstor Gambetta,7,1227 1433 1440 1448 1455 1457 1460,baja,149,"Exitosa Noticias. . 🔴🔵#InformamosYOpinamos 🗯🗯 | Nuevo crimen en pleno estado de emergencia. En el Callao, un chofer de combi fue asesinado a balazos. Según testigos, dos sujetos motorizados interceptaron al conductor. Víctima fue trasladado a un hos"
-A-0121,2025-10-28,San Juan de Miraflores,,,0,,,127,San Juan de Miraflores: Extorsionadores balean combi llena de pasajeros
-A-0126,2025-11-04,Chorrillos,etul,,0,,,53,Sicarios disparan contra bus de ETUL 4 en Chorrillos previo a paro de transportes
-A-0128,2025-11-11,Villa María del Triunfo,,,0,,,80,Villa María del Triunfo: Delincuentes atacan a balazos bus de transporte público conocido como “Los Chinos”
-A-0129,2025-11-11,Callao,,,0,,,149,Un chofer de combi fue asesinado a balazos en el Callao
-A-0131,2025-11-16,San Juan de Miraflores,linea a2,,0,,,127,"🔴🔵#LaVozDeLosPueblos📢📢 | Crimen en San Juan de Miraflores. Sicarios dispararon contra una combi de la Línea A2 mientras transitaba por Pamplona Alta. Un joven pasajero, de 25 años, perdió la vida producto del ataque. 📻 95.5 FM 📡 6.1 señal digital a"
-A-0133,2025-11-24,Carabayllo,,,0,,,54,"Exitosa Noticias. . 🔴🔵#ExitosaPerú🇵🇪🇵🇪 | El conductor de una miniván informal y una pasajera resultaron heridos durante un ataque extorsivo ocurrido en Carabayllo. La hermana de la pasajera denunció que, pese a la gravedad de sus heridas, aún no ha"
-A-0134,2025-11-25,Callao,,,0,,,149,Canta Callao: Cúster es atacada a balazos y conductor se salva tras tirarse al piso
-A-0136,2025-12-01,Callao,,,0,,,149,Transportistas del Callao recibieron amenaza minutos antes de atentado a buses Nueva Estrella: “Tienes que alinearte”
-A-0139,2025-12-04,Chorrillos,etcimosa,,0,,,53,Buses de la empresa Etcimosa no han salido a circular tras asesinato de chofer en Chorrillos
-A-0140,2025-12-17,San Martín de Porres,,,0,,,174,Extorsionadores balean cúster con pasajeros y dejan un herido en San Martín de Porres: sería el quinto ataque contra línea de transporte
-A-0146,2026-01-04,La Molina,,,0,,,24,Asesinan a conductor de bus en ruta Lurigancho–La Molina
-A-0150,2026-01-08,Santiago de Surco,,,0,,,141,"Un muerto y dos heridos graves tras atentado a combi colectivera a metros del paradero Soyuz, límite de Surco y SJM"
-A-0153,2026-01-14,Carabayllo,,,0,,,54,Nuevo atentado contra transportistas: explosión en Carabayllo deja cinco heridos a pocas horas del paro
-A-0155,2026-01-20,Callao,nestor gambeta,,0,,,149,Extorsionan a línea de transporte Callao – Ate y pistoleros en moto atacan a uno de sus buses con pasajeros
-A-0158,2026-01-21,,verdecitos,,0,,,,Línea 'Los Verdecitos' suspende servicio tras feroz ataque a balazos
-A-0160,2026-01-29,San Juan de Lurigancho,el mandarino,,0,,,88,Disparan a conductores de empresa de transporte El Mandarino en San Juan de Lurigancho
-A-0162,2026-02-05,Comas,el mandarino,,0,,,65,Exitosa Noticias. . 🔴🔵#ExitosaPerú🇵🇪🇵🇪 | La empresa de transportes 'El Mandarino' ha decidido paralizar su servicio debido a los recientes atentados sufridos en menos de un mes. Trabajadores denunciaron que han recibido amenazas de al menos cinco
-A-0163,2026-02-06,Ventanilla,acorsa,,0,,,62,Atacan a balazos a cobradora de combi de empresa Acorsa de la ruta Callao–Pachacútec en Ventanilla
-A-0165,2026-02-07,Callao,,punto (Avenida Néstor Gambetta); vía Avenida Néstor Gambetta,7,1227 1433 1440 1448 1455 1457 1460,baja,149,Callao: Choferes de combis hicieron plantón en av. Néstor Gambetta en protesta por atentado que dejó a cobradora baleada
-A-0167,2026-02-09,Lurín,el marron,,0,,,51,"🔴🔵#ExitosaPerú🇵🇪🇵🇪 | En Lurín, un conductor de transporte público de la línea 'El Marrón' perdió la vida en plena ruta tras ser atacado por un presunto extorsionador. 📻 95.5 FM 📡 6.1 señal digital abierta 📺 Movistar: 34 SD - 734 HD 🌐 http://exitosanoticias.p"
-A-0168,2026-02-10,Pueblo Libre,,punto (Avenida Bolívar),16,,,52,"Auto dispara cerca de bus Pesquero en Pueblo Libre, días después de ataque mortal a conductor de la misma empresa"
-A-0172,2026-02-17,Cercado de Lima,,,0,,,257,Cercado de Lima: asesinan a balazos a chofer de combi frente a su familia y pasajeros
-A-0173,2026-02-17,Comas,,,0,,,65,"Exitosa Noticias. . 🔴🔵#ElInformativoDeExitosa📺📺 | Cerca de las 3.00 de la mañana de este martes 17 de febrero se registró un ataque con arma de fuego contra buses de la empresa conocida como ‘Los Azulitos’ en Comas. Además, dejaron una nota intimid"
-A-0174,2026-02-19,Santa Anita,,,0,,,,"Exitosa Noticias. . 🔵🔴 Un bus de transporte público fue baleado la noche del 18 de febrero en Santa Anita. Un sicario disparó hasta siete veces contra la unidad, dejando herido al conductor en el brazo. El vehículo no llevaba pasajeros. La Policía investiga el"
-A-0177,2026-02-22,Rímac,,,0,,,101,Rímac: asesinan a chofer de colectivo en paradero de Acho en la Vía de Evitamiento
-A-0178,2026-02-23,Callao,,,0,,,149,"Exitosa Noticias. . 🔴🔵#ExitosaTeEscucha 🎤 | Terror en el Callao. Tras el asesinato de dos conductores en menos de un día, pasajeros expresaron su preocupación por utilizar buses de transporte público. 📻 95.5 FM 📡 6.1 señal digital abierta 📺 Movistar: 552"
-A-0181,2026-02-25,San Bartolo,,,0,,,6,Asesinan a joven chofer de bus de ruta San Bartolo: sicarios dispararon frente a pasajeros en Villa El Salvador
-A-0182,2026-02-25,Comas,azulitos,,0,,,65,Comas: a plena luz del día extorsionador finge ser pasajero y dispara a chofer de línea ‘Los Azulitos’
-A-0183,2026-02-25,Lurín,,,0,,,51,Lurín: choferes de la empresa ‘San Bartolo’ suspenden servicio tras asesinato de conductor
-A-0184,2026-03-04,Callao,,punto (Avenida Néstor Gambetta); vía Avenida Néstor Gambetta,7,1227 1433 1440 1448 1455 1457 1460,baja,149,"Exitosa Noticias. . 🔴🔵#HablemosClaro💬💬 | Un joven de 19 años que se desempeñaba como conductor de combi fue asesinado a balazos en la Av. Néstor Gambetta, en el Callao. Sicarios dejaron una nota extorsiva tras perpetrar el ataque. Compañeros del t"
-A-0188,2026-03-11,Comas,el mandarino,,0,,,65,"🔴🔵#ExitosaPerú🇵🇪🇵🇪 | En Comas, un bus de la empresa de transporte público Los Mandarinos sufrió un atentado cuando se encontraba frente a un condominio. El vehículo tenía pasajeros a bordo. 📻 95.5 FM 📡 6.1 señal digital abierta 📺 Movistar: 552 SD -"
-A-0192,2026-03-17,Callao,,punto (Avenida Argentina); vía Avenida Argentina,11,,,149,Exitosa Noticias. . 🔴🔵 Callao: conductor muere y cobradora queda grave tras ataque de sicarios a combi en Av. Argentina. 📻 95.5 FM 📡 6.1 señal digital abierta 📺 Movistar: 552 SD - 774 HD 🌐 exitosanoticias.pe
-A-0195,2026-03-23,Cercado de Lima,ruta b,,0,,,257,Atacan a balazos a combis de la ‘Ruta B’ en Cercado de Lima: dejan al menos cinco heridos
-A-0196,2026-03-23,Callao,,,0,,,149,Transportistas de la ruta de combis Lima - Callao afirman ser víctimas de extorsión y temen un nuevo atentado
-A-0199,2026-04-02,,vip,,0,,,,"Exitosa Noticias. . 🔴🔵#ElInformativoDeExitosa📺📺 | El general de la Policía Nacional, Óscar Arriola, aseguró tener información avanzada que permitirá dar con el paradero de los responsables al ataque armado contra un bus de la empresa de transportes VIP"
-A-0200,2026-04-07,Callao,,,0,,,149,"🔴🔵#ExitosaPerú🇵🇪🇵🇪 | Presuntos extorsionadores incendiaron una combi a pocas cuadras de la Municipalidad del Callao, desatando preocupación entre los vecinos de la zona. Los residentes exigen mayor presencia policial y medidas urgentes frente al a"
-A-0203,2026-04-15,Comas,,,0,,,65,"Exitosa Noticias. . 🔴🔵#InformamosYOpinamos 🗯🗯 | En la tarde de este miércoles se registró un nuevo ataque contra el transporte, luego de que unos delincuentes atacaran a balazos una combi en Comas. El hecho ocurrió en las intersecciones de las avenid"
-A-0207,2026-04-17,Chorrillos,etulasa,,0,,,53,"🔴🔵#ExitosaPerú🇵🇪🇵🇪 | En Chorrillos, criminales dispararon hasta 8 veces contra bus de la empresa ""Etulasa"", mientras se encontraba lleno de pasajeros. 📻 95.5 FM 📡 6.1 señal digital abierta 📺 Movistar: 34 SD - 734 HD 🌐 http://exitosanoticias.pe"
-A-0211,2026-04-22,Comas,,,0,,,65,"Exitosa Noticias. . 🔴🔵 #ExitosaPerú🇵🇪🇵🇪 | El pasado martes 21 de abril, en el distrito de Comas, un chofer de una combi fue acribillado en el interior de su vehículo por no pagar cupos a extorsionadores. 📻 95.5 FM 📡 6.1 señal digital abierta 📺 Movistar: 552"
-A-0212,2026-04-23,Callao,,punto (Avenida Argentina); vía Avenida Argentina,11,,,149,Exitosa Noticias. . 🔴🔵 #HablemosClaro💬💬 | Crimen en el Callao a plena luz del día luego que un chofer y cobrador de la E.T. Perla Argentina terminaran heridos luego de ser atacados con disparos. 📻 95.5 FM 📡 6.1 señal digital abierta 📺 Movistar: 34 SD - 73
-A-0214,2026-04-26,,e.t.s.m. sur,,0,,,,"Exitosa Noticias. . 🔴🔵#ElInformativoDeExitosa📺📺 | La empresa de transporte E.T.S.M. Sur paralizó parcialmente sus funciones luego de sufrir un atentado. La situación ha generado preocupación entre trabajadores y usuarios, mientras las autoridades investi"
-A-0215,2026-04-28,,lima sur,empresa lima sur,1,1275,alta,,"🔴🔵 #HablemosClaro💬💬 | Choferes de la empresa de transporte Lima Sur retomaron sus labores luego de las amenazas y del ataque criminal que sufrieron recientemente. Actualmente, agentes de la Policía Nacional vienen custodiando los buses en su patri"
+A-0002,2024-08-28,Comas,el mandarino,,0,,,65,"🔴🔵 Un chófer de la empresa de transportes 'El Mandarino' perdió la vida a causa de un ataque sicarial. Los perpetradores dejaron un mensaje advirtiendo a la compañía de que asesinarán a otro conductor si continúan pagando cupos a un sujeto denominado 'El Monstruo'.
+
+🌐Más información en: https://www.exitosanoticias.pe."
+A-0003,2024-08-30,Villa María del Triunfo,,,0,,,80,Tiroteo descomunal en VMT: sicarios disparan más de 20 veces contra bus de transporte público
+A-0005,2024-09-06,Pachacámac,,,0,,,19,Manchay: pasajera de 60 años muere tras nuevo ataque a transporte público
+A-0010,2024-09-18,San Martín de Porres,,,0,,,174,Extorsionadores disparan 7 veces contra buses Corazón de Jesús en SMP y amenazan con matar a conductor
+A-0013,2024-09-25,Comas,,,0,,,65,Comas: extorsionadores asesinan a chofer de combi que se negó a pagar cupo de 7 soles
+A-0014,2024-10-08,Callao,,,0,,,149,Terror en combi del Callao: cuatro personas fueron asesinadas por sicario que fingió ser pasajero
+A-0015,2024-10-09,Independencia,,,0,,,94,Terror en Independencia y VMT: extorsionadores dejan granadas de guerra en paradero de combis y ferretería
+A-0017,2024-10-23,Carabayllo,,,0,,,54,Nuevo ataque de presuntos extorsionadores contra bus en Carabayllo: “Pensé que ya estaba muerto”
+A-0018,2024-10-30,Villa María del Triunfo,,,0,,,80,Empresa de transporte extorsionada en VMT sufre atentado por “cambio de administración”: nueva banda criminal le exige pago
+A-0021,2024-11-11,Santa Anita,,,0,,,,Santa Anita: pasajeros de un bus fueron atacado a balazos %
+A-0026,2024-12-04,Villa María del Triunfo,,,0,,,80,Atacan a balazos combi de ruta La Tablada en Villa María del Triunfo por presunto cobro de cupos
+A-0028,2024-12-15,San Martín de Porres,,,0,,,174,SMP: Chofer fue asesinado a balazos por no pagar cupo de 10 soles
+A-0030,2024-12-20,Comas,tono centella,,0,,,65,Delincuentes atacaron bus de Toño Centella en Comas
+A-0032,2024-12-23,San Juan de Lurigancho,,,0,,,88,San Juan de Lurigancho: Explosivo detonó en el interior de bus de transporte público y dejó una persona herida
+A-0033,2024-12-29,Ate,,,0,,,144,Pistoleros en moto acribillan a bus con más de 40 pasajeros en Huaycán: Chofer fue herido en la pierna
+A-0035,2025-01-13,San Martín de Porres,,,0,,,174,San Martín de Porres: extorsionadores asesinan a chofer de cúster de siete balazos
+A-0036,2025-01-13,El Agustino,,,0,,,122,Extorsionador finge ser pasajero y balea a chofer en El Agustino: empresa se reunió con MTC para mayor seguridad
+A-0038,2025-01-23,Chorrillos,,,0,,,53,Nuevo atentado contra el transporte público: Chofer herido de bala tras ataque a bus en Chorrillos
+A-0039,2025-01-23,San Juan de Miraflores,etcimosa,,0,,,127,Balean bus de la empresa Etcimosa en San Juan de Miraflores: niña de 6 años fue herida con bala perdida
+A-0040,2025-01-23,Ate,,,0,,,144,Ate: una mujer murió durante ataque a balazos a colectivo informal
+A-0041,2025-02-01,Callao,,punto (Avenida Argentina); vía Avenida Argentina,11,,,149,Balean combi de transporte con chofer abordo en el Callao: es su segundo atentado por extorsión en solo 3 días
+A-0043,2025-02-21,San Juan de Lurigancho,urbanitos,,0,,,88,Asesinan a chofer de combi de empresa Urbanitos a pocas cuadras de paradero en San Juan de Lurigancho
+A-0044,2025-02-27,Cercado de Lima,,vía Avenida Arequipa,2,1263 1463,alta,257,Terror en la Av. Arequipa: asesinan a chofer de colectivo y su pasajero en el Cercado de Lima
+A-0050,2025-03-27,Santa Anita,,,0,,,,Extorsionadores balean combi: hieren al chofer y matan a su esposa mientras graban el ataque en Santa Anita
+A-0051,2025-04-02,San Martín de Porres,,,0,,,174,Asesinato a transportista en SMP: Choferes de Aquarius denuncian que empresa les descontaba para pagar a extorsionadores
+A-0052,2025-04-03,Comas,,,0,,,65,"Sicarios atacan a combi en Comas y dejan un muerto y cuatro heridos, entre ellos un menor de 2 años grave"
+A-0055,2025-04-08,San Miguel,,punto (Avenida Venezuela); vía Avenida Venezuela,8,1007 1148 1149 1218 1223 1234 1286 1316,baja,107,"Extorsionadores matan a chofer de combi y balean a otro en Av. Venezuela, en San Miguel: “Pasajeros se tiraron al suelo”"
+A-0057,2025-04-15,San Juan de Lurigancho,,,0,,,88,Asesinan a transportista en San Juan de Lurigancho
+A-0059,2025-04-25,Ate,corredor rojo,,0,,,144,"🔴🔵 Un bus del 'Corredor Rojo' de la línea 201 fue baleado por delincuentes que iban abordo de una moto lineal en el distrito de Ate, cerca al estadio Monumental. El chófer se salvó de milagro.
+
+🌐 Más información en: http://exitosanoticias.pe"
+A-0063,2025-05-03,Rímac,,,0,,,101,Atentado en el Rímac: Acribillan a chofer de colectivo en la avenida Alcázar
+A-0064,2025-05-05,Independencia,,,0,,,94,Independencia: Extorsionadores atacan a balazos a bus
+A-0065,2025-05-07,Santa Anita,,,0,,,,Atentado contra Vipusa: Lanzan bomba molotov contra bus de transporte público en Santa Anita
+A-0066,2025-05-09,San Juan de Lurigancho,,,0,,,88,"Conductor de buses quemados tras extorsiones en SJL: ""Era mi único sustento, exigían S/100 por carro"""
+A-0068,2025-05-13,Cercado de Lima,,,0,,,257,Un conductor de transporte público fue asesinado a balazos en el Cercado de Lima
+A-0069,2025-05-17,Independencia,,,0,,,94,Niño muere tras ataque a balazos contra una combi en Independencia: familiares velan sus restos y exigen justicia
+A-0070,2025-05-24,La Victoria,,,0,,,90,Chofer de colectivo fue asesinado a balazos en La Victoria: familiares señalan que era víctima de amenazas
+A-0073,2025-06-05,Chorrillos,,,0,,,53,ATACAN COMBI CON PASAJEROS en Chorrillos por presunto cobro de cupos | VIDEO
+A-0075,2025-06-11,Callao,,punto (Avenida Perú),22,,,149,"Nuevo ataque extorsivo: disparan contra cobrador y chofer de combi en avenida Perú, en el Callao"
+A-0076,2025-06-11,Santa Anita,,,0,,,,Santa Anita: Extorsionadores balean bus de transporte con pasajeros y exigen cupos a la empresa
+A-0079,2025-06-23,San Martín de Porres,,,0,,,174,Terror en SMP: falso pasajero asesina a conductor de cúster Translima y Fiscalía abre investigación urgente
+A-0080,2025-06-28,San Martín de Porres,,,0,,,174,Siguen los atentados contra transportistas en Lima: chofer de combi fue asesinado a balazos en SMP
+A-0083,2025-07-08,,cooperativa zaracay,,0,,,,Ataque armado a bus de Cooperativa Zaracay deja tres heridos
+A-0085,2025-07-12,Santa Anita,,,0,,,,Extorsionador dispara a chofer en Santa Anita
+A-0087,2025-07-19,Callao,,punto (Avenida Canta),25,,,149,"Sujetos armados asesinan a joven conductor en la av. Canta, límite entre Callao y Lima"
+A-0091,2025-08-12,Carabayllo,,,0,,,54,Extorsionadores detonan explosivo dentro de un bus con pasajeros: tres personas resultaron heridas en Carabayllo
+A-0093,2025-08-14,Los Olivos,,,0,,,115,Atacan a balazos a bus de transporte público y hieren a chofer en Los Olivos
+A-0097,2025-08-23,San Martín de Porres,,,0,,,174,🔴🔵Extorsionadores lanzan granada al interior de custer: Explosivo detonó y dejó graves daños en SMP
+A-0100,2025-08-27,Santa Anita,,,0,,,,Santa Anita: Asesinan a balazos a chofer de cúster frente a pasajeros
+A-0101,2025-08-28,El Agustino,,,0,,,122,Chofer asesinado por sicarios al abordar bus en El Agustino
+A-0106,2025-09-12,Los Olivos,,,0,,,115,Sujetos balean bus lleno de pasajeros frente a la Municipalidad de Los Olivos
+A-0107,2025-09-13,Carabayllo,,,0,,,54,Bus lleno de pasajeros fue atacado a balazos en Carabayllo: chofer resultó herido
+A-0108,2025-09-15,Cercado de Lima,,,0,,,257,Terror en el Cercado de Lima: chofer y pasajera resultaron heridos tras ataque a balazos contra una combi
+A-0109,2025-09-17,Comas,,,0,,,65,Ataque de extorsionadores deja heridos a chofer de bus y a su hija en Comas: empresa de transportes sufrió otro atentado días atrás
+A-0112,2025-09-23,Callao,,,0,,,149,Michael Alva Reyes asesinado en colectivo en el Callao
+A-0113,2025-09-24,Cercado de Lima,,,0,,,257,Combi que cubre la ruta Lima-Callao termina quemada en pleno Cercado: se sospecha de caso de extorsión
+A-0123,2025-10-17,Lurín,,,0,,,51,Nuevo ataque extorsivo a combi en Lurín deja al menos un fallecido: sicarios dispararon contra unidad y dejaron otros pasajeros heridos
+A-0127,2025-10-24,Callao,liventur. transportistas,punto (Avenida Néstor Gambetta); vía Avenida Néstor Gambetta,7,1227 1433 1440 1448 1455 1457 1460,baja,149,"Exitosa Noticias. . 🔴🔵En la avenida Néstor Gambetta (Callao) cayó asesinado un conductor de la empresa Liventur. Transportistas bloquearon el paradero Santa Fe para reclamar controles reales contra las motos lineales y respuestas concretas al estado de emergencia. Exigen seguridad y justicia.
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 34 SD - 734 HD
+🌐 http://exitosanoticias.pe"
+A-0128,2025-10-26,Ventanilla,,,0,,,62,Matan a chofer de combi a pesar de la emergencia: Lo asesinan en pleno recorrido en Ventanilla
+A-0132,2025-11-06,Lurigancho-Chosica,,,0,,,39,Sicarios asesinan chofer que hacía colectivo en Lurigancho-Chosica
+A-0134,2025-11-11,Callao,,,0,,,149,Nuevo asesinato de chofer de la ruta Lima - Callao hoy martes pese al estado de emergencia
+A-0136,2025-11-16,San Juan de Miraflores,linea a2,,0,,,127,"🔴🔵#LaVozDeLosPueblos📢📢 | Crimen en San Juan de Miraflores. Sicarios dispararon contra una combi de la Línea A2 mientras transitaba por Pamplona Alta. Un joven pasajero, de 25 años, perdió la vida producto del ataque. 📻 95.5 FM 📡 6.1 señal digital a"
+A-0137,2025-11-18,Puente Piedra,,,0,,,41,"🔴🔵En Puente Piedra, cinco buses quedaron totalmente calcinados y uno terminó con daños parciales dentro del patio de maniobras de una empresa de transportes. La Policía aún investiga qué originó la quema de las unidades y no ha confirmado la causa"
+A-0139,2025-11-24,Carabayllo,,,0,,,54,"Exitosa Noticias. . 🔴🔵#ExitosaPerú🇵🇪🇵🇪 | El conductor de una miniván informal y una pasajera resultaron heridos durante un ataque extorsivo ocurrido en Carabayllo. La hermana de la pasajera denunció que, pese a la gravedad de sus heridas, aún no ha"
+A-0143,2025-12-07,San Martín de Porres,,,0,,,174,Chofer asesinado por sicarios en San Martín de Porres
+A-0144,2025-12-17,San Martín de Porres,,,0,,,174,Extorsionadores balean cúster con pasajeros y dejan un herido en San Martín de Porres: sería el quinto ataque contra línea de transporte
+A-0148,2026-01-03,San Martín de Porres,etmosa,,0,,,174,Nuevo atentado contra transportistas: chofer de la empresa Etmosa fue asesinado en San Martín de Porres
+A-0149,2026-01-06,Ventanilla,,,0,,,62,Extorsionador dispara contra combi con pasajeros en Ventanilla: transportistas denuncian amenazas diarias
+A-0153,2026-01-08,Santiago de Surco,,,0,,,141,"Un muerto y dos heridos graves tras atentado a combi colectivera a metros del paradero Soyuz, límite de Surco y SJM"
+A-0154,2026-01-08,Comas,,punto (Avenida Belaúnde Oeste),7,1005 1020 1023 1327 1328 1329 1339,baja,65,"🔵⚪ La PNP identificó al sicario responsable del asesinato de un chofer de combi en el distrito de Comas, quien murió tras ser abatido durante su fuga. El hecho se registró la madrugada de este jueves en la cuadra 6 de la avenida Belaúnde Oeste, cuando un"
+A-0156,2026-01-14,Carabayllo,,,0,,,54,Nuevo atentado contra transportistas: explosión en Carabayllo deja cinco heridos a pocas horas del paro
+A-0158,2026-01-20,Callao,nestor gambeta,,0,,,149,Extorsionan a línea de transporte Callao – Ate y pistoleros en moto atacan a uno de sus buses con pasajeros
+A-0159,2026-01-20,Chorrillos,,,0,,,53,¡Terror en Chorrillos! Extorsionadores incendian combi y dejan a transportistas bajo amenaza
+A-0161,2026-01-24,Puente Piedra,,,0,,,41,Puente Piedra: sicario se hace pasar por pasajero y balea a conductor de colectivo en Lima Norte
+A-0162,2026-01-27,Comas,,,0,,,65,Comas: atacan a balazos auto colectivo en el paradero Velasco
+A-0164,2026-01-29,San Juan de Lurigancho,el mandarino,,0,,,88,Atentado contra El Mandarino en San Juan de Lurigancho: balean a dos choferes de la empresa de transporte
+A-0166,2026-02-02,Ate,,punto (Paradero de Huaycán),24,,,144,Ate: Asesinan a chofer de combi en paradero de Huaycán
+A-0167,2026-02-04,Comas,,,0,,,65,El Mandarino sufre segundo ataque extorsivo en cuestión de días: sicarios dispararon contra colectivo en Comas
+A-0168,2026-02-04,Independencia,,,0,,,94,Asesinan a balazos a exmilitar en su colectivo en Independencia: familia señaló que pagaba cupos a banda criminal
+A-0169,2026-02-05,Los Olivos,,,0,,,115,Asesinan a chofer de transporte público en Los Olivos
+A-0170,2026-02-06,Ventanilla,acorsa,punto (Avenida Néstor Gambetta); vía Avenida Néstor Gambetta,9,1291 1293 1338 1423 1427 1433 1455 1457 1460,baja,62,Ventanilla paralizada: Transportistas bloquean la avenida Néstor Gambetta tras ataque a cobradora | VIDEO
+A-0173,2026-02-09,Lurín,el marron,,0,,,51,"🔴🔵#ExitosaPerú🇵🇪🇵🇪 | En Lurín, un conductor de transporte público de la línea 'El Marrón' perdió la vida en plena ruta tras ser atacado por un presunto extorsionador.
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 34 SD - 734 HD
+🌐 http://exitosanoticias.pe"
+A-0174,2026-02-10,Pueblo Libre,,punto (Avenida Bolívar),16,,,52,"Auto dispara cerca de bus Pesquero en Pueblo Libre, días después de ataque mortal a conductor de la misma empresa"
+A-0176,2026-02-15,San Martín de Porres,jc bus,,0,,,174,"Exitosa Noticias. . 🔴🔵#ExitosaPerú🇵🇪🇵🇪 | En San Martín de Porres, se produjo un ataque criminal contra un conductor de la empresa de transportes JC. La víctima falleció luego de recibir múltiples disparos.
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 34 SD - 734 HD
+🌐 http://exitosanoticias.pe"
+A-0177,2026-02-17,Cercado de Lima,ruta b,vía Avenida Morales Duárez,12,,,257,"🔴🔵#ExitosaPerú🇵🇪🇵🇪 | Un crimen fue registrado en la intersección de la Av. Morales Duárez con la calles 15 de agosto, en el Cercado de Lima. En dicho lugar, un chofer de combi de la 'Ruta B' fue asesinado por sicarios en presencia de su esposa e hijas.
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 34 SD - 734 HD
+🌐 http://exitosanoticias.pe"
+A-0181,2026-02-18,,loritos,,0,,,,Buses de ‘Los Loritos’ salieron a trabajar con normalidad tras ataque armado: choferes admiten estar atemorizados
+A-0182,2026-02-19,Santa Anita,,,0,,,,"Exitosa Noticias. . 🔵🔴 Un bus de transporte público fue baleado la noche del 18 de febrero en Santa Anita. Un sicario disparó hasta siete veces contra la unidad, dejando herido al conductor en el brazo. El vehículo no llevaba pasajeros. La Policía investiga el"
+A-0184,2026-02-22,Rímac,,,0,,,101,Rímac: asesinan a chofer de colectivo en paradero de Acho en la Vía de Evitamiento
+A-0188,2026-03-03,Callao,acorsa,punto (Avenida Néstor Gambetta); vía Avenida Néstor Gambetta,7,1227 1433 1440 1448 1455 1457 1460,baja,149,"Exitosa Noticias. . 🔴🔵#HablemosClaro💬💬 | Un joven de 19 años que se desempeñaba como conductor de combi fue asesinado a balazos en la Av. Néstor Gambetta, en el Callao. Sicarios dejaron una nota extorsiva tras perpetrar el ataque. Compañeros del t"
+A-0192,2026-03-11,Comas,el mandarino,,0,,,65,"🔴🔵#ExitosaPerú🇵🇪🇵🇪 | En Comas, un bus de la empresa de transporte público Los Mandarinos sufrió un atentado cuando se encontraba frente a un condominio. El vehículo tenía pasajeros a bordo. 📻 95.5 FM 📡 6.1 señal digital abierta 📺 Movistar: 552 SD -"
+A-0197,2026-03-19,Callao,,,0,,,149,Crimen avanza en pleno desgobierno: sicarios asesinan choferes y pasajeros en Lima y Callao
+A-0198,2026-03-23,Cercado de Lima,ruta b,,0,,,257,Atacan a balazos a combis de la ‘Ruta B’ en Cercado de Lima: dejan al menos cinco heridos
+A-0200,2026-03-25,Ate,,,0,,,144,Extorsionadores balean colectivo informal en Ate: Chofer y pasajeros fueron heridos
+A-0202,2026-03-27,Callao,,,0,,,149,"Exitosa Noticias. . 🔴🔵#HablemosClaro💬💬 | A metros de un comedor popular, extorsionadores incendiaron una combi que recorre Lima y Callao dejándola totalmente inservible. Dueños de la unidad pagaban 15 soles por trabajar con normalidad.
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 34 SD - 734 HD
+🌐 http://exitosanoticias.pe"
+A-0203,2026-03-29,San Martín de Porres,,,0,,,174,SMP: dos heridos tras ataque a balazos a transporte público
+A-0204,2026-04-07,Callao,,,0,,,149,"🔴🔵#ExitosaPerú🇵🇪🇵🇪 | Presuntos extorsionadores incendiaron una combi a pocas cuadras de la Municipalidad del Callao, desatando preocupación entre los vecinos de la zona. Los residentes exigen mayor presencia policial y medidas urgentes frente al a"
+A-0205,2026-04-15,Comas,,,0,,,65,"Exitosa Noticias. . 🔴🔵#InformamosYOpinamos 🗯🗯 | En la tarde de este miércoles se registró un nuevo ataque contra el transporte, luego de que unos delincuentes atacaran a balazos una combi en Comas. El hecho ocurrió en las intersecciones de las avenid"
+A-0208,2026-04-16,,sara bustani,,0,,,,Sujetos balean a chofer de Sara Bustani y desatan persecución hasta el Metro Puebla
+A-0211,2026-04-22,Comas,,,0,,,65,"Exitosa Noticias. . 🔴🔵 #ExitosaPerú🇵🇪🇵🇪 | El pasado martes 21 de abril, en el distrito de Comas, un chofer de una combi fue acribillado en el interior de su vehículo por no pagar cupos a extorsionadores.
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 552 SD - 774 HD
+🌐 exitosanoticias.pe"
+A-0212,2026-04-23,Callao,,punto (Avenida Argentina); vía Avenida Argentina,11,,,149,"Exitosa Noticias. . 🔴🔵 #HablemosClaro💬💬 | Crimen en el Callao a plena luz del día luego que un chofer y cobrador de la E.T. Perla Argentina terminaran heridos luego de ser atacados con disparos. 
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 34 SD - 734 HD
+🌐 http://exitosanoticias.pe"
+A-0214,2026-04-25,San Juan de Lurigancho,,,0,,,88,¡Asesinato y persecución en SJL! Sicarios acribillan a conductor tras feroz balacera contra vehículo
+A-0215,2026-04-30,San Miguel,,,0,,,107,¡Balacera en San Miguel! Sicario se hizo pasar por delivery y ejecutó a conductor a plena luz del día
 A-0216,2026-05-02,Cercado de Lima,,vía Avenida Enrique Meiggs,6,1132 1135 1136 1256 1263 1282,baja,257,Chofer de combi informal fue atacado a balazos en el Cercado de Lima
-A-0219,2026-05-14,Cercado de Lima,,,0,,,257,Exitosa Noticias. . 🔴🔵 Cercado de Lima: Extorsionadores asesinan a chófer de combi y dejan una pasajera herida. 📻 95.5 FM 📡 6.1 señal digital abierta 📺 Movistar: 552 SD - 774 HD 🌐 exitosanoticias.pe
-A-0220,2026-05-14,Santa Anita,,vía Óvalo Santa Anita,41,,,,Cobrador queda grave tras ser víctima de violento atentado en Santa Anita: extorsionadores incendiaron la combi pese a que seguía dentro
-A-0223,2026-05-19,Callao,,vía Avenida Miguel Grau,15,,,149,Callao: chofer de combi fue asesinado cuando iniciaba su jornada laboral
-A-0224,2026-05-19,Comas,,punto (Avenida Revolución); vía Avenida Revolución,8,1004 1014 1139 1176 1425 1432 1436 1444,baja,65,"🔴🔵 #ExitosaTeEscucha 🎤 | Terror en Comas. Un chofer de combi fue asesinado a balazos durante un ataque armado que también dejó a una pasajera herida. El violento hecho ha generado conmoción entre vecinos y transportistas, quienes exigen mayores"
-A-0225,2026-05-19,Ate,,,0,,,144,Exitosa Noticias. . 🔴🔵 Ate: Extorsionadores atacan a balazos a chófer de combi tras negarse a pagar el cupo de 20 soles diarios 📻 95.5 FM 📡 6.1 señal digital abierta 📺 Movistar: 552 SD - 774 HD 🌐 exitosanoticias.pe
-A-0226,2026-05-21,Ventanilla,,,0,,,62,🔴🔵Extorsionadores incendiaron combi estacionada en vivienda de Ventanilla. Los dueños se habían retirado de empresa de transportes que paga cupos.
-A-0227,2026-05-22,San Juan de Lurigancho,,,0,,,88,"Exitosa Noticias. . 🔴🔵 Familiares y amigos dieron el último adiós a Jorge Cárdenas Gavilán, el chofer de taxi colectivo asesinado a balazos en San Juan de Lurigancho mientras realizaba su ruta habitual. En medio del dolor, sus restos fueron trasladados por"
-A-0239,2026-06-16,Ventanilla,midivisa,,0,,,62,"🔴🔵 #ExitosaPerú🇵🇪🇵🇪 | En el distrito de Ventanilla, una combi de transporte público de la empresa 'Midivisa' sufrió un atentado presuntamente perpetrado por extorsionadores, dejando como saldo al conductor y a una pasajera heridos. 📻 95.5 FM 📡 6.1 señ"
-A-0241,2026-06-17,Callao,midivisa,vía Avenida Pachacútec; vía Avenida José Granda,4,1278 1279 1296 1477,media,149,"Exitosa Noticias. . 🔴🔵 #ExitosaPerú🇵🇪🇵🇪 | En el distrito de Ventanilla, una combi de transporte público de la empresa 'Midivisa' sufrió un atentado presuntamente perpetrado por extorsionadores, dejando como saldo al conductor y a una pasajera heridos. 📻"
-A-0243,2026-06-18,Carabayllo,,,0,,,54,🔴🔵 Carabayllo: Conductor y pasajera resultan heridos tras ataque a balazos contra miniván de los ‘Chaperitos’. 📻 95.5 FM 📡 6.1 señal digital abierta 📺 Movistar: 552 SD - 774 HD 🌐 exitosanoticias.pe
-A-0244,2026-06-22,San Juan de Miraflores,,vía Puente Atocongo,64,,,127,🔴🔵Terror en SJM: Chofer de combi perdió la vida tras ser baleado por extorsionadores a la altura del puente Atocongo (VIDEO)👇
-A-0246,2026-06-25,Puente Piedra,,,0,,,41,Balean a chofer de Z Buss en Puente Piedra
-A-0247,2026-06-25,Ventanilla,acorsa,,0,,,62,"🔴🔵 La violencia contra el transporte público suma una nueva víctima. Erick Juan Ricaldi Esteban, conductor de la empresa Acorsa, fue asesinado a balazos mientras realizaba su ruta en Ventanilla y con pasajeros a bordo. La Policía investiga si el crimen est"
-A-0250,2026-06-30,San Juan de Miraflores,,,0,,,127,San Juan de Miraflores: asesinan a guardia de seguridad de empresa de transporte la ‘W’
-A-0251,2026-07-01,Comas,,,0,,,65,Balean bus con pasajeros en Comas
-A-0252,2026-07-03,Callao,,,0,,,149,"Exitosa Noticias. . 🔴🔵 #HablemosClaro💬💬 | En el Callao, dos combis fueron quemadas en horas de la noche. Siniestro corresponde a un nuevo atentado por extorsionadores. 📻 95.5 FM 📡 6.1 señal digital abierta 📺 Movistar: 34 SD - 734 HD 🌐 http://exitosano"
-A-0253,2026-07-06,Lurigancho-Chosica,,vía Avenida Las Torres,27,,,39,"🔴🔵 Un conductor de combi y un transeúnte resultaron heridos tras un ataque armado registrado en la urbanización La Capitana, en Lurigancho-Chosica. Dos sujetos en motocicleta llegaron hasta un paradero de la avenida Las Torres y dispararon a quemarr"
-A-0258,2026-07-16,Callao,,vía Jirón Tumbes,18,,,149,🔴🔵 Un nuevo atentado al transporte se registró en el Callao. Un conductor de combi recibió hasta ocho disparos tras un ataque armado a manos de un sujeto en motocicleta quedando gravemente herido. La empresa de transporte ya había sido víctima de ex
-A-0261,2026-07-20,Cercado de Lima,,vía Avenida Colonial (las demás pistas no coinciden),1,1120,media,257,🔴🔵 #ExitosaPerú🇵🇪🇵🇪 | Un nuevo atentado se registró en el Cercado de Lima. Una combi que cubría la ruta Lima-Callao fue atacada a balazos en la avenida Colonial por sujetos que llegaron en motocicleta. 📻 95.5 FM 📡 6.1 señal digital abierta 📺 Movistar:
-A-0262,2026-07-20,Callao,,punto (Avenida Argentina); vía Avenida Argentina; vía Avenida Santa Rosa,1,1134,alta,149,"🔴🔵 Terror en el transporte público. Una combi que cubría la ruta Lima-Callao fue atacada a balazos en la avenida Colonial por sujetos que llegaron en motocicleta. La conductora Elizabeth Arroyo Humareda, de 44 años, recibió impactos de bala y falleció pe"
-A-0269,2026-08-09,Callao,,vía Plaza Dos de Mayo (las demás pistas no coinciden),6,1148 1149 1152 1156 1258 1284,baja,149,"Exitosa Noticias. . 🔴🔵 #ExitosaPerú | Un conductor de una combi informal que cubría la ruta entre Lima y Callao fue atacado a balazos por presuntos sicarios. El hecho ocurrió luego de que saliera de su paradero inicial, ubicado en la Plaza 2 de Mayo. Las au"
+A-0218,2026-05-14,Cercado de Lima,,,0,,,257,"Exitosa Noticias. . 🔴🔵 Cercado de Lima: Extorsionadores asesinan a chófer de combi y dejan una pasajera herida.
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 552 SD - 774 HD
+🌐 exitosanoticias.pe"
+A-0219,2026-05-14,Santa Anita,,vía Óvalo Santa Anita,41,,,,Cobrador queda grave tras ser víctima de violento atentado en Santa Anita: extorsionadores incendiaron la combi pese a que seguía dentro
+A-0221,2026-05-15,Los Olivos,,punto (Avenida Alfredo Mendiola); vía Avenida Alfredo Mendiola,30,,,115,"🔴🔵 🔴🔵  Momentos de terror se vivieron en Los Olivos luego de que extorsionadores atacaran a balazos una miniván de transporte informal en plena avenida Alfredo Mendiola. El atentado dejó dos pasajeras gravemente heridas y desató el pánico entre conductores y transeúntes. La Policía ya investiga el caso y busca identificar a los responsables mediante cámaras de seguridad instaladas en la zona.
+
+🌐Más información en: https://www.exitosanoticias.pe"
+A-0223,2026-05-19,Comas,,punto (Avenida Revolución); vía Avenida Revolución,8,1004 1014 1139 1176 1425 1432 1436 1444,baja,65,"Exitosa Noticias. . 🔴🔵 #ExitosaTeEscucha 🎤 | Terror en Comas. Un chofer de combi fue asesinado a balazos durante un ataque armado que también dejó a una pasajera herida. El violento hecho ha generado conmoción entre vecinos y transportistas, quienes exigen mayores medidas de seguridad en el distrito.
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 34 SD - 734 HD
+🌐 http://exitosanoticias.pe"
+A-0225,2026-05-21,Ventanilla,,,0,,,62,🔴🔵Extorsionadores incendiaron combi estacionada en vivienda de Ventanilla. Los dueños se habían retirado de empresa de transportes que paga cupos.
+A-0226,2026-05-21,San Juan de Lurigancho,,,0,,,88,"🔴🔵 Familiares y amigos dieron el último adiós a Jorge Cárdenas Gavilán, el chofer de taxi colectivo asesinado a balazos en San Juan de Lurigancho mientras realizaba su ruta habitual. En medio del dolor, sus restos fueron trasladados por vía terrestre hasta Huamachuco, donde será sepultado. Su hermano pidió justicia y exigió que el crimen no quede impune, mientras las investigaciones continúan para identificar a los responsables del ataque.
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 552 SD - 774 HD
+🌐 exitosanoticias.pe"
+A-0227,2026-05-30,Rímac,,,0,,,101,"Exitosa Noticias. . 🔴🔵 #ExitosaTeEscucha 🎤 | En el distrito del Rímac, un colectivo fue atacado por criminales mientras esperaba el cambio de luz del semáforo.
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 34 SD - 734 HD
+🌐 http://exitosanoticias.pe"
+A-0228,2026-06-03,Ventanilla,,,0,,,62,"Exitosa Noticias. . 🔴🔵 #ExitosaTeEscucha 🎤 | Momentos de terror se vivieron en Ventanilla luego de que una combi fuera atacada a balazos por un sujeto que se habría hecho pasar por pasajero. El violento incidente ocurrió frente al colegio Pachacútec, causando alarma entre los ocupantes del vehículo y los vecinos de la zona.
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 34 SD - 734 HD
+🌐 http://exitosanoticias.pe"
+A-0237,2026-06-16,Ventanilla,midivisa,punto (Avenida Pachacútec); vía Avenida Pachacútec,3,1131 1171 1454,media,62,"Exitosa Noticias. . 🔴🔵 #ExitosaPerú🇵🇪🇵🇪 | En el distrito de Ventanilla, una combi de transporte público de la empresa 'Midivisa' sufrió un atentado presuntamente perpetrado por extorsionadores, dejando como saldo al conductor y a una pasajera heridos.
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 34 SD - 734 HD
+🌐 exitosanoticias.pe"
+A-0239,2026-06-17,Callao,,vía Avenida José Granda,14,,,149,🔴🔵Extorsionadores incendiaron una cúster en el Callao luego de exigir el pago de cupos a los conductores que cubren la ruta entre Habich y la avenida José Granda. #ExitosaNoticias #Callao #incendio #transportistas
+A-0240,2026-06-18,Carabayllo,chaperitos,,0,,,54,"Exitosa Noticias. . 🔴🔵 #ExitosaPerú🇵🇪🇵🇪 | Un nuevo ataque armado volvió a encender las alarmas en Lima Norte. En Carabayllo, un miniván de la línea conocida como “Los Chaperitos” fue atacado a balazos cuando realizaba su ruta, dejando dos personas heridas: el conductor y una pasajera.
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 34 SD - 734 HD
+🌐 http://exitosanoticias.pe"
+A-0241,2026-06-22,San Juan de Miraflores,,vía Puente Atocongo,64,,,127,🔴🔵Terror en SJM: Chofer de combi perdió la vida tras ser baleado por extorsionadores a la altura del puente Atocongo (VIDEO)👇
+A-0243,2026-06-25,Ventanilla,acorsa,,0,,,62,"Exitosa Noticias. . 🔴🔵 #ExitosaPerú🇵🇪🇵🇪 | Un conductor de combi fue asesinado a balazos mientras realizaba su recorrido con pasajeros a bordo en Ventanilla. Sujetos armados interceptaron la unidad y abrieron fuego contra el chofer, generando pánico entre los ocupantes y vecinos de la zona.
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 34 SD - 734 HD
+🌐 http://exitosanoticias.pe"
+A-0247,2026-07-01,Comas,,,0,,,65,Balean bus con pasajeros en Comas
+A-0248,2026-07-03,Callao,,,0,,,149,"Exitosa Noticias. . 🔴🔵 #HablemosClaro💬💬 | En el Callao, dos combis fueron quemadas en horas de la noche. Siniestro corresponde a un nuevo atentado por extorsionadores. 📻 95.5 FM 📡 6.1 señal digital abierta 📺 Movistar: 34 SD - 734 HD 🌐 http://exitosano"
+A-0249,2026-07-03,San Martín de Porres,emmanuel,,0,,,174,"Exitosa Noticias. . 🔴🔵 #ExitosaPerú🇵🇪🇵🇪 | La empresa de transporte Emmanuel sufrió 3 ataques criminales en menos de 48 horas. Un conductor de la unidad fue herido y su esposa denunció que exista el corredor vial seguro que había sido anunciado por la PNP.
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 34 SD - 734 HD
+🌐 http://exitosanoticias.pe"
+A-0250,2026-07-06,Lurigancho-Chosica,,vía Avenida Las Torres,27,,,39,"🔴🔵 Un conductor de combi y un transeúnte resultaron heridos tras un ataque armado registrado en la urbanización La Capitana, en Lurigancho-Chosica. Dos sujetos en motocicleta llegaron hasta un paradero de la avenida Las Torres y dispararon a quemarr"
+A-0253,2026-07-08,Pachacámac,,,0,,,19,Disparan contra bus lleno de pasajeros en Manchay: mujer resultó herida tras roce de bala
+A-0254,2026-07-10,Carabayllo,nueva jerusalem,,0,,,54,"Exitosa Noticias. . 🔴🔵 Un conductor de miniván fue asesinado y un pasajero resultó herido tras un ataque armado en Carabayllo. En su intento de fuga, los delincuentes fueron arrollados por otro vehículo. Uno de ellos terminó gravemente herido y fue trasladado al Hospital de Puente Piedra.
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 552 SD - 774 HD
+🌐 exitosanoticias.pe"
+A-0257,2026-07-16,Callao,,vía Jirón Tumbes,18,,,149,"🔴🔵 Un nuevo atentado al transporte se registró en el Callao. Un conductor de combi recibió hasta ocho disparos tras un ataque armado a manos de un sujeto en motocicleta quedando gravemente herido. La empresa de transporte ya había sido víctima de extorsión.
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 34 SD - 734 HD
+🌐 http://exitosanoticias.pe"
+A-0259,2026-07-20,Cercado de Lima,,vía Avenida Colonial (las demás pistas no coinciden),1,1120,media,257,"🔴🔵 #ExitosaPerú🇵🇪🇵🇪 | Un nuevo atentado se registró en el Cercado de Lima. Una combi que cubría la ruta Lima-Callao fue atacada a balazos en la avenida Colonial por sujetos que llegaron en motocicleta.
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 34 SD - 734 HD
+🌐 http://exitosanoticias.pe"
+A-0262,2026-07-21,San Juan de Miraflores,linea a2,,0,,,127,"Exitosa Noticias. . 🔴🔵 #ContraElTráfico⭐⭐ | Un nuevo ataque contra transportistas se registró este martes, luego de que un conductor de la Línea A2, que cubre la ruta San Juan de Miraflores – Chorrillos fuera atacado a balazos y resultara herido por un proyectil cuando recogía pasajeros en el paradero Pollería en Pamplona Alta. La víctima logró avanzar y ser llevado al hospital María Auxiliadora, donde su pronóstico aún es reservado.
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 34 SD - 734 HD
+🌐 exitosanoticias.pe"
+A-0269,2026-08-09,Callao,,vía Plaza Dos de Mayo (las demás pistas no coinciden),6,1148 1149 1152 1156 1258 1284,baja,149,"Exitosa Noticias. . 🔴🔵🚨 #AHORA | Los ataques contra los transportistas no cesan y esta vez en pleno óvalo de La Perla, en el Callao, una combi fue atacada a balazos en la primera cuadra de la avenida La Marina. Un hombre de 46 años recibió un impacto de bala y fue trasladado al hospital Alcides Carrión, mientras que los peritos cercaron la zona para las diligencias.
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 34 SD - 734 HD
+🌐 exitosanoticias.pe"
 A-0270,2026-08-09,Cercado de Lima,,,0,,,257,Cercado de Lima: Atacan a balazos a combi de la ruta Lima-Callao y dejan a chofer herido
-A-0271,2026-08-12,La Perla,,vía Óvalo La Perla (las demás pistas no coinciden),3,1143 1207 1460,baja,35,"🔴🔵 Una combi de transporte público fue atacada a balazos en la avenida La Marina, a pocos metros del óvalo La Perla. El chofer, identificado como Jesús, de 46 años, recibió un impacto en el tórax y fue trasladado al hospital Daniel Alcides Carrión, donde a"
-A-0279,2026-08-19,Cercado de Lima,planeta,vía Plaza Unión (las demás pistas no coinciden),5,1075 1112 1252 1280 1369,baja,257,🔴🔵 Conductor asesinado en el Cercado de Lima habría sido amenazado por la banda criminal “Callao Unido”. Pasajeros también resultaron heridos. 📻 95.5 FM 📡 6.1 señal digital abierta 📺 Movistar: 552 SD - 774 HD 🌐 exitosanoticias.pe
-A-0282,2026-08-19,San Luis,,,0,,,75,ATAQUE ARMADO: Bus de Cruz del Sur con pasajeros fue baleado en San Luis
-A-0290,2026-09-20,Cercado de Lima,,,0,,,257,Nuevo ataque a balazos a bus de transporte público en Cercado de Lima deja una pasajera herida de bala
-A-0292,2026-09-24,Lurigancho-Chosica,,,0,,,39,"🔴🔵 #ExitosaPerú🇵🇪🇵🇪 | Un chofer de combi fue asesinado a balazos en Cajamarquilla, Lurigancho-Chosica. Según los primeros reportes, un sujeto que se habría hecho pasar por pasajero lo atacó a plena luz del día y luego huyó del lugar.. 📻 95.5 FM 📡 6."
-A-0295,2026-09-28,,machupicchu,vía Avenida Universitaria,81,,,,Ataque a bus de la empresa Machupicchu en la av. Universitaria deja heridos a chofer y pasajera
-A-0296,2026-09-28,Los Olivos,,,0,,,115,Los Olivos: colectivero murió calcinado mientras dormía en una combi tras presunto ataque de extorsionadores
-A-0297,2026-09-29,Callao,,,0,,,149,🔴🔵 Un nuevo atentado contra el sector transporte se da a plena luz del día. Un chofer de combi de la ruta Lima - Callao perdió la vida tras un ataque a manos de dos falsos pasajeros. 📻 95.5 FM 📡 6.1 señal digital abierta 📺 Movistar: 34 SD - 734 HD 🌐http://ex
-A-0299,2026-10-03,Callao,,punto (Avenida 2 de Mayo) (las demás pistas no coinciden),4,1136 1263 1282 1326,baja,149,🔴🔵 #ExitosaPerú🇵🇪🇵🇪 | En el Callao se registró un nuevo crimen luego de que un chofer de combi fuera atacado por extorsionadores y terminaran por arrebatarle la vida. 📻 95.5 FM 📡 6.1 señal digital abierta 📺 Movistar: 34 SD - 734 HD 🌐 http://exitosanotici
-A-0301,2026-10-03,Villa El Salvador,el triangulito,,0,,,67,"🔴🔵 #ExitosaPerú🇵🇪🇵🇪 | En Villa El Salvador se registró un trágico crimen, un chofer de la línea de transporte conocida como ""El Triángulo"" fue atacado por criminales mientras esperaba pasajeros. La víctima recibió múltiples disparos que terminaron con su"
-A-0304,2026-10-05,Independencia,,,0,,,94,Acribillan a chofer de colectivo en Independencia: esposa e hijo presenciaron asesinato
-A-0309,2026-10-12,Cercado de Lima,,,0,,,257,"Exitosa Noticias. . 🔴🔵 #HablemosClaro💬💬 | Un bebé de siete meses y su padre, un conductor de combi, resultaron heridos tras el ataque a la unidad en el Cercado de Lima. Extorsionadores de la banda criminal Callao Unido habrían perpetrado el atentado."
-A-0310,2026-10-12,Callao,,punto (Puente Morales Duárez); vía Avenida Universitaria; vía Puente Morales Duárez,1,1223,alta,149,Ataque contra una combi dejó heridos a un chofer y a su bebé de siete meses en el Callao
-A-0313,2026-10-14,San Juan de Lurigancho,urbanitos,punto (Avenida Central),7,1040 1049 1207 1316 1473 1481 1493,baja,88,"🔴🔵 #ExitosaPerú🇵🇪🇵🇪 | Desde San Juan de Lurigancho, se reportó un nuevo crimen en contra de un conductor de colectivo. La víctima recibió múltiples disparos de un falso pasajero en plena ruta. 📻 95.5 FM 📡 6.1 señal digital abierta 📺 Movistar: 34 SD - 7"
-A-0314,2026-10-14,,urbanitos,,0,,,,Sicario con silenciador asesina a chofer de Urbanitos: cómplice lo esperaba en bicicleta
-A-0315,2026-10-15,Santa Anita,,,0,,,,Sicarios acribillan a un conductor dentro de su auto frente a su enamorada en Santa Anita
-A-0316,2026-10-16,Cercado de Lima,,,0,,,257,Chofer de colectivo fue asesinado en Cercado de Lima mientras transportaba pasajeros
-A-0317,2026-10-16,Lurigancho-Chosica,florida,vía Avenida Los Héroes; descartada a mano (D-16),1,,,39,🔴🔵 Lurigancho-Chosica: En menos de un mes asesinan a balazos a tercer conductor de la empresa “La Florida” 📻 95.5 FM 📡 6.1 señal digital abierta 📺 Movistar: 34 SD - 734 HD 🌐 http://exitosanoticias.pe
-A-0319,2026-10-19,Puente Piedra,,,0,,,41,Z Buss sufre su séptimo ataque en el año: sicarios disparan contra bus lleno de pasajeros en Puente Piedra
-A-0320,2026-10-19,Callao,,,0,,,149,Mapa de la violencia en Lima y Callao: estas son las vías con más ataques a buses y combis en un año
-A-0331,2026-10-29,Callao,jd,punto (Avenida Comandante Pérez Salmón); vía Avenida Comandante Pérez Salmón; descartada a mano (D-16),1,,,149,"Exitosa Noticias. . 🔴🔵 #ElInformativoDeExitosa📺📺 | Un nuevo atentado contra el sistema de transporte público fue ejecutado en el Callao. El hecho ocurrió en la avenida Pérez Salmón, el conductor recibió dos impactos de bala, habiendo sido trasladado esta"
-A-0333,2026-11-01,Surquillo,,vía Jirón Domingo Elías (las demás pistas no coinciden),2,1093 1126,media,57,Surquillo: ataque armado contra combi de transporte público deja un chofer fallecido y a su copiloto herido
-A-0335,2026-11-04,Callao,,vía Avenida Venezuela,30,,,149,Balean combi con pasajeros a bordo y asesinan a joven de 25 años en menos de una hora en el Callao
-A-0338,2026-11-07,Cercado de Lima,,vía Avenida Sebastián Lorente,14,,,257,Barrios Altos: Sicarios acribillan a conductor frente a su familia y huyen en moto
-A-0339,2026-11-08,San Juan de Miraflores,linea a2 chorrillos,vía Avenida Abancay; vía Avenida Miguel Grau; descartada a mano (D-16),1,,,127,Acribillan de varios disparos a chofer de la Línea A2 Chorrillos - San Juan de Miraflores: Sicarios se grabaron cometiendo el terrible atentado
-A-0341,2026-11-12,Lurigancho-Chosica,,,0,,,39,Siguen los crímenes contra transportistas: conductor de miniván fue asesinado a balazos en Lurigancho-Chosica
-A-0342,2026-11-12,Santa Anita,,,0,,,,Asesinan a conductor de combi de ocho balazos por cobro de cupos en Santa Anita
-A-0347,2026-11-22,,mandarinos,,0,,,,Asesinan a segundo chofer de Los Mandarinos
-A-0351,2026-12-03,San Miguel,,punto (Avenida Elmer Faucett); vía Avenida Elmer Faucett,39,,,107,San Miguel: conductor de colectivo es asesinado a balazos en un paradero informal de la av. Elmer Faucett
+A-0273,2026-08-14,Callao,etmosa,vía Avenida Faucett (las demás pistas no coinciden),3,1438 1448 1482,baja,149,No cesan los ataques contra transportistas: desconocidos disparan a cúster y hieren a chofer en el Callao
+A-0275,2026-08-15,La Perla,,,0,,,35,La Perla: sicarios disparan en contra de conductor de transporte público
+A-0277,2026-08-18,Callao,etmosa,punto (Avenida José Gá); vía Avenida José Gálvez,5,1293 1300 1316 1456 1457,media,149,"🔴🔵🚨 #AHORA | Un conductor de la empresa ETMOSA identificado como Julio José Poleo Figueras (39) resultó herido de bala luego de que la unidad que manejaba fue atacada por presuntos sicarios en la cuadra 17 de la avenida José Gálvez, frente al hospital Sabogal en el Callao. El agraviado fue trasladado al hospital Alcides Carrión mientras la Policía Nacional investiga el crimen.
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 34 SD - 734 HD
+🌐 exitosanoticias.pe"
+A-0278,2026-08-18,Comas,,punto (Avenida Túpac Amaru); vía Avenida Túpac Amaru,32,,,65,Comas: extorsionadores balean a chofer de colectivo y dejan nota amenazante en plena avenida Túpac Amaru
+A-0279,2026-08-19,Cercado de Lima,planeta,vía Plaza Unión (las demás pistas no coinciden),5,1075 1112 1252 1280 1369,baja,257,"Exitosa Noticias. . 🔴🔵 Conductor asesinado en el Cercado de Lima habría sido amenazado por la banda criminal “Callao Unido”. Pasajeros también resultaron heridos.
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 552 SD - 774 HD
+🌐 exitosanoticias.pe"
+A-0282,2026-08-28,Lurigancho-Chosica,shalom,,0,,,39,"Exitosa Noticias. . 🔴🔵 Lurigancho - Chosica: asesinan a balazos a chofer cuando salía de trabajar.
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 552 SD - 774 HD
+🌐 exitosanoticias.pe"
+A-0283,2026-08-28,San Juan de Miraflores,,,0,,,127,Balean a chofer de miniván en San Juan de Miraflores
+A-0285,2026-09-04,San Juan de Lurigancho,,,0,,,88,"🔴🔵 Una combi colectivo fue atacada a balazos durante la noche en San Juan de Lurigancho. Dos sujetos a bordo de una motocicleta dispararon contra el parabrisas cuando la unidad trasladaba pasajeros. Afortunadamente, el conductor y los ocupantes resultaron ilesos. Tras el ataque, los delincuentes dejaron una nota extorsiva en el lugar. La Policía Nacional investiga el caso para identificar a los responsables y determinar si el atentado estaría relacionado con el cobro de cupos.
+
+🌐Más información en: https://www.exitosanoticias.pe"
+A-0286,2026-09-09,La Perla,etmosa,vía Avenida José Gálvez,14,,,35,"Exitosa Noticias. . 🔴🔵 #ExitosaPerú🇵🇪🇵🇪 | En el Callao, se registró un nuevo ataque contra una unidad de transporte público. Sujetos dispararon contra un vehículo de la empresa “Etmosa” cuando se encontraba en un grifo abasteciendo combustible. El conductor resultó herido y fue trasladado a un centro de salud cercano, donde viene siendo atendido.
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 34 SD - 734 HD
+🌐 exitosanoticias.pe"
+A-0290,2026-09-24,Lurigancho-Chosica,,,0,,,39,"🔴🔵 #ExitosaPerú🇵🇪🇵🇪 | Un chofer de combi fue asesinado a balazos en Cajamarquilla, Lurigancho-Chosica. Según los primeros reportes, un sujeto que se habría hecho pasar por pasajero lo atacó a plena luz del día y luego huyó del lugar..
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 34 SD - 734 HD
+🌐http://exitosanoticias.pe"
+A-0292,2026-09-28,Los Olivos,,,0,,,115,"🔴🔵 #ExitosaPerú🇵🇪🇵🇪 | En el distrito de Los Olivos, a la altura del paradero de Pro, la criminalidad volvió a golpear al gremio de transporte. Un conductor que realizaba el servicio de colectivo fue calcinado en el interior de su unidad. Según información preliminar, el ataque habría sido perpetrado por presuntos extorsionadores debido a que la víctima no habría pagado un cupo a la banda criminal denominada ‘Los Mexicanos’.
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 552 SD - 774 HD
+🌐 exitosanoticias.pe"
+A-0296,2026-10-05,Independencia,,,0,,,94,Acribillan a chofer de colectivo en Independencia: esposa e hijo presenciaron asesinato
+A-0298,2026-10-07,Lurín,,,0,,,51,Atacan a balazos bus de transporte en Lurín
+A-0299,2026-10-12,Cercado de Lima,,,0,,,257,"Exitosa Noticias. . 🔴🔵 #HablemosClaro💬💬 | Un bebé de siete meses y su padre, un conductor de combi, resultaron heridos tras el ataque a la unidad en el Cercado de Lima. Extorsionadores de la banda criminal Callao Unido habrían perpetrado el atentado."
+A-0302,2026-10-14,San Juan de Lurigancho,urbanitos,punto (Avenida Central),7,1040 1049 1207 1316 1473 1481 1493,baja,88,"Exitosa Noticias. . 🔴🔵 #ExitosaPerú🇵🇪🇵🇪 | Desde San Juan de Lurigancho, se reportó un nuevo crimen en contra de un conductor de colectivo. La víctima recibió múltiples disparos de un falso pasajero en plena ruta.
+
+📻 95.5 FM 
+📡 6.1 señal digital abierta
+📺 Movistar: 34 SD - 734 HD
+🌐 http://exitosanoticias.pe"
+A-0303,2026-10-15,,pitufitos,,0,,,,¡“Plata o plomo”! Extorsionadores asesinan a chofer de ‘Los Pitufitos’ y amenazan con matar a otro si no pagan cupo
+A-0304,2026-10-16,Lurigancho-Chosica,florida,vía Avenida Los Héroes; descartada a mano (D-16),1,,,39,"🔴🔵 #ExitosaPerú🇵🇪🇵🇪 | Desde Lurigancho Chosica, un conductor de combi falleció tras recibir múltiples disparos. Su compañero aseguró que fueron dos criminales abordo de una motocicleta quienes cometieron el crimen.
+
+📻 95.5 FM 
+📡 6.1 señal digital abierta
+📺 Movistar: 34 SD - 734 HD
+🌐 http://exitosanoticias.pe"
+A-0306,2026-10-19,Puente Piedra,,,0,,,41,Z Buss sufre su séptimo ataque en el año: sicarios disparan contra bus lleno de pasajeros en Puente Piedra
+A-0308,2026-10-22,Los Olivos,,,0,,,115,"Ataque armado contra bus extraurbano deja dos heridos en el bulevar Los Olivos, zona 18"
+A-0315,2026-10-29,Callao,jd,punto (Avenida Pérez Salmón); vía Avenida Comandante Pérez Salmón; descartada a mano (D-16),1,,,149,"Exitosa Noticias. . 🔴🔵 #ElInformativoDeExitosa📺📺 | Un nuevo atentado contra el sistema de transporte público fue ejecutado en el Callao. El hecho ocurrió en la avenida Pérez Salmón, el conductor recibió dos impactos de bala, habiendo sido trasladado estable al hospital Daniel A. Carrión. Del mismo modo, la empresa habría estado pagando cupos a una organización criminal. 
+
+📻 95.5 FM
+📡 6.1 señal digital abierta
+📺 Movistar: 34 SD - 734 HD
+🌐 http://exitosanoticias.pe"
+A-0316,2026-11-01,Surquillo,,vía Jirón Domingo Elías (las demás pistas no coinciden),2,1093 1126,media,57,Surquillo: ataque armado contra combi de transporte público deja un chofer fallecido y a su copiloto herido
+A-0318,2026-11-04,Callao,,vía Avenida Venezuela,30,,,149,Balean combi con pasajeros a bordo y asesinan a joven de 25 años en menos de una hora en el Callao
+A-0320,2026-11-07,Cercado de Lima,,vía Avenida Sebastián Lorente,14,,,257,Barrios Altos: Sicarios acribillan a conductor frente a su familia y huyen en moto
+A-0321,2026-11-08,San Juan de Miraflores,linea a2 chorrillos,vía Avenida Abancay; vía Avenida Miguel Grau; descartada a mano (D-16),1,,,127,Acribillan de varios disparos a chofer de la Línea A2 Chorrillos - San Juan de Miraflores: Sicarios se grabaron cometiendo el terrible atentado
+A-0324,2026-11-12,Lurigancho-Chosica,,,0,,,39,Siguen los crímenes contra transportistas: conductor de miniván fue asesinado a balazos en Lurigancho-Chosica
+A-0326,2026-11-12,Santa Anita,,,0,,,,Asesinan a conductor de combi de ocho balazos por cobro de cupos en Santa Anita
+A-0328,2026-11-14,Comas,,,0,,,65,Comas: asesinan a balazos a conductor de combi por presunto cobro de cupos
+A-0330,2026-11-18,,el mandarino,,0,,,,Falsos pasajeros asesinan a chofer de ‘Los mandarinos’
+A-0332,2026-11-22,,el mandarino,,0,,,,Asesinan a segundo chofer de Los Mandarinos
+A-0337,2026-12-03,San Miguel,,punto (Avenida Elmer Faucett); vía Avenida Elmer Faucett,39,,,107,San Miguel: conductor de colectivo es asesinado a balazos en un paradero informal de la av. Elmer Faucett
+A-0340,2026-12-07,Callao,,vía Óvalo La Perla (las demás pistas no coinciden),2,1143 1460,media,149,Callao: sicario balea a conductor de colectivo...

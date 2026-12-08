@@ -196,3 +196,14 @@
 - Ruta de ese ataque: 1119 → candidatas 1119 y 1301, porque la nota dice que la ruta D va de SJM al Callao.
 - Nuevo `data/manual/hechos_unidos.csv`, que `extraer.py` aplica al agrupar (D-18). Ahora son 353 hechos y 340 en el mapa (46 con lugar, 242 por distrito).
 - En los documentos no va el nombre de la víctima. Sin agentes, descargas ni consultas externas.
+
+## 2026-12-08 · Sesión 9: Lima Este y Noroeste, y auditoría con agentes (D-19, D-20, P-15)
+- `make diario` (antes de los cambios): 356 hechos y 343 en el mapa.
+- **Hallazgo P-15:** con consultas de más de ~14 términos, Google ignora las fechas. `q1_victima` nunca había bajado su histórico. Se partió en dos consultas cortas y se agregaron 4 consultas por zona: dos para Lima Este y dos para Noroeste (D-20). `recolectar.py --solo` (nuevo) bajó su histórico desde ago-2024, varias horas en segundo plano y sin avisos: 2 400 → 4 914 notas.
+- **Auditoría con 7 agentes Sonnet** de solo lectura: código, rutas y ubicaciones, y hechos por periodo. Se corrigió el código: filtros, empresa, agrupación con tope de 4/7 días, privacidad de nombres y cruces aproximados fuera del distrito. Las correcciones a mano se verificaron una por una contra las notas: 47 descartes (nuevo `hechos_descartados.csv`), 42 uniones y 5 correcciones de fecha, distrito o muerte (D-19).
+- **Resultado:** 341 hechos (14 interprovinciales) y 327 en el mapa (52 con lugar, 244 por distrito).
+  - Cobertura frente al Ministerio Público: 66 %; sin mototaxis ni taxis, 87 % (antes, 71 %).
+  - 65 % con empresa; 78 % de ellos con código de ruta.
+  - Lima Este: 40 → 48 hechos. Noroeste: 97 → 117.
+- Nada instalado ni descargado. Consultas a Google Noticias (histórico de las consultas nuevas) y a Nominatim (parte de `make procesar`).
+- Pendientes en `docs/07-pendientes.md` (sección "Tras la auditoría de agentes").

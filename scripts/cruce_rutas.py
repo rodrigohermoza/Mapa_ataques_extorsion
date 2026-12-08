@@ -73,17 +73,25 @@ def main():
     for f in geo["features"]:
         lineas[f["properties"]["ruta"]].extend(f["geometry"]["coordinates"])
     por_distrito = ubicar.rutas_por_distrito(lineas)
-    acotados = 0
+    acotados = descartados = 0
     for a in ataques:
         cods = a["codigos_ruta"].split()
         d = ubicar.norm(a["distrito"])
         d = ubicar.ALIAS.get(d, d)
+        # cruce "aproximado" (nombre parecido) cuyas rutas no entran al distrito: es otra empresa
+        if (a["cruce_ruta"].startswith("aproximado") and cods and d in por_distrito
+                and all(c in lineas for c in cods) and not any(c in por_distrito[d] for c in cods)):
+            a["codigos_ruta"], a["cruce_ruta"] = "", "aproximado descartado (fuera del distrito)"
+            descartados += 1
+            continue
         if len(cods) > 1 and d in por_distrito and "+distrito" not in a["cruce_ruta"]:
             dentro = [c for c in cods if c in por_distrito[d]]
             if dentro and len(dentro) < len(cods):
                 a["codigos_ruta"], a["cruce_ruta"] = " ".join(dentro), a["cruce_ruta"] + "+distrito"
                 acotados += 1
     escribir("ataques.csv", ataques)
+    if descartados:
+        print(f"  {descartados} cruces aproximados descartados: sus rutas no pasan por el distrito del ataque")
 
     # ---- reparto de ataques ----
     empresas = collections.defaultdict(lambda: {"ataques_ponderados": 0.0, "ataques_posibles": 0,

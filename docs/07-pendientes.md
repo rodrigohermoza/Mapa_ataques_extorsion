@@ -14,7 +14,7 @@
 - [ ] Probar ACLED (registro gratis) para ver si codifica estos ataques.
 - [x] Recolector, extractor y validación (R-01: 71% de cobertura, 63% con empresa).
 - [ ] Tabla de empresas revisada (sinónimos, ¿"El Chino" = "Los Chinos"?).
-- [ ] Mejorar cobertura de Lima Este y Noroeste.
+- [x] Mejorar cobertura de Lima Este y Noroeste (2026-12-08, D-20): 4 consultas por zona; Este 40 → 48, Noroeste 97 → 117.
 - [ ] Medir tamaño de la descarga de rutas OSM y pedir aprobación.
 - [ ] Tabla código ATU ↔ empresa ↔ nombre popular.
 - [x] Solicitud a la ATU enviada: exp. [n.° reservado] (2026-11-07).
@@ -38,3 +38,26 @@
 - [ ] Opcional: trazados de OSM para las ~53 rutas que existen.
 - [x] Mapa: distritos coloreados, cambio entre años, tendencia de 3 meses y tabla por año (2026-12-05, D-15).
 - [ ] Opcional: ataques por habitante (población por distrito del INEI; pedir aprobación para la descarga).
+
+## Tras la auditoría de agentes (2026-12-08, D-19)
+- [ ] **Callao/La Perla, ago-2026:** el hecho del 9-ago junta la combi de la ruta Lima–Callao (9-ago) con la combi del óvalo La Perla (11-12 ago). El hecho del 14-ago (cúster en La Perla) tomó la empresa Etmosa, que puede ser de otro ataque. Hace falta poder **partir** un hecho a mano, o leer los textos.
+- [ ] **Hechos que mezclan dos ataques:**
+  - Vipusa, Ancón, 10 y 12-sep-2024;
+  - 22-ago-2025: Santa Anita y un explosivo en SMP;
+  - 24-sep-2025: Huáscar/57 y Santa Catalina;
+  - 1-oct-2025: Av. Colonial y obreros de la Línea 2;
+  - 1-oct-2025: Vipusa y el chofer de SJM del 5-oct;
+  - 12-mar-2026: El Agustino y buses quemados en VES;
+  - 13-mar-2026: Callao, combi Mariscal Castilla y Av. Argentina del 17-mar, que no queda representado.
+- [ ] Revisar si son transporte público (dudosos, se dejaron):
+  - SJL, 25-abr-2026: "conductor tras balacera contra vehículo";
+  - San Miguel, 30-abr-2026: falso delivery;
+  - Barrios Altos, 7-nov-2026;
+  - un policía que resguardaba a El Rápido (4-dic-2026).
+- [ ] Ataques contra locales, terminales o paraderos (Covida, La 57, granadas en un paradero): por ahora cuentan. ¿Separarlos de los ataques a unidades?
+- [ ] La fecha del hecho es la de la primera nota (publicación), no la del crimen. Se corrige a mano con `hechos_unidos.csv` (grupo de una fila).
+- [ ] `recolectar.py` usa fechas UTC: una nota de la noche de Lima puede caer al día siguiente.
+- [ ] Algunos enlaces de Facebook del mapa llevan el nombre de la víctima en la URL (D-08 permite los titulares; revisar si ocultarlos).
+- [ ] Santa Anita no tiene polígono (P-11) ni centro de respaldo en `ubicar.py`.
+- [ ] Mapa: la vista "por mes" trata los meses incompletos (el actual) como completos.
+- [ ] "Santo Cristo" apunta a la 1084 en el índice; la nota de Pachacamilla podría ser la 1097.

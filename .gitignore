@@ -16,3 +16,4 @@ data/raw/archivo_texto.log
 # (sin el .xlsx, cuyos metadatos traen nombres de funcionarios; va su contenido en CSV)
 data/ATU/
 data/raw/atu/*.xlsx
+data/raw/historico_*.log

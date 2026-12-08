@@ -127,3 +127,12 @@ Con 157 textos nuevos aparecieron lugares cortados o rotos:
 - "Calle Antonio" (era Antonio de Zela), "Plaza Dos" (Dos de Mayo), "Avenida Primero" (Primero de Mayo): la regex no aceptaba "de" dentro del nombre. Ahora sí (pero no "y": "Plaza Dos de Mayo y el Callao" son dos lugares).
 - "Avenida Izaguirre.Al": punto seguido sin espacio. Ahora se corta.
 - "Avenida Los H": 19 textos archivados tienen "\ufffd" en lugar de tildes, porque la página venía en latin-1 y se leyó como UTF-8. `archivar.py` ahora prueba UTF-8 y, si falla, cp1252. Los 19 textos ya guardados no se pueden recuperar sin volver a bajarlos; los nombres con "\ufffd" se descartan.
+
+## P-15 — Google ignora las fechas en consultas largas
+**Fecha:** 2026-12-08
+
+- **Problema:** con más de ~14 términos unidos por OR, el RSS de Google Noticias ignora `after:`/`before:` y devuelve las 100 notas más recientes de cualquier fecha.
+- **Prueba:** una consulta larga de Lima Noroeste devolvió 100 notas de feb a nov para una ventana de una semana; una corta, 13 notas de la semana correcta.
+- **Efecto:** `q1_victima` era larga, así que su histórico nunca bajó notas antiguas. Explica parte de la cobertura baja de antes.
+- **Solución:** consultas cortas (D-20) y un aviso automático en `recolectar.py`, que registra la ventana como fallida y no la parte en ventanas más pequeñas.
+- **Regla:** ninguna consulta nueva en `params.json` debe pasar de ~14 términos (lo dice `nota_consultas`).

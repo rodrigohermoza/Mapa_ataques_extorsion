@@ -14,6 +14,9 @@ import re
 import sys
 import unicodedata
 
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from ubicar import NOMBRES_PILA  # noqa: E402
+
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 ENTRADA = RAIZ / "data" / "raw" / "noticias.jsonl"
 SALIDA_NOTAS = RAIZ / "data" / "processed" / "notas_clasificadas.csv"
@@ -56,46 +59,60 @@ ALIAS = sorted(((a, d) for d, al in DISTRITOS.items() for a in al), key=lambda x
 FUERA_DE_LIMA = re.compile(r"\b(trujillo|piura|chiclayo|arequipa|tumbes|chimbote|huancayo|cusco|ica|"
                            r"huanuco|la libertad|lambayeque|sullana|huaral|huacho|canete|chincha|"
                            r"pisco|tacna|puno|ayacucho|cajamarca|iquitos|pucallpa|ecuador|"
-                           r"interprovincial|panamericana norte|panamericana sur|huaraz|con destino a|jicamarca|"
-                           r"huarochiri|ricardo palma|san antonio de chaclla)\b")
+                           r"interprovincial|huaraz|con destino a|jicamarca|"
+                           r"huarochiri|san antonio de chaclla)\b")
+# "Av. Arequipa", "Jr. Cusco": avenidas de Lima con nombre de ciudad (revisión 2026-12-07)
+VIA_CIUDAD = re.compile(r"\b(?:av\.?|avenida|jr\.?|jiron|calle|ovalo|paradero|plaza)\s+(?:de\s+)?\w+")
 TRANSPORTE = re.compile(r"\b(bus|buses|combi|combis|custer|coaster|colectivo|omnibus|microbus|"
                         r"chofer|choferes|chofere?s?|cobrador|cobradora|cobradores|conductor|conductora|conductores|"
                         r"transportista|transportistas|"
                         r"empresa de transportes?|transporte publico|unidad de transporte|linea)\b")
 ATAQUE = re.compile(r"(balea|balean|balacera|balazo|baleado|baleada|dispar|asesin|acribill|atentado|"
                     r"explosiv|dinamita|bomba|atac|ataq|sicari|matan|mataron|incendian|incendiaron|"
-                    r"a tiros|abatid|ejecut)")
+                    r"a tiros|abatid|ejecut|quema|quemaron|tirote|granada|molotov|abren fuego|abrieron fuego|"
+                    r"detonan|detonaron|incendio provocado)")
 ACCIDENTE = re.compile(r"(accidente|choque|chocan|choca |volcadura|vuelca|despiste|colisi|atropell|embiste|"
                        r"inundacion|atascado|hundido|sin frenos|piedras|pedrada|\bpalo\b|orquesta|cumbia|agrupacion|"
                        r"armonia 10|tropical|cantantes|musicos|durante robo|asalto|asaltan|robo a)")
 NO_HECHO = re.compile(r"(captur|detien|detenid|\bcaen?\b|desarticul|prision|condena|intervien|"
                       r"cifras|estadistic|\bpollada\b|"
-                      r"\bcongreso\b|ministro|ministerio|premier|presidente|alcalde|opinion|editorial|"
+                      r"\bcongreso\b|ministro|ministerio|premier|presidente|opinion|editorial|metro de lima|del metro|"
                       r"\bcomo\b.*\?|\bque se sabe\b|\bquienes son\b|homenaje|velorio|sepelio|despiden|"
-                      r"\bpnp\b|policia (?:detuvo|identifica|captura)|mininter|plan escudo|patrullaje|"
+                      r"policia (?:detuvo|identifica|captura)|mininter|plan escudo|patrullaje|"
                       r"audios|revelan|asi coordinan|asi fue|videos? del|camaras captan|"
                       r"\b(?:dos|tres|cuatro|cinco) (?:atentados|ataques)|doble atentado|ultimas 24 horas|"
-                      r"fin de semana sangrient|en lo que va del|en lo que va de|\bsuman\b|"
-                      r"gerente|dirigente|jalador|vigilante|mototaxi)")
-LESION = re.compile(r"(herid|lesion|grave|baleado|baleada|hospital|internad|uci\b|disparo en|recibio)")
+                      r"fin de semana sangrient|en lo que va del|en lo que va de|"
+                      r"gerente|dirigente|jalador|vigilante|mototaxi|"
+                      # seguimiento: paros, reanudaciones, balances (revisión 2026-12-07)
+                      r"acatan paro|paro de transport|paralizan|paralizacion|retoman|reanudan|"
+                      r"suspenden? (?:el )?servicio|suspenden? (?:sus )?operaciones|mapa de la violencia|"
+                      r"barristas|hinchas)")
+LESION = re.compile(r"(herid|hieren|hirieron|lesion|grave|baleado|baleada|hospital|internad|uci\b|disparo en|recibio)")
 MOTOTAXI = re.compile(r"mototaxi")
 
 ROLES = [("cobrador", r"cobrador"), ("chofer", r"chofer|conductor|conductora|transportista"),
          ("pasajero", r"pasajer")]
-MUERTE = re.compile(r"(asesin|acribill|matan|mataron|muere|murio|muerto|sin vida|fallec|ejecut)")
+MUERTE = re.compile(r"(asesin|acribill|matan|mataron|muere|murio|murieron|mueren|muerto|sin vida|fallec|ejecut|"
+                    r"pierde la vida|perdio la vida|dan muerte)")
+# "intentaron asesinarlo", "sobrevive a atentado": no hubo muerte
+NO_MUERTE = re.compile(r"(?:intent\w*|trataron de|quisieron|planeaban)\s+(?:de\s+)?(?:asesin|matar)\w*")
 UNIDAD = [("combi", r"combi"), ("cúster", r"custer|coaster"), ("colectivo", r"colectivo"),
           ("mototaxi", r"mototaxi"), ("bus", r"\bbus|omnibus|microbus")]
 
 COMILLAS = r"[\"'‘’“”«»]"
+MESES = r"(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|setiembre|septiembre|octubre|noviembre|diciembre)"
 PAT_EMPRESA = [
     re.compile(COMILLAS + r"([^\"'‘’“”«»]{2,40})" + COMILLAS),  # nombre entre comillas
-    re.compile(r"empresa (?:de transportes? )?(?:y servicios )?((?:[A-ZÁÉÍÓÚÑ0-9][\wÁÉÍÓÚÑáéíóúñ\.]*\s?){1,4})"),
+    # "empresa 5 de Junio", "línea 11 de Noviembre": el número es parte del nombre
+    re.compile(rf"(?i:empresa|l[ií]nea)\s+(?i:de\s+transportes?\s+)?([0-9]{{1,2}} de (?i:{MESES}))\b"),
+    re.compile(r"(?i:empresa) (?i:de transportes? )?(?i:y servicios )?((?:[A-ZÁÉÍÓÚÑ0-9][\wÁÉÍÓÚÑáéíóúñ\.]*\s?){1,4})"),
     re.compile(r"(?:bus|buses|unidad|combi|custer|cúster|chofer|conductor|cobrador) (?:de (?:la )?)?((?:El|La|Los|Las|Línea|Linea)\s[\wÁÉÍÓÚÑáéíóúñ0-9]+(?:\s[A-ZÁÉÍÓÚÑ0-9][\wáéíóúñ]*)?)"),
-    re.compile(r"\b((?:línea|linea|ruta)\s+[0-9]{1,4}[A-Z]?|(?:línea|linea)\s+(?-i:[A-Z]{1,2}))\b", re.I),
+    re.compile(r"\b((?:línea|linea|ruta)\s+[0-9]{1,4}(?:\s?(?-i:[A-Z]))?(?!\s+de\s)|(?:línea|linea)\s+(?-i:[A-Z]{1,2}))\b", re.I),
     re.compile(r"(?:línea|linea) ((?:El |La |Los |Las )?[A-ZÁÉÍÓÚÑ][\wáéíóúñ]{3,}(?:\s[A-ZÁÉÍÓÚÑ][\wáéíóúñ]+)?)"),  # "línea Pesqueros"
     # "bus de Translima", "chofer de Etmosa": una palabra con mayúscula que no sea distrito
     re.compile(r"(?:bus|buses|ómnibus|omnibus|combi|cúster|custer|chofer|conductor|cobrador|unidad) de ([A-ZÁÉÍÓÚÑ][\wáéíóúñ]{3,}(?:\s(?:del?\s)?[A-ZÁÉÍÓÚÑ][\wáéíóúñ]+)?)"),
-    re.compile(r"\b(?:la|de la)\s+([0-9]{1,3}[A-Z]?)\b"),  # "la 91", "de la 10E"
+    # "la 91", "de la 10E"; no "la 1 de la madrugada", "pasada la 1:30"
+    re.compile(r"(?<!pasada )(?<!eso de )\b(?:la|de la)\s+([0-9]{1,3}(?:\s?[A-Z])?)\b(?!\s*(?::|de la|de |h\b|a\.\s?m|p\.\s?m|am\b|pm\b))"),
 ]
 CONTEXTO_EMPRESA = re.compile(r"(bus|buses|empresa|linea|chofer|conductor|cobrador|combi|custer|"
                               r"unidad|transportes?|ruta|de la|del|de)\s*$")
@@ -117,18 +134,25 @@ INTERPROV = re.compile(r"(interprovincial|agencia de viajes|terminal terrestre)"
 SINONIMOS = {"zbuss": "z buss", "chino": "el chino", "chinos": "el chino", "etuchisa": "el chino",
              "sol": "sol de oro", "flores": "las flores", "rapido": "el rapido",
              "elrapido": "el rapido", "triangulo": "el triangulo", "mandarino": "el mandarino",
-             "tigrillo": "el tigrillo", "losrojitos": "rojitos", "cruz": "cruz del centro"}
+             "tigrillo": "el tigrillo", "losrojitos": "rojitos", "cruz": "cruz del centro",
+             "triangulito": "el triangulo", "eltriangulito": "el triangulo", "machupicchu": "machu picchu",
+             "mandarinos": "el mandarino", "mariscalcastilla": "mariscal ramon castilla",
+             "etulasa": "etul4sa", "etul4": "etul4sa", "etupsa73": "etupsa"}
 
 
 def limpiar_empresa(s):
     s = s.strip(" .,:;-–—!¡?¿")
-    s = re.sub(r"\s+(en|de|y|con|tras|por|que|al|a|frente|cerca)$", "", s.strip(), flags=re.I)
+    pal = s.split()
+    if len(pal) >= 2 and pal[0][:1].isupper() and norm(pal[0]).upper() in NOMBRES_PILA:
+        return None  # "conductor de Juan Pérez": es una persona, no una empresa (privacidad)
+    if not re.fullmatch(r"(?i)(?:l[ií]nea|ruta)\s+[ay]", s.strip()):  # "línea A" no es "línea" + "a"
+        s = re.sub(r"\s+(en|de|y|con|tras|por|que|al|a|frente|cerca)$", "", s.strip(), flags=re.I)
     s = re.sub(r"\s+(en|tras|por|que|frente|cerca)\s.*$", "", s, flags=re.I)
     n = norm(s)
     n = re.sub(r"^(empresa|linea)\s+", lambda m: m.group(0) if m.group(1) == "linea" else "", n)
     n = re.sub(r"\s+(s\.?a\.?c?\.?|sac|sa)$", "", n).strip()
     n = re.sub(r"\.\s+(la|el|los|las)$", "", n)  # "JC. La víctima…" → "jc"
-    n = re.sub(r"^([0-9]{1,3}) ([a-z])$", r"linea \1\2", n)  # "empresa 10 E" → "linea 10e"
+    n = re.sub(r"^(?:(?:la|de la|ruta|linea)\s+)?([0-9]{1,3}) ([a-z])$", r"linea \1\2", n)  # "10 E", "ruta 10 E" → "linea 10e"
     n = re.sub(r"^([a-z]{4,}) linea(?: [a-z0-9]{1,2})?$", r"\1", n)  # "etupsa linea a" → "etupsa"
     n = re.sub(r"^(?:la|de la|ruta|linea)\s+([0-9]{1,4}[a-z]?)$", r"linea \1", n)
     if any(n == a for a, _ in ALIAS):  # "bus Los Olivos" es distrito, no empresa
@@ -168,6 +192,8 @@ def elegir_distrito(t):
             if any(i in ocupado for i in range(m.start(), m.end())):
                 continue
             ocupado.update(range(m.start(), m.end()))
+            if re.search(r"(?:avenida|av\.?|jr\.?|jiron|calle|canta|ovalo|puente|paradero)\s+$", t[max(0, m.start() - 12):m.start()]):
+                continue  # "avenida Canta Callao", "Av. Santa Rosa": es una vía, no el distrito
             antes = t[max(0, m.start() - 4):m.start()]
             prioridad = 0 if (m.start() == 0 or antes.endswith(("en ", "el ")) or
                               t[m.end():m.end() + 1] == ":") else 1
@@ -181,11 +207,14 @@ def extraer(nota):
     r = dict(fecha=nota["fecha"], medio=nota["medio"], titulo=titulo, url=nota["url"])
     r["relevante"] = bool(TRANSPORTE.search(t) and ATAQUE.search(t)
                           and not NO_HECHO.search(t) and not ACCIDENTE.search(t)
-                          and not FUERA_DE_LIMA.search(t))
+                          and not FUERA_DE_LIMA.search(VIA_CIUDAD.sub(" ", t)))
     r["distrito"] = elegir_distrito(t)
-    r["empresa"] = empresa_de(titulo, PAT_EMPRESA)
-    r["roles"] = ";".join(n for n, p in ROLES if re.search(p, t))
-    r["muerte"] = bool(MUERTE.search(t))
+    r["empresa"] = ("cruz del sur" if "cruz del sur" in t else
+                    "santo cristo de pachacamilla" if "pachacamilla" in t else empresa_de(titulo, PAT_EMPRESA))
+    t_rol = re.sub(r"(?:falso|falsos) pasajeros?|fing\w+ (?:ser )?pasajeros?|haciendose pasar por pasajeros?|"
+                   r"como pasajeros?", " ", t)  # el atacante, no la víctima
+    r["roles"] = ";".join(n for n, p in ROLES if re.search(p, t_rol))
+    r["muerte"] = bool(MUERTE.search(NO_MUERTE.sub(" ", t)))
     # el Ministerio Público solo cuenta ataques con fallecidos o lesionados
     r["con_victimas"] = bool(r["muerte"] or LESION.search(t))
     r["unidad"] = next((n for n, p in UNIDAD if re.search(p, t)), "")
@@ -195,7 +224,9 @@ def extraer(nota):
 def unir_a_mano(hechos):
     """Une hechos que la agrupación automática dejó separados pero son el mismo ataque (D-18):
     data/manual/hechos_unidos.csv. Cada fila es un hecho (fecha ±1 día y trozo de un titular);
-    las filas con el mismo `grupo` se unen, con la fecha y el distrito de `queda_fecha`/`queda_distrito`."""
+    las filas con el mismo `grupo` se unen, con la fecha y el distrito de `queda_fecha`/`queda_distrito`.
+    Un grupo de una sola fila no une nada: solo corrige la fecha o el distrito de ese hecho.
+    `queda_muerte` (True/False, opcional) fija si hubo muerte cuando el conteo de notas se equivoca."""
     arch = pathlib.Path(__file__).resolve().parent.parent / "data" / "manual" / "hechos_unidos.csv"
     if not arch.exists():
         return hechos
@@ -216,7 +247,7 @@ def unir_a_mano(hechos):
                 break
             miembros.append(hits[0])
         miembros = sorted(set(miembros))
-        if len(miembros) < 2:
+        if not miembros:
             continue
         destino = hechos[miembros[0]]
         for i in miembros[1:]:
@@ -225,8 +256,89 @@ def unir_a_mano(hechos):
             destino["_empresas"].update(h["_empresas"])
             destino["_ultima"] = max(destino["_ultima"], h["_ultima"])
             quitar.add(i)
-        final = next(r for r in filas if r["queda_fecha"])
-        destino["fecha"], destino["distrito"] = final["queda_fecha"], final["queda_distrito"]
+        final = next((r for r in filas if r["queda_fecha"]), None)
+        if final:
+            destino["fecha"] = final["queda_fecha"]
+            destino["distrito"] = final["queda_distrito"] or destino["distrito"]
+            if final.get("queda_muerte"):
+                destino["_muerte"] = final["queda_muerte"] == "True"
+        else:
+            print(f"  aviso: hechos_unidos {g} no tiene queda_fecha; se deja la del primer hecho")
+    return [h for i, h in enumerate(hechos) if i not in quitar]
+
+
+def clave_empresa(e):
+    """'etupsa 73' → 'etupsa'; 'el triangulo' → 'triangulo'; 'linea 47' → 'linea47'."""
+    e = SINONIMOS.get(e.replace(" ", ""), e)
+    e = re.sub(r"^(?:el|la|los|las)\s+", "", e)
+    return e.replace(" ", "") if e.startswith("linea") else re.sub(r"[^a-z]", "", e)
+
+
+def misma_empresa(a, b):
+    """Variantes de la misma empresa en la prensa: igual clave, o una empieza con la otra (≥5 letras),
+    o la línea y el nombre comparten códigos de ruta exactos ("línea 47" y "Sol de Oro")."""
+    if a == b:
+        return True
+    ka, kb = clave_empresa(a), clave_empresa(b)
+    if ka == kb or (min(len(ka), len(kb)) >= 5 and (ka.startswith(kb) or kb.startswith(ka))):
+        return True
+    ca, cb = codigos_exactos(a), codigos_exactos(b)
+    return bool(ca and cb and ca & cb and (len(ca) <= 3 or len(cb) <= 3))
+
+
+_IDX = None
+
+
+def codigos_exactos(e):
+    global _IDX
+    if _IDX is None:
+        sys.path.insert(0, str(pathlib.Path(__file__).parent))
+        import lineas
+        _IDX = (lineas, lineas.cargar_indice())
+    cods, tipo = _IDX[0].buscar(e, _IDX[1])
+    return set(cods) if tipo in ("exacto", "oficial") and len(cods) <= 3 else set()
+
+
+def unir_huerfanos(hechos):
+    """Un hecho sin empresa se une al único hecho con empresa del mismo distrito (±1 día y misma
+    unidad si ambos la dicen). Pasa cuando la primera nota trae solo la empresa y otra solo el distrito:
+    "bus de Machu Picchu" + "Cercado de Lima: balean bus" (revisión 2026-12-07)."""
+    def unidad(h):
+        return {x["unidad"] for x in h["_notas"] if x["unidad"]}
+    quitar = set()
+    for i, h in enumerate(hechos):
+        if h["_empresas"] or not h["distrito"]:
+            continue
+        f = dt.date.fromisoformat(h["fecha"])
+        cand = [j for j, e in enumerate(hechos)
+                if j != i and j not in quitar and e["_empresas"] and e["distrito"] == h["distrito"]
+                and abs((dt.date.fromisoformat(e["fecha"]) - f).days) <= 1
+                and (not unidad(h) or not unidad(e) or unidad(h) & unidad(e))]
+        if len(cand) == 1:
+            e = hechos[cand[0]]
+            e["_notas"].extend(h["_notas"])
+            e["_ultima"] = max(e["_ultima"], h["_ultima"])
+            e["fecha"] = min(e["fecha"], h["fecha"])
+            quitar.add(i)
+    return [h for i, h in enumerate(hechos) if i not in quitar]
+
+
+def descartar_a_mano(hechos):
+    """Quita hechos que, leídas las notas, no son un ataque nuevo al transporte urbano (D-19):
+    data/manual/hechos_descartados.csv (fecha ±1 día y trozo de un titular)."""
+    arch = pathlib.Path(__file__).resolve().parent.parent / "data" / "manual" / "hechos_descartados.csv"
+    if not arch.exists():
+        return hechos
+    quitar = set()
+    for r in csv.DictReader(arch.open(encoding="utf-8")):
+        fr, trozo = dt.date.fromisoformat(r["fecha"]), norm(r["titular_contiene"])
+        hits = [i for i, h in enumerate(hechos)
+                if abs((dt.date.fromisoformat(h["fecha"]) - fr).days) <= 1
+                and any(trozo in norm(n["titulo"]) for n in h["_notas"])]
+        if len(hits) != 1:
+            print(f"  aviso: hechos_descartados {r['fecha']} coincide con {len(hits)} hechos; no se descarta")
+            continue
+        quitar.add(hits[0])
     return [h for i, h in enumerate(hechos) if i not in quitar]
 
 
@@ -235,17 +347,23 @@ def agrupar(notas):
     for n in sorted(notas, key=lambda x: x["fecha"]):
         f = dt.date.fromisoformat(n["fecha"])
         elegido = None
+        candidatos = []
         for h in reversed(hechos):
             if (f - h["_ultima"]).days > 3:
-                break
+                continue  # no "break": la lista no está ordenada por la última nota (revisión 2026-12-07)
+            misma = n["empresa"] and any(misma_empresa(n["empresa"], e) for e in h["_empresas"])
             if not n["distrito"] or n["distrito"] != h["distrito"]:
-                # sin distrito: solo unir si la empresa coincide
-                if not (n["empresa"] and n["empresa"] in h["_empresas"]):
+                # otro distrito o sin distrito: solo unir si la empresa coincide
+                if not misma:
                     continue
-            if n["empresa"] and h["_empresas"] and n["empresa"] not in h["_empresas"]:
+            if n["empresa"] and h["_empresas"] and not misma:
                 continue
-            elegido = h
-            break
+            # tope desde la primera nota: sin él, notas de días seguidos encadenan ataques distintos
+            # (Callao, ago-2026: 4 ataques en 11 días quedaban en un solo hecho; revisión 2026-12-08)
+            if (f - dt.date.fromisoformat(h["fecha"])).days > (7 if misma else 4):
+                continue
+            candidatos.append((0 if misma else 1, abs((f - h["_ultima"]).days), len(candidatos), h))
+        elegido = min(candidatos, key=lambda c: c[:3])[3] if candidatos else None
         if elegido is None and not n["distrito"] and not n["empresa"]:
             continue  # no se puede ubicar ni distinguir: suele ser otra nota del mismo hecho
         if elegido is None:
@@ -258,7 +376,7 @@ def agrupar(notas):
             elegido["_empresas"][n["empresa"]] += 1
         if not elegido["distrito"] and n["distrito"]:
             elegido["distrito"] = n["distrito"]
-    hechos = unir_a_mano(hechos)
+    hechos = descartar_a_mano(unir_a_mano(unir_huerfanos(hechos)))
     filas = []
     for i, h in enumerate(hechos, 1):
         ns = h["_notas"]
@@ -269,10 +387,12 @@ def agrupar(notas):
             empresa=h["_empresas"].most_common(1)[0][0] if h["_empresas"] else "",
             unidad=unidades.most_common(1)[0][0] if unidades else "",
             roles=";".join(r for r, _ in roles.most_common()),
-            hubo_muerte=any(x["muerte"] for x in ns),
+            # mayoría relativa: en hechos de muchas notas, una nota que cita otro crimen no basta
+            hubo_muerte=h.get("_muerte", sum(x["muerte"] for x in ns) >= max(1, len(ns) / 4)),
             con_victimas=any(x["con_victimas"] for x in ns), n_notas=len(ns),
             titular=max(ns, key=lambda x: len(x["titulo"]))["titulo"],
             urls=" ".join(x["url"] for x in ns[:5]),
+            _todas=[x["url"] for x in ns],  # todas las notas (no se escribe): para las correcciones a mano
         ))
         e, t = filas[-1]["empresa"], " ".join(norm(x["titulo"]) for x in ns)
         filas[-1]["ambito"] = "interprovincial" if e in INTERPROVINCIAL or INTERPROV.search(t) else "urbano"
@@ -305,13 +425,13 @@ def empresa_del_texto(filas):
         if f["empresa"]:
             continue
         votos = collections.Counter()
-        for u in f["urls"].split():
+        for u in f["_todas"]:
             nid = id_de_guid.get(guid_de_url.get(u))
             arch = raiz / "data" / "raw" / "articulos" / f"{nid}.json"
             if not (nid and arch.exists()):
                 continue
             texto = json.loads(arch.read_text(encoding="utf-8"))["texto"][:LARGO_TEXTO]
-            e = empresa_de(texto, PAT_EMPRESA[:5])
+            e = empresa_de(texto, PAT_EMPRESA[:6])
             if e:
                 votos[e] += 1
         if votos:
@@ -336,14 +456,16 @@ def revisar_a_mano(filas, titulo_de_url):
         hits = [f for f in filas
                 if abs((dt.date.fromisoformat(f["fecha"]) - fr).days) <= 1
                 and norm(f["distrito"]) == norm(r["distrito"])
-                and any(trozo in norm(titulo_de_url.get(u, "")) for u in f["urls"].split())]
+                and any(trozo in norm(titulo_de_url.get(u, "")) for u in f["_todas"])]
         if len(hits) != 1:
             print(f"  aviso: revisión manual {r['fecha']} {r['distrito']} coincide con {len(hits)} hechos; no se aplica")
             continue
         f = hits[0]
         # sin código: la propuesta automática se revisó y no se sostiene (no se vuelve a proponer)
-        f["codigos_ruta"] = r["codigos_ruta"]
-        f["cruce_ruta"] = "revisado" if r["codigos_ruta"] else "propuesta descartada"
+        if r["codigos_ruta"]:
+            f["codigos_ruta"], f["cruce_ruta"] = r["codigos_ruta"], "revisado"
+        elif not f["codigos_ruta"]:
+            f["cruce_ruta"] = "propuesta descartada"
         if r["empresa"] and f.get("empresa_fuente") != "titular":
             f["empresa"], f["empresa_fuente"] = r["empresa"], "a mano"
 
@@ -372,6 +494,8 @@ def main():
         f["codigos_ruta"] = " ".join(cods)
         f["cruce_ruta"] = tipo
     revisar_a_mano(filas, {e["url"]: e["titulo"] for e in ext})
+    for f in filas:
+        f.pop("_todas", None)
     with SALIDA.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(filas[0]))
         w.writeheader()

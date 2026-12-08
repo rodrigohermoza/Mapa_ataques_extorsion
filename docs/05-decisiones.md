@@ -180,3 +180,54 @@ La agrupación automática no une notas que no comparten distrito ni empresa. Tr
 - **Corrección de D-16:** para el ataque de Cocharcas, Infobae dice que la "ruta D" conecta SJM con el Callao. La 1119 ("La D") va de VES a Miraflores, mientras que la **1301** (El Mirador, la misma empresa de la D-2) va de SJM al Callao y arranca en la Av. Pastor Sevilla. Quedan **1119 y 1301** como candidatas, medio ataque cada una en el reparto (D-10).
 - Archivo: `data/manual/hechos_unidos.csv`. Cada fila es un hecho (fecha ±1 día y trozo de un titular). Las filas con el mismo `grupo` se unen, con la fecha y el distrito de `queda_fecha`/`queda_distrito`. `extraer.py` lo aplica justo después de agrupar y avisa si una fila no coincide con exactamente un hecho.
 - Resultado: 356 → **353 hechos**; 340 en el mapa (13 interprovinciales fuera).
+
+## D-19 — Curaduría tras la auditoría con agentes
+**Fecha:** 2026-12-08 · **Estado:** aplicado (pedido del autor: "utiliza algunos agentes de Sonnet para verificar")
+
+Siete agentes Sonnet de solo lectura revisaron el código, las rutas, las ubicaciones y los hechos (`docs/08-agentes.md`). Cada propuesta se verificó contra las notas antes de aplicarla. Las dudosas sin respaldo claro se dejaron como estaban.
+
+**Cambios en el código (`extraer.py`, `lineas.py`, `ubicar.py`, `cruce_rutas.py`):**
+- Filtros:
+  - "Panamericana Norte/Sur", "PNP" y "alcalde" ya no descartan ataques.
+  - "Av. Canta Callao" y similares ya no se leen como distrito.
+  - Paros, suspensiones del servicio, el Metro de Lima y peleas de barras ya no cuentan como ataques.
+  - Se reconocen más ataques (quema, granada, molotov, "abren fuego") y más muertes ("pierde la vida", "dan muerte"). "Intentaron asesinar" no cuenta como muerte.
+  - En hechos de muchas notas, la muerte necesita al menos 1 de cada 4 notas.
+- Empresa:
+  - Ya no se inventan líneas a partir de horas o fechas ("la 10 de la noche").
+  - "Línea 10" ya no arrastra las rutas 101–108.
+  - Se acepta "línea A" y "10 E".
+  - "Cruz del Sur" ya no se confunde con "Cruz del Centro".
+  - "Falso pasajero" no cuenta como pasajero víctima.
+  - Ningún nombre de persona se toma como empresa ni como lugar (`cortar_persona`).
+- Agrupación:
+  - Se unen las variantes de una misma empresa ("Etupsa 73" = "Línea 73"). Antes la agrupación se quedaba con el primer hecho que encontraba; ahora escoge el más parecido.
+  - Un hecho sin empresa se une al único hecho del mismo distrito con empresa (±1 día).
+  - **Tope de duración:** una nota solo se une a un hecho si cae a ≤4 días de su primera nota (≤7 si coincide la empresa). Sin el tope, notas de días seguidos encadenaban ataques distintos; en el Callao, cuatro ataques de agosto quedaban en un solo hecho. Se probó un tope de 2 días: separaba coberturas de varios días del mismo ataque, así que se descartó.
+- Rutas: un cruce "aproximado" cuyas rutas no pasan por el distrito del ataque se descarta (p. ej. Etmosa → 1107).
+
+**Correcciones a mano (`data/manual/`):**
+- Nuevo `hechos_descartados.csv` (fecha ±1 día, trozo del titular, motivo): 47 hechos que no son ataques nuevos. Son seguimientos, capturas, paros, cifras, hechos fuera de Lima, vehículos que no son transporte público y piedrazos.
+- `hechos_unidos.csv`: 42 uniones más de duplicados y 5 correcciones sueltas (fecha, distrito o muerte de un solo hecho). Ahora acepta:
+  - un grupo de **una sola fila**, que solo corrige la fecha o el distrito de ese hecho;
+  - la columna **`queda_muerte`**, que fija si hubo muerte cuando el conteo de notas se equivoca.
+- Propuesta no aplicada: un agente sugirió poner en VES el cobrador del óvalo Cocharcas (19-nov). Queda en SJM, como decidió el autor en D-18.
+
+**Resultado** (con el histórico completo de las consultas nuevas, D-20):
+- 4 914 notas → **341 hechos** (14 interprovinciales) y 327 en el mapa.
+- Cobertura frente al Ministerio Público: **66 %**; **sin mototaxis ni taxis: 87 %** (antes, 71 %).
+- 65 % con empresa (78 % de ellos con código de ruta); 95 % con distrito.
+
+## D-20 — Consultas cortas y por zona (Lima Este y Noroeste)
+**Fecha:** 2026-12-08 · **Estado:** aplicado
+
+- `q1_victima` se partió en dos consultas cortas, `q1a_victima` y `q1b_victima`, porque Google ignoraba sus fechas (P-15).
+- Cuatro consultas nuevas, con el mismo verbo de ataque más los nombres de distritos:
+  - `q4a_este`: SJL, Ate, Santa Anita y El Agustino.
+  - `q4b_este`: Huachipa, Chosica, La Molina y Chaclacayo.
+  - `q5a_noroeste`: Comas, Carabayllo, Puente Piedra y Ancón.
+  - `q5b_noroeste`: SMP, Los Olivos, Independencia y Ventanilla.
+- Cada consulta tiene menos de ~14 términos con OR.
+- Histórico desde ago-2024 con `recolectar.py --solo` (opción nueva), varias horas en segundo plano: 2 400 → 4 914 notas.
+- `recolectar.py` avisa ("AVISO … P-15") si más de la mitad de las notas de una ventana caen fuera de las fechas pedidas. En este histórico no avisó ninguna vez.
+- Hechos en el mapa: Lima Este pasó de 40 a 48 y Lima Noroeste de 97 a 117, ya sin duplicados.
