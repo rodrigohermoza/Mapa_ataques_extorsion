@@ -19,6 +19,7 @@ import csv
 import datetime
 import json
 import pathlib
+import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
@@ -48,8 +49,14 @@ def enlaces_reales():
         for l in archivo.open(encoding="utf-8"):
             e = json.loads(l)
             if e.get("url_real") and e["guid"] in guid:
-                real[guid[e["guid"]]] = e["url_real"]
+                real[guid[e["guid"]]] = sin_texto_facebook(e["url_real"])
     return real
+
+
+def sin_texto_facebook(u):
+    """Facebook pone el inicio del post en la URL, a veces con el nombre de la víctima:
+    .../posts/-un-suboficial-...-identificado-como-.../163858.../ → .../posts/163858.../ (abre igual)."""
+    return re.sub(r"(facebook\.com/[^/]+/(?:posts|photos|videos))/[^/]*-[^/]*/(\d+)", r"\1/\2", u)
 
 
 def main():
@@ -430,7 +437,7 @@ function histograma() {
   let s = "";
   cuentaMes.forEach((n, i) => {
     const h = n ? Math.max(2, (base - 12) * n / max) : 0, sel = i >= desde && i <= hasta;
-    s += `<rect x="${(i * bw + gap / 2).toFixed(1)}" y="${(base - h).toFixed(1)}" width="${(bw - gap).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5" fill="${sel ? css("--barra-sel") : css("--barra")}"><title>${nomMes(i)}: ${n} ataques</title></rect>`;
+    s += `<rect x="${(i * bw + gap / 2).toFixed(1)}" y="${(base - h).toFixed(1)}" width="${(bw - gap).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5" fill="${sel ? css("--barra-sel") : css("--barra")}"${i > ultCompleto ? ` fill-opacity=".45" stroke="${css("--text-3")}" stroke-dasharray="2 2"` : ""}><title>${nomMes(i)}: ${n} ataques${i > ultCompleto ? ` (mes en curso, hasta el ${+D.meta.generado.slice(8, 10)})` : ""}</title></rect>`;
   });
   s += `<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="${css("--border")}"/>`;
   const pm = [];  // promedio móvil de 3 meses (solo meses completos)
@@ -447,7 +454,8 @@ function actualizar() {
   rDesde.value = desde; rHasta.value = hasta;
   const n = enPeriodo.length, lug = enPeriodo.filter(a => a.p === "lugar").length,
         dis = enPeriodo.filter(a => a.p === "distrito").length, mu = enPeriodo.filter(a => a.m).length;
-  document.getElementById("periodo-txt").textContent = desde === hasta ? nomMes(desde) : `${nomMes(desde)} – ${nomMes(hasta)}`;
+  document.getElementById("periodo-txt").textContent = (desde === hasta ? nomMes(desde) : `${nomMes(desde)} – ${nomMes(hasta)}`) +
+    (hasta > ultCompleto ? ` (${nomMes(hasta)} va hasta el ${+D.meta.generado.slice(8, 10)})` : "");
   document.getElementById("resumen").innerHTML =
     `<b>${n}</b> ataques registrados en noticias en el periodo, <b>${mu}</b> con muertes: ` +
     `${lug} con lugar aproximado, ${dis} solo con distrito y ${n - lug - dis} sin ubicación. Toca un punto, un distrito o una ruta.`;

@@ -207,3 +207,17 @@
   - Lima Este: 40 → 48 hechos. Noroeste: 97 → 117.
 - Nada instalado ni descargado. Consultas a Google Noticias (histórico de las consultas nuevas) y a Nominatim (parte de `make procesar`).
 - Pendientes en `docs/07-pendientes.md` (sección "Tras la auditoría de agentes").
+
+## 2026-12-08 · Sesión 10: hechos partidos a mano (D-21), dudosos y detalles del mapa
+- `make diario`: 9 notas nuevas (4 923). **1 hecho nuevo:** conductor de la línea 91 baleado (7-dic), una sola nota, sin distrito. El bus de la Línea 41 en VES (7-dic) ya estaba. El archivado se detuvo por un 429 de Google tras 9 notas.
+- **Partir hechos (D-21):** nuevo `data/manual/hechos_partidos.csv` y `partir_a_mano()` en `extraer.py`, que corre antes de las uniones y los descartes. Hay 7 cortes, 4 uniones y 3 descartes que salen de esos cortes.
+- **Dudosos:** se descartaron 3 que no son transporte público (Barrios Altos 7-nov, SJL 25-abr y San Miguel 30-abr). El policía de El Rápido (4-dic) queda hasta que el autor decida sobre los ataques a locales.
+- **Mapa:**
+  - Santa Anita y La Punta tienen centro fijo; los 14 ataques de Santa Anita estaban fuera del mapa (P-11).
+  - Los enlaces de Facebook ya no llevan el texto del post en la URL.
+  - El mes en curso se ve tenue en el histograma, y el periodo dice "va hasta el N".
+  - Se revisó en el navegador integrado: sin errores en la consola.
+- Resultado: **340 hechos** (326 en el mapa: 53 con lugar, 256 por distrito); cobertura sin mototaxis ni taxis **84 %** (138/164). Lima Este 29/43 y Noroeste fiscal 4/18.
+- Sin agentes en esta sesión.
+- **Para retomar:** decidir si los ataques a locales van aparte; correr `make diario` el fin de semana; `make archivar-largo` cuando no se use la máquina.
+

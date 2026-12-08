@@ -267,6 +267,56 @@ def unir_a_mano(hechos):
     return [h for i, h in enumerate(hechos) if i not in quitar]
 
 
+def partir_a_mano(hechos):
+    """Saca de un hecho las notas de otro ataque y forma con ellas un hecho aparte (D-21):
+    data/manual/hechos_partidos.csv. Cada fila es un corte: el hecho de origen se reconoce como en
+    los demás archivos (fecha ±1 día y trozo de un titular); se mueven sus notas con fecha desde
+    `mover_desde` y/o cuyo titular contiene alguno de los trozos de `mover_contiene` (separados por " | ").
+    El hecho nuevo toma `queda_fecha`, `queda_distrito` y `queda_empresa` si se dan; si no, los de sus notas.
+    Va antes de las uniones y descartes, así el hecho nuevo se puede unir a otro o descartar."""
+    arch = pathlib.Path(__file__).resolve().parent.parent / "data" / "manual" / "hechos_partidos.csv"
+    if not arch.exists():
+        return hechos
+
+    def rehacer(h, ns):
+        h["_notas"] = ns
+        h["_empresas"] = collections.Counter(x["empresa"] for x in ns if x["empresa"])
+        h["_ultima"] = max(dt.date.fromisoformat(x["fecha"]) for x in ns)
+        h["fecha"] = min(x["fecha"] for x in ns)
+        dis = collections.Counter(x["distrito"] for x in ns if x["distrito"])
+        if h.get("distrito") not in dis:
+            h["distrito"] = dis.most_common(1)[0][0] if dis else ""
+
+    nuevos = []
+    for r in csv.DictReader(arch.open(encoding="utf-8")):
+        fr, trozo = dt.date.fromisoformat(r["fecha"]), norm(r["titular_contiene"])
+        hits = [h for h in hechos
+                if abs((dt.date.fromisoformat(h["fecha"]) - fr).days) <= 1
+                and any(trozo in norm(n["titulo"]) for n in h["_notas"])]
+        if len(hits) != 1:
+            print(f"  aviso: hechos_partidos {r['nuevo']} coincide con {len(hits)} hechos; no se parte")
+            continue
+        h = hits[0]
+        trozos = [norm(t) for t in r["mover_contiene"].split(" | ") if t.strip()]
+        mover = [n for n in h["_notas"]
+                 if (r["mover_desde"] and n["fecha"] >= r["mover_desde"])
+                 or any(t in norm(n["titulo"]) for t in trozos)]
+        if not mover or len(mover) == len(h["_notas"]):
+            print(f"  aviso: hechos_partidos {r['nuevo']} movería {len(mover)} de {len(h['_notas'])} notas; no se parte")
+            continue
+        rehacer(h, [n for n in h["_notas"] if n not in mover])
+        nuevo = dict(distrito="")
+        rehacer(nuevo, mover)
+        if r["queda_fecha"]:
+            nuevo["fecha"] = r["queda_fecha"]
+        if r["queda_distrito"]:
+            nuevo["distrito"] = r["queda_distrito"]
+        if r["queda_empresa"]:
+            nuevo["_empresas"] = collections.Counter({r["queda_empresa"]: len(mover)})
+        nuevos.append(nuevo)
+    return sorted(hechos + nuevos, key=lambda h: h["fecha"])
+
+
 def clave_empresa(e):
     """'etupsa 73' → 'etupsa'; 'el triangulo' → 'triangulo'; 'linea 47' → 'linea47'."""
     e = SINONIMOS.get(e.replace(" ", ""), e)
@@ -376,7 +426,7 @@ def agrupar(notas):
             elegido["_empresas"][n["empresa"]] += 1
         if not elegido["distrito"] and n["distrito"]:
             elegido["distrito"] = n["distrito"]
-    hechos = descartar_a_mano(unir_a_mano(unir_huerfanos(hechos)))
+    hechos = descartar_a_mano(unir_a_mano(partir_a_mano(unir_huerfanos(hechos))))
     filas = []
     for i, h in enumerate(hechos, 1):
         ns = h["_notas"]

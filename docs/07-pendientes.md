@@ -40,24 +40,14 @@
 - [ ] Opcional: ataques por habitante (población por distrito del INEI; pedir aprobación para la descarga).
 
 ## Tras la auditoría de agentes (2026-12-08, D-19)
-- [ ] **Callao/La Perla, ago-2026:** el hecho del 9-ago junta la combi de la ruta Lima–Callao (9-ago) con la combi del óvalo La Perla (11-12 ago). El hecho del 14-ago (cúster en La Perla) tomó la empresa Etmosa, que puede ser de otro ataque. Hace falta poder **partir** un hecho a mano, o leer los textos.
-- [ ] **Hechos que mezclan dos ataques:**
-  - Vipusa, Ancón, 10 y 12-sep-2024;
-  - 22-ago-2025: Santa Anita y un explosivo en SMP;
-  - 24-sep-2025: Huáscar/57 y Santa Catalina;
-  - 1-oct-2025: Av. Colonial y obreros de la Línea 2;
-  - 1-oct-2025: Vipusa y el chofer de SJM del 5-oct;
-  - 12-mar-2026: El Agustino y buses quemados en VES;
-  - 13-mar-2026: Callao, combi Mariscal Castilla y Av. Argentina del 17-mar, que no queda representado.
-- [ ] Revisar si son transporte público (dudosos, se dejaron):
-  - SJL, 25-abr-2026: "conductor tras balacera contra vehículo";
-  - San Miguel, 30-abr-2026: falso delivery;
-  - Barrios Altos, 7-nov-2026;
-  - un policía que resguardaba a El Rápido (4-dic-2026).
-- [ ] Ataques contra locales, terminales o paraderos (Covida, La 57, granadas en un paradero): por ahora cuentan. ¿Separarlos de los ataques a unidades?
+- [x] **Hechos que mezclan dos ataques** (2026-12-08, D-21): 7 cortes en `data/manual/hechos_partidos.csv` (Vipusa Ancón, Colonial/Línea 2, Vipusa SJM/El Triángulo, Santa Catalina/Sol de Oro VES, Mariscal Castilla/Av. Argentina, Callao/La Perla, Etmosa/Vipusa). El de Santa Anita/SMP del 22-ago-2025 ya no estaba mezclado.
+- [ ] El Agustino, 12-mar-2026: las notas dicen "Simón Bolívar" y "Los Chinos" para el bus quemado; la empresa del hecho queda en Simón Bolívar por empate.
+- [ ] Callao, óvalo La Perla (11-ago-2026): ¿"Sicario asesina a chofer de colectivo en el Callao" (12-ago) es el mismo ataque? Si lo es, hubo muerte; ahora cuenta sin muerte.
+- [x] Dudosos de transporte público (2026-12-08, D-21): Barrios Altos 7-nov (camioneta particular), SJL 25-abr y San Miguel 30-abr (sin indicio de transporte público) descartados.
+- [ ] **Decisión del autor:** ataques contra locales, terminales, paraderos o su vigilancia (Covida, La 57, granadas en un paradero, el policía que resguardaba el patio de El Rápido el 4-dic-2026): por ahora cuentan. ¿Separarlos de los ataques a unidades?
 - [ ] La fecha del hecho es la de la primera nota (publicación), no la del crimen. Se corrige a mano con `hechos_unidos.csv` (grupo de una fila).
 - [ ] `recolectar.py` usa fechas UTC: una nota de la noche de Lima puede caer al día siguiente.
-- [ ] Algunos enlaces de Facebook del mapa llevan el nombre de la víctima en la URL (D-08 permite los titulares; revisar si ocultarlos).
-- [ ] Santa Anita no tiene polígono (P-11) ni centro de respaldo en `ubicar.py`.
-- [ ] Mapa: la vista "por mes" trata los meses incompletos (el actual) como completos.
+- [x] Enlaces de Facebook sin el texto del post en la URL (2026-12-08): `mapa.py` deja solo el número del post, que abre igual.
+- [x] Santa Anita y La Punta: centro fijo en `ubicar.py` (2026-12-08, P-11); los 14 ataques de Santa Anita ya salen en el mapa.
+- [x] Mapa: el mes en curso se ve tenue y punteado en el histograma, con "va hasta el N" en el periodo (2026-12-08). La tabla por año y la tendencia ya usaban solo meses completos.
 - [ ] "Santo Cristo" apunta a la 1084 en el índice; la nota de Pachacamilla podría ser la 1097.

@@ -36,6 +36,10 @@ UA = "mapa-crimen/0.1 (proyecto de datos abiertos; uso bajo)"
 PAUSA = 1.1
 MAX_CONSULTAS = 400
 MAX_DIST_RUTA = 1000  # m: un lugar más lejos de todas sus rutas candidatas se descarta  # tope por corrida, por cortesía con el servicio
+# centro aproximado (lon, lat) de los distritos sin polígono en la fuente (P-11): Nominatim no los
+# devuelve como distrito ("Distrito de Santa Anita" → sin resultado), así que quedaban fuera del mapa.
+# Puntos tomados a ojo del mapa de OpenStreetMap (municipalidad / centro urbano), ±500 m.
+CENTROS_FIJOS = {"SANTA ANITA": (-76.9715, -12.0447), "LA PUNTA": (-77.1631, -12.0726)}
 LIMA_VIEWBOX = "-77.25,-11.55,-76.60,-12.55"  # lon1,lat1,lon2,lat2
 ALIAS = {"CERCADO DE LIMA": "LIMA", "LURIGANCHO-CHOSICA": "LURIGANCHO", "PUEBLO LIBRE": "MAGDALENA VIEJA",
          "CARMEN DE LA LEGUA": "CARMEN DE LA LEGUA REYNOSO"}
@@ -247,7 +251,9 @@ def main():
     for k, f in distritos.items():
         if f["geometry"]:
             centros[k] = centro(f["geometry"])
-        else:  # La Punta y Santa Anita vienen sin polígono en la fuente (P-11)
+        elif k in CENTROS_FIJOS:  # La Punta y Santa Anita vienen sin polígono en la fuente (P-11)
+            centros[k] = CENTROS_FIJOS[k]
+        else:
             res = geocodificar(f"Distrito de {f['properties']['NOMBDIST'].title()}, Lima, Perú", cache, estado) or []
             if res:
                 centros[k] = (round(res[0]["lon"], 5), round(res[0]["lat"], 5))

@@ -96,7 +96,7 @@ Las teselas `basemaps.cartocdn.com` respondieron con "API KEY REQUIRED". Se camb
 ## P-11 — Límites sin polígono y nuevo bloqueo de Google
 **Fecha:** 2026-11-28
 
-1. En `peru_distrital_simple.geojson`, **Santa Anita y La Punta** no tienen geometría (y Mi Perú no existe: la fuente es anterior a 2014). Para esos dos, el centro se pide a Nominatim y "dentro del distrito" se aproxima como ≤3 km del centro; no se dibuja su límite.
+1. En `peru_distrital_simple.geojson`, **Santa Anita y La Punta** no tienen geometría (y Mi Perú no existe: la fuente es anterior a 2014). Para esos dos, "dentro del distrito" se aproxima como ≤3 km del centro; no se dibuja su límite. Nominatim no devolvía nada para "Distrito de Santa Anita", así que sus 14 ataques quedaban fuera del mapa. Desde el 2026-12-08, `ubicar.py` usa un centro fijo aproximado (`CENTROS_FIJOS`, ±500 m).
 2. `make archivar` volvió a recibir 429 de Google tras 28 notas (pausa de 8 s). Se agregó `--primero-ataques` para que lo poco que se archive en cada corrida sea lo que sirve para ubicar ataques. Con solo ~60 textos archivados, la mayoría de los lugares sale del titular: 27 ataques con lugar, 262 solo con distrito, 53 sin ubicación. Cada `make diario` archivará unas 25 notas más y `ubicar.py` las aprovechará.
 
 ## P-12 — Revisión de lugares y cruces (2026-12-05)

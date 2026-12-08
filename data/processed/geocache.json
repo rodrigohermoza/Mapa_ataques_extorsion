@@ -424,6 +424,7 @@
 "nombre": "Avenida Elmer Faucett, Villalba, San Miguel, Lima, Lima Metropolitana, Lima, 06011, Perú"
 }
 ],
+"Avenida Faucett, La Perla, Lima, Perú": [],
 "Avenida Guardia Civil, Chorrillos, Lima, Perú": [
 {
 "lat": -12.1837469,
@@ -1207,6 +1208,23 @@
 "nombre": "Jirón Arica, I, La Perla, Callao, Lima Metropolitana, Callao, 07016, Perú"
 }
 ],
+"Calle Arica, La Perla, Lima, Perú": [
+{
+"lat": -12.0723152,
+"lon": -77.1242819,
+"nombre": "Jirón Arica, I, La Perla, Callao, Lima Metropolitana, Callao, 07016, Perú"
+},
+{
+"lat": -12.0695359,
+"lon": -77.1226833,
+"nombre": "Jirón Arica, E, La Perla, Callao, Lima Metropolitana, Callao, 07016, Perú"
+},
+{
+"lat": -12.0691175,
+"lon": -77.1225078,
+"nombre": "Jirón Arica, D, La Perla, Callao, Lima Metropolitana, Callao, 07016, Perú"
+}
+],
 "Calle Baca Flor, Callao, Lima, Perú": [
 {
 "lat": -12.0647093,
@@ -1259,6 +1277,13 @@
 "lon": -77.1205086,
 "nombre": "Jirón Colina, Bellavista, Callao, Lima Metropolitana, Callao, 07016, Perú"
 },
+{
+"lat": -12.0657288,
+"lon": -77.1214125,
+"nombre": "Jirón Colina, La Huaca, La Perla, Callao, Lima Metropolitana, Callao, 07016, Perú"
+}
+],
+"Jirón Colina, La Perla, Lima, Perú": [
 {
 "lat": -12.0657288,
 "lon": -77.1214125,
@@ -1507,6 +1532,18 @@
 "lat": -12.0673038,
 "lon": -77.1163598,
 "nombre": "Óvalo La Perla, Avenida de La Marina, La Huaca, La Perla, Callao, Lima Metropolitana, Callao, 07016, Perú"
+}
+],
+"Óvalo Santa Anita, Santa Anita, Lima, Perú": [
+{
+"lat": -12.0544289,
+"lon": -76.9639797,
+"nombre": "Óvalo Santa Anita, Avenida Nicolás de Ayllón, Santa Anita, Lima, Lima Metropolitana, Lima, 15008, Perú"
+},
+{
+"lat": -12.0546925,
+"lon": -76.9646303,
+"nombre": "Óvalo Santa Anita, Avenida Nicolás de Ayllón, Santa Anita, Lima, Lima Metropolitana, Lima, 15008, Perú"
 }
 ]
 }

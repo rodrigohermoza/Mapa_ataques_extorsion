@@ -231,3 +231,28 @@ Siete agentes Sonnet de solo lectura revisaron el código, las rutas, las ubicac
 - Histórico desde ago-2024 con `recolectar.py --solo` (opción nueva), varias horas en segundo plano: 2 400 → 4 914 notas.
 - `recolectar.py` avisa ("AVISO … P-15") si más de la mitad de las notas de una ventana caen fuera de las fechas pedidas. En este histórico no avisó ninguna vez.
 - Hechos en el mapa: Lima Este pasó de 40 a 48 y Lima Noroeste de 97 a 117, ya sin duplicados.
+
+## D-21 — Partir a mano los hechos que mezclan dos ataques
+**Fecha:** 2026-12-08 · **Estado:** aplicado
+
+- Nuevo `data/manual/hechos_partidos.csv`. Cada fila es un corte:
+  - el hecho de origen se reconoce como en los otros archivos (fecha ±1 día y trozo de un titular);
+  - se sacan sus notas con fecha desde `mover_desde` y/o cuyo titular contiene un trozo de `mover_contiene` (separados por " | ");
+  - con ellas se forma un hecho nuevo, con `queda_fecha`, `queda_distrito` y `queda_empresa` si se dan.
+- El corte va **antes** de las uniones y los descartes. Así el hecho nuevo se puede unir a otro (`hechos_unidos.csv`) o descartar (`hechos_descartados.csv`). El hecho de origen recalcula su fecha, empresa y distrito con las notas que le quedan.
+- Casos aplicados (7 cortes, de `docs/07-pendientes.md`):
+  - Vipusa, Ancón: 10-sep y 12-sep-2024 son dos ataques. El segundo se une con el bus "Anconero".
+  - Av. Colonial, Callao, 1-oct-2025: la nota de los obreros de la Línea 2 del Metro se separa y se descarta. Le daba al ataque la empresa "línea 2".
+  - Vipusa SJM, 1-oct-2025: el chofer asesinado el 5-oct era de El Triángulo. Esas notas pasan a ese hecho, y el de Vipusa deja de contar una muerte.
+  - Santa Catalina VES (11-mar-2026) y el bus de Sol de Oro quemado en VES (12-mar).
+  - Mariscal Castilla, Callao (13-mar-2026) y la combi de la Av. Argentina frente a Minka (17-mar).
+  - Callao, combi Lima–Callao (9-ago-2026) y la combi del óvalo La Perla (11-12 ago).
+  - Etmosa, Callao (19-ago-2026): la nota de Vipusa del 18-ago le adelantaba la fecha; se separa y se descarta.
+- Uniones nuevas:
+  - la nota de Huáscar y la línea 57 pasa a la 57, no a Santa Catalina (se corrigió la unión del 24-sep-2025);
+  - el cúster de La Perla del 14-ago con la nota suelta del 15-ago.
+- Descartes nuevos:
+  - un resumen de varios crímenes (19-mar-2026);
+  - tres "dudosos" que no son transporte público: Barrios Altos (7-nov), una camioneta particular según el texto archivado; SJL (25-abr) y San Miguel (30-abr), cuyas notas no dicen bus, combi, colectivo ni empresa.
+- El policía que resguardaba el patio de El Rápido (4-dic-2026) se deja, con los demás ataques a locales, hasta que el autor decida si van aparte.
+- Resultado: 343 → **340 hechos** (326 en el mapa). Cobertura sin mototaxis ni taxis: 87 % → **84 %**. Baja porque salen casos que no eran ataques al transporte o que contaban una muerte de otro hecho.
