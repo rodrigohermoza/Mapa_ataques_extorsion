@@ -192,6 +192,44 @@ def extraer(nota):
     return r
 
 
+def unir_a_mano(hechos):
+    """Une hechos que la agrupación automática dejó separados pero son el mismo ataque (D-18):
+    data/manual/hechos_unidos.csv. Cada fila es un hecho (fecha ±1 día y trozo de un titular);
+    las filas con el mismo `grupo` se unen, con la fecha y el distrito de `queda_fecha`/`queda_distrito`."""
+    arch = pathlib.Path(__file__).resolve().parent.parent / "data" / "manual" / "hechos_unidos.csv"
+    if not arch.exists():
+        return hechos
+    grupos = collections.defaultdict(list)
+    for r in csv.DictReader(arch.open(encoding="utf-8")):
+        grupos[r["grupo"]].append(r)
+    quitar = set()
+    for g, filas in grupos.items():
+        miembros = []
+        for r in filas:
+            fr, trozo = dt.date.fromisoformat(r["fecha"]), norm(r["titular_contiene"])
+            hits = [i for i, h in enumerate(hechos)
+                    if abs((dt.date.fromisoformat(h["fecha"]) - fr).days) <= 1
+                    and any(trozo in norm(n["titulo"]) for n in h["_notas"])]
+            if len(hits) != 1:
+                print(f"  aviso: hechos_unidos {g} {r['fecha']} coincide con {len(hits)} hechos; no se une")
+                miembros = []
+                break
+            miembros.append(hits[0])
+        miembros = sorted(set(miembros))
+        if len(miembros) < 2:
+            continue
+        destino = hechos[miembros[0]]
+        for i in miembros[1:]:
+            h = hechos[i]
+            destino["_notas"].extend(h["_notas"])
+            destino["_empresas"].update(h["_empresas"])
+            destino["_ultima"] = max(destino["_ultima"], h["_ultima"])
+            quitar.add(i)
+        final = next(r for r in filas if r["queda_fecha"])
+        destino["fecha"], destino["distrito"] = final["queda_fecha"], final["queda_distrito"]
+    return [h for i, h in enumerate(hechos) if i not in quitar]
+
+
 def agrupar(notas):
     hechos = []
     for n in sorted(notas, key=lambda x: x["fecha"]):
@@ -220,6 +258,7 @@ def agrupar(notas):
             elegido["_empresas"][n["empresa"]] += 1
         if not elegido["distrito"] and n["distrito"]:
             elegido["distrito"] = n["distrito"]
+    hechos = unir_a_mano(hechos)
     filas = []
     for i, h in enumerate(hechos, 1):
         ns = h["_notas"]

@@ -147,7 +147,7 @@ Las propuestas automáticas de `proponer_rutas.py` (D-13) se revisaron contra el
 - **Confirmadas** (la nota nombra la empresa o la línea), que pasan a `codigos_ruta` con `cruce_ruta = revisado` y **sí entran al reparto por ruta (D-10)**:
   - 7-jun, Callao: Mariscal Ramón Castilla → **1135**. La propuesta automática era la 1269, de otra empresa.
   - 17-jun, Chorrillos: Unidad de Villa → **1483**.
-  - 19-nov, SJM, óvalo Cocharcas: "ruta D" → **1119**.
+  - 19-nov, SJM, óvalo Cocharcas: "ruta D" → **1119**. Corregido en D-18: candidatas 1119 y 1301.
 - **Descartadas** (`cruce_ruta = propuesta descartada`, no se vuelven a proponer):
   - 16-oct, Huachipa → 1100: la vía venía de otro ataque citado en la misma nota.
   - 29-oct, Callao, empresa "JD" → 1481: es de otra empresa.
@@ -170,3 +170,13 @@ Las propuestas automáticas de `proponer_rutas.py` (D-13) se revisaron contra el
 - Efecto en el mapa: dos ataques perdieron su lugar aproximado y quedaron en el centro del distrito, porque el lugar cae a más de 1 km de la ruta de la empresa (regla de D-12):
   - Colonial: Calle Ricardo Palma, Callao;
   - ETMOSA: Jirón Colina, Callao.
+
+## D-18 — Hechos duplicados unidos a mano
+**Fecha:** 2026-12-07 · **Estado:** aprobado por el autor
+
+La agrupación automática no une notas que no comparten distrito ni empresa. Tras leer las notas se unieron dos casos:
+- **Translima, 17-nov** (antes 3 hechos: Los Olivos, sin distrito y SMP del 18-nov). Explosivo en una cúster de Translima en el cruce de Canta Callao con Carlos Izaguirre, en el límite de Los Olivos y SMP, el martes 17-nov. Queda como 17-nov en San Martín de Porres, porque dos de las tres notas dicen SMP. Resuelve P-12.5.
+- **Óvalo Cocharcas, 19-nov** (antes 2 hechos: SJM y VES). Mismo cobrador (mismo nombre y edad en las notas), en la Av. Pastor Sevilla cerca del óvalo, en el límite de los dos distritos. Queda en San Juan de Miraflores.
+- **Corrección de D-16:** para el ataque de Cocharcas, Infobae dice que la "ruta D" conecta SJM con el Callao. La 1119 ("La D") va de VES a Miraflores, mientras que la **1301** (El Mirador, la misma empresa de la D-2) va de SJM al Callao y arranca en la Av. Pastor Sevilla. Quedan **1119 y 1301** como candidatas, medio ataque cada una en el reparto (D-10).
+- Archivo: `data/manual/hechos_unidos.csv`. Cada fila es un hecho (fecha ±1 día y trozo de un titular). Las filas con el mismo `grupo` se unen, con la fecha y el distrito de `queda_fecha`/`queda_distrito`. `extraer.py` lo aplica justo después de agrupar y avisa si una fila no coincide con exactamente un hecho.
+- Resultado: 356 → **353 hechos**; 340 en el mapa (13 interprovinciales fuera).

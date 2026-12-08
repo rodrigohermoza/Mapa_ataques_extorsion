@@ -189,3 +189,10 @@
 - El Dorado (Puente Piedra) resultó interprovincial: ahora son 13 interprovinciales y 343 ataques en el mapa (47 con lugar, 243 por distrito).
 - Uno de los ataques a Translima del 17-nov ahora tiene empresa, lo que ayuda a revisar si los tres son uno solo (P-12).
 - Sin agentes, descargas ni consultas externas (salvo 2 consultas a Nominatim en `make procesar`).
+
+## 2026-12-07 · Sesión 8d: duplicados (opción c)
+- Translima 17-18 nov: los tres hechos son un solo ataque (mismo cruce, Canta Callao con Izaguirre, y misma empresa). Queda el 17-nov en SMP.
+- Óvalo Cocharcas 19-nov: los hechos de SJM y de VES son el mismo cobrador. Queda en SJM.
+- Ruta de ese ataque: 1119 → candidatas 1119 y 1301, porque la nota dice que la ruta D va de SJM al Callao.
+- Nuevo `data/manual/hechos_unidos.csv`, que `extraer.py` aplica al agrupar (D-18). Ahora son 353 hechos y 340 en el mapa (46 con lugar, 242 por distrito).
+- En los documentos no va el nombre de la víctima. Sin agentes, descargas ni consultas externas.
