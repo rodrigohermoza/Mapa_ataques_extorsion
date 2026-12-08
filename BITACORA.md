@@ -217,7 +217,12 @@
   - Los enlaces de Facebook ya no llevan el texto del post en la URL.
   - El mes en curso se ve tenue en el histograma, y el periodo dice "va hasta el N".
   - Se revisó en el navegador integrado: sin errores en la consola.
-- Resultado: **340 hechos** (326 en el mapa: 53 con lugar, 256 por distrito); cobertura sin mototaxis ni taxis **84 %** (138/164). Lima Este 29/43 y Noroeste fiscal 4/18.
+- Resultado (antes de D-22): **340 hechos** (326 en el mapa: 53 con lugar, 256 por distrito); cobertura sin mototaxis ni taxis **84 %** (138/164). Lima Este 29/43 y Noroeste fiscal 4/18.
 - Sin agentes en esta sesión.
-- **Para retomar:** decidir si los ataques a locales van aparte; correr `make diario` el fin de semana; `make archivar-largo` cuando no se use la máquina.
-
+- **Ataques a locales (D-22, elegido por el autor: separarlos con marca):**
+  - columna `blanco` (unidad | local) desde `data/manual/hechos_blanco.csv`, con 13 casos;
+  - filtro y borde punteado en el mapa; recuento en `validacion.md`;
+  - dos hechos mezclados más, partidos (cochera de El Rápido y agencia de Z Bus);
+  - se quitó una unión vieja que le quitaba la muerte al chofer de Etupsa (6-jun-2026).
+  Quedan 341 hechos (327 en el mapa); la cobertura sigue en 84 %.
+- **Para retomar:** marcar a mano los ataques a locales nuevos; correr `make diario` el fin de semana; `make archivar-largo` cuando no se use la máquina.

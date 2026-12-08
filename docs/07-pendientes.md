@@ -44,7 +44,7 @@
 - [ ] El Agustino, 12-mar-2026: las notas dicen "Simón Bolívar" y "Los Chinos" para el bus quemado; la empresa del hecho queda en Simón Bolívar por empate.
 - [ ] Callao, óvalo La Perla (11-ago-2026): ¿"Sicario asesina a chofer de colectivo en el Callao" (12-ago) es el mismo ataque? Si lo es, hubo muerte; ahora cuenta sin muerte.
 - [x] Dudosos de transporte público (2026-12-08, D-21): Barrios Altos 7-nov (camioneta particular), SJL 25-abr y San Miguel 30-abr (sin indicio de transporte público) descartados.
-- [ ] **Decisión del autor:** ataques contra locales, terminales, paraderos o su vigilancia (Covida, La 57, granadas en un paradero, el policía que resguardaba el patio de El Rápido el 4-dic-2026): por ahora cuentan. ¿Separarlos de los ataques a unidades?
+- [x] Ataques contra locales, patios, paraderos o su vigilancia: marcados con la columna `blanco` y un filtro en el mapa (2026-12-08, D-22; 13 casos en `data/manual/hechos_blanco.csv`). Los casos nuevos se marcan a mano.
 - [ ] La fecha del hecho es la de la primera nota (publicación), no la del crimen. Se corrige a mano con `hechos_unidos.csv` (grupo de una fila).
 - [ ] `recolectar.py` usa fechas UTC: una nota de la noche de Lima puede caer al día siguiente.
 - [x] Enlaces de Facebook sin el texto del post en la URL (2026-12-08): `mapa.py` deja solo el número del post, que abre igual.

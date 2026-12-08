@@ -256,3 +256,21 @@ Siete agentes Sonnet de solo lectura revisaron el código, las rutas, las ubicac
   - tres "dudosos" que no son transporte público: Barrios Altos (7-nov), una camioneta particular según el texto archivado; SJL (25-abr) y San Miguel (30-abr), cuyas notas no dicen bus, combi, colectivo ni empresa.
 - El policía que resguardaba el patio de El Rápido (4-dic-2026) se deja, con los demás ataques a locales, hasta que el autor decida si van aparte.
 - Resultado: 343 → **340 hechos** (326 en el mapa). Cobertura sin mototaxis ni taxis: 87 % → **84 %**. Baja porque salen casos que no eran ataques al transporte o que contaban una muerte de otro hecho.
+
+## D-22 — Ataques a locales, patios, paraderos y su vigilancia: marcados aparte
+**Fecha:** 2026-12-08 · **Estado:** aplicado (lo eligió el autor)
+
+- Nueva columna **`blanco`** en `ataques.csv` y `ataques_ubicados.csv`:
+  - `unidad`: el ataque fue contra un bus, combi o colectivo en ruta, o contra su chofer, cobrador o pasajeros;
+  - `local`: el ataque fue contra una instalación de la empresa (local, oficina, agencia, terminal, patio de maniobras, cochera, paradero inicial) o contra quien la vigilaba.
+- Se marca a mano en `data/manual/hechos_blanco.csv` (fecha ±1 día, trozo del titular, blanco, motivo). Un filtro de palabras daba demasiados falsos positivos: "bus baleado en su paradero" es un ataque a la unidad.
+- **13 ataques marcados como `local`.** Tres son de empresas interprovinciales (Z Buss y HRE Express) y no salen en el mapa.
+- Los ataques a locales **siguen contando** en la base, la validación y los rankings. `results/validacion.md` dice cuántos son.
+- En el mapa:
+  - casilla "Incluir ataques a locales, patios, paraderos y su vigilancia", marcada por defecto; al quitarla, salen del periodo, del histograma y del color de rutas y distritos;
+  - borde punteado en el punto cuando todos los ataques de ese lugar son de este tipo;
+  - la etiqueta "contra un local, patio o paradero" en el detalle del ataque.
+- Al revisar salieron dos hechos mezclados más, que se partieron (D-21):
+  - la cochera de El Rápido (18-nov-2025) estaba dentro del ataque a San Germán;
+  - la agencia de Z Bus (10-jun-2026) estaba dentro del asesinato del chofer de Etupsa (6-jun).
+- Se quitó la fila `zbus-granada-6jun26` de `hechos_unidos.csv`: le quitaba la muerte al chofer de Etupsa.

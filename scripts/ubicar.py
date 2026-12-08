@@ -275,7 +275,8 @@ def main():
         fila = {"id": a["id"], "fecha": a["fecha"], "distrito": a["distrito"], "lat": "", "lon": "",
                 "precision": "", "lugar": "", "dist_ruta_m": "", "codigos_ruta": a["codigos_ruta"],
                 "empresa": a["empresa"], "roles": a["roles"], "hubo_muerte": a["hubo_muerte"],
-                "n_notas": a["n_notas"], "urls": a["urls"], "ambito": a.get("ambito", "urbano")}
+                "n_notas": a["n_notas"], "urls": a["urls"], "ambito": a.get("ambito", "urbano"),
+                "blanco": a.get("blanco", "unidad")}
         ts, con_texto = textos(a["urls"].split())
         n_texto += con_texto > 0
         if d in centros:

@@ -27,8 +27,8 @@ Rutas cuya longitud no cuadra (km): en todas, la ficha técnica coincide con el 
 
 ## Cruce con ataques
 
-- Ataques: 340; con código de ruta: 171; con al menos una ruta con trazado: 171.
-- Peso repartido entre rutas: 171.0 (debe ser igual a 171).
+- Ataques: 341; con código de ruta: 172; con al menos una ruta con trazado: 172.
+- Peso repartido entre rutas: 172.0 (debe ser igual a 172).
 - Rutas retiradas que aparecen en ataques (sin trazado actual): 1335.
 - Rutas con algún ataque: 117 de 494.
 
@@ -66,8 +66,8 @@ Rutas cuya longitud no cuadra (km): en todas, la ficha técnica coincide con el 
 | EMPRESA TRANSP. SALAMANCA PARRAL S.A. | 20109580083 | 1 | 4.00 | 4 |
 | EMPRESA DE TRANSPORTES 41 S.A. | 20136831314 | 1 | 4.00 | 4 |
 | EMPRESA DE TRANSPORTES Y SERVICIOS MULTIPLES SAN GENARO S.A. | 20160314452 | 3 | 4.00 | 4 |
+| EMPRESA DE TRANSP Y SERVIC EL RAPIDO S.A | 20123356366 | 2 | 3.67 | 8 |
 | EMPRESA DE TRANSPORTES  LAS FLORES  S.A. | 20172781005 | 1 | 3.50 | 4 |
 | EMPRESA DE TRANSPORTES UNIDOS SOCIEDAD ANONIMA  - ETUSA | 20123526385 | 3 | 3.50 | 4 |
 | EMPRESA DE TRANSPORTES Y SERVICIOS SAGRADO CORAZON DE COLLIQ | 20502751248 | 1 | 3.25 | 4 |
-| EMPRESA DE TRANSP Y SERVIC EL RAPIDO S.A | 20123356366 | 2 | 3.17 | 7 |
 | EMPRESA DE SERVICIOS MULTIPLES "EL CONDOR" SOCIEDAD ANONIMA  | 20258494696 | 1 | 3.00 | 6 |

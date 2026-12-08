@@ -392,6 +392,25 @@ def descartar_a_mano(hechos):
     return [h for i, h in enumerate(hechos) if i not in quitar]
 
 
+def marcar_blanco(hechos):
+    """Marca los ataques cuyo blanco no es una unidad en ruta sino un local, terminal, patio, paradero
+    o quien los vigila (D-22): data/manual/hechos_blanco.csv (fecha ±1 día y trozo de un titular).
+    Siguen contando en la base; la columna `blanco` (unidad | local) permite separarlos."""
+    arch = pathlib.Path(__file__).resolve().parent.parent / "data" / "manual" / "hechos_blanco.csv"
+    if not arch.exists():
+        return hechos
+    for r in csv.DictReader(arch.open(encoding="utf-8")):
+        fr, trozo = dt.date.fromisoformat(r["fecha"]), norm(r["titular_contiene"])
+        hits = [h for h in hechos
+                if abs((dt.date.fromisoformat(h["fecha"]) - fr).days) <= 1
+                and any(trozo in norm(n["titulo"]) for n in h["_notas"])]
+        if len(hits) != 1:
+            print(f"  aviso: hechos_blanco {r['fecha']} coincide con {len(hits)} hechos; no se marca")
+            continue
+        hits[0]["_blanco"] = r["blanco"]
+    return hechos
+
+
 def agrupar(notas):
     hechos = []
     for n in sorted(notas, key=lambda x: x["fecha"]):
@@ -426,7 +445,7 @@ def agrupar(notas):
             elegido["_empresas"][n["empresa"]] += 1
         if not elegido["distrito"] and n["distrito"]:
             elegido["distrito"] = n["distrito"]
-    hechos = descartar_a_mano(unir_a_mano(partir_a_mano(unir_huerfanos(hechos))))
+    hechos = marcar_blanco(descartar_a_mano(unir_a_mano(partir_a_mano(unir_huerfanos(hechos)))))
     filas = []
     for i, h in enumerate(hechos, 1):
         ns = h["_notas"]
@@ -440,6 +459,7 @@ def agrupar(notas):
             # mayoría relativa: en hechos de muchas notas, una nota que cita otro crimen no basta
             hubo_muerte=h.get("_muerte", sum(x["muerte"] for x in ns) >= max(1, len(ns) / 4)),
             con_victimas=any(x["con_victimas"] for x in ns), n_notas=len(ns),
+            blanco=h.get("_blanco", "unidad"),
             titular=max(ns, key=lambda x: len(x["titulo"]))["titulo"],
             urls=" ".join(x["url"] for x in ns[:5]),
             _todas=[x["url"] for x in ns],  # todas las notas (no se escribe): para las correcciones a mano

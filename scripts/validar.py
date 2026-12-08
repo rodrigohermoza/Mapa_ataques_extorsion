@@ -60,7 +60,11 @@ def main():
     sin_moto = tot_o - 45 - 5  # el boletín cuenta 45 ataques a mototaxis y 5 a taxis; aquí no se buscan
     lin.append(f"| Total sin mototaxis ni taxis | {tot_b} | {sin_moto} | **{tot_b / sin_moto:.0%}** |")
     sin_v = sum(1 for f in filas if periodo(f["fecha"]) and f["con_victimas"] != "True")
+    loc_v = sum(1 for f in filas if periodo(f["fecha"]) and f["con_victimas"] == "True" and f.get("blanco") == "local")
+    loc = sum(1 for f in filas if f.get("blanco") == "local")
     lin += ["", f"Además hay {sin_v} ataques sin víctimas en el periodo (el Ministerio Público no los incluye aquí).", "",
+            f"Ataques a locales, terminales, patios, paraderos o su vigilancia (columna `blanco`, D-22): {loc} en toda "
+            f"la base; {loc_v} con víctimas en el periodo, incluidos arriba.", "",
             "## Por zona (distrito fiscal, ago-2024 a may-2026, con víctimas)", "",
             "| Zona | Base propia | Ministerio Público |", "|---|---|---|"]
     en_periodo = [f for f in filas if periodo(f["fecha"]) and f["con_victimas"] == "True"]

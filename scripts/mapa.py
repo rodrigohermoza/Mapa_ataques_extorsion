@@ -86,6 +86,8 @@ def main():
             "l": a["lugar"], "c": [c for c in a["codigos_ruta"].split() if c in rutas],
             "m": a["hubo_muerte"] == "True", "r": a["roles"].replace(";", ", "), "e": a["empresa"],
             "u": [real.get(u, u) for u in urls[:3]]})
+        if a.get("blanco") == "local":  # D-22: local, terminal, patio, paradero o su vigilancia
+            ataques[-1]["b"] = 1
         if a["id"] in propuestas:
             ataques[-1]["pr"], ataques[-1]["pc"] = propuestas[a["id"]]
     ataques.sort(key=lambda a: a["f"])
@@ -216,8 +218,10 @@ tbody tr { cursor: pointer; } tbody tr:hover { background: var(--hover); }
     <div class="ley-pt">
       <span><i style="background:var(--pt)"></i>Con muerte</span>
       <span><i style="background:var(--pt-claro)"></i>Sin muerte</span>
+      <span><i style="background:var(--pt-claro);border-style:dashed"></i>Contra un local, patio o paradero</span>
       <span id="ley-circulo"><i style="width:16px;height:16px;background:var(--pt);opacity:.4;border-width:1px"></i>Solo se sabe el distrito</span>
     </div>
+    <label><input type="checkbox" id="c-locales" checked> Incluir ataques a locales, patios, paraderos y su vigilancia</label>
     <label><input type="checkbox" id="c-rutas" checked> Rutas, según los ataques del periodo</label>
     <select id="medida" aria-label="Medida de las rutas">
       <option value="pond">Ataques repartidos (1/n por ruta candidata)</option>
@@ -414,15 +418,16 @@ function pintarAtaques() {
     if (conColor) L.circleMarker([a.lat, a.lon], { renderer: rend, radius: 6 + 2 * (n - 1) + 3, stroke: false,
       fillColor: css("--surface"), fillOpacity: 1, interactive: false }).addTo(grupoAtaques);  // anillo sobre el color
     L.circleMarker([a.lat, a.lon], { renderer: rend, radius: 6 + 2 * (n - 1), color: pt, weight: 2.5,
-      fillColor: muerte ? pt : claro, fillOpacity: 1 })
-      .bindTooltip(`<b>${esc(a.l)}</b> · ${esc(a.d || "sin distrito")}<br>${n} ataque${n > 1 ? "s" : ""}${muerte ? " · con muerte" : ""} · lugar aproximado`)
+      fillColor: muerte ? pt : claro, fillOpacity: 1, dashArray: lista.every(x => x.b) ? "3 3" : null })
+      .bindTooltip(`<b>${esc(a.l)}</b> · ${esc(a.d || "sin distrito")}<br>${n} ataque${n > 1 ? "s" : ""}${muerte ? " · con muerte" : ""}${lista.every(x => x.b) ? " · contra un local o paradero" : ""} · lugar aproximado`)
       .on("click", e => { L.DomEvent.stop(e); mostrarAtaques(t, lista); }).addTo(grupoAtaques);
   }
 }
 
 // ---------- periodo ----------
 function calcular() {
-  enPeriodo = A.filter(a => a.mi >= desde && a.mi <= hasta);
+  const conLocales = document.getElementById("c-locales").checked;
+  enPeriodo = A.filter(a => a.mi >= desde && a.mi <= hasta && (conLocales || !a.b));
   for (const r of Object.values(D.rutas)) r.pond = r.pos = r.seg = 0;
   for (const a of enPeriodo) {
     if (!a.c.length) continue;
@@ -430,8 +435,10 @@ function calcular() {
     for (const c of a.c) { const r = D.rutas[c]; r.pond += w; r.pos++; if (a.c.length === 1) r.seg++; }
   }
 }
-const cuentaMes = meses.map((_, i) => A.filter(a => a.mi === i).length);
+let cuentaMes = meses.map((_, i) => A.filter(a => a.mi === i).length);
 function histograma() {
+  const conLocales = document.getElementById("c-locales").checked;
+  cuentaMes = meses.map((_, i) => A.filter(a => a.mi === i && (conLocales || !a.b)).length);
   const svg = document.getElementById("hist"), W = svg.clientWidth || 340, H = 84, base = H - 16;
   const max = Math.max(...cuentaMes), bw = W / meses.length, gap = Math.min(2, bw * .25);
   let s = "";
@@ -508,7 +515,7 @@ function detalle(html) {
 function mostrarAtaques(titulo, lista) {
   const items = [...lista].sort((a, b) => b.f.localeCompare(a.f)).map(a => {
     const enl = a.u.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">nota ${i + 1}</a>`).join(" · ");
-    return `<li><b>${esc(a.f)}</b>${a.m ? " · con muerte" : ""}${a.r ? ` · ${esc(a.r)}` : ""}` +
+    return `<li><b>${esc(a.f)}</b>${a.b ? " · contra un local, patio o paradero" : ""}${a.m ? " · con muerte" : ""}${a.r ? ` · ${esc(a.r)}` : ""}` +
       `${a.e ? `<br>Empresa en la noticia: ${esc(a.e)}` : ""}${a.l ? `<br>Lugar: ${esc(a.l)} (aprox.)` : ""}` +
       `${a.c.length ? `<br>Rutas candidatas: ${a.c.join(", ")}` : ""}` +
       `${a.pr ? `<br>Rutas posibles (propuesta, confianza ${esc(a.pc)}; no se cuenta): ${a.pr.join(", ")}` : ""}<br>${enl}</li>`;
@@ -566,7 +573,7 @@ play.onclick = () => {
   timer = setInterval(() => { if (hasta >= meses.length - 1) return parar(); hasta++; actualizar(); }, 700);
 };
 document.getElementById("medida").onchange = e => { medida = e.target.value; leyenda(); actualizar(); };
-["c-ataques", "c-rutas", "ceros"].forEach(id => document.getElementById(id).onchange = actualizar);
+["c-ataques", "c-locales", "c-rutas", "ceros"].forEach(id => document.getElementById(id).onchange = actualizar);
 document.getElementById("modo-d").onchange = e => { modoD = e.target.value; actualizar(); };
 document.getElementById("buscar").oninput = buscar;
 addEventListener("resize", histograma);

@@ -1,6 +1,6 @@
 # Validación contra el Ministerio Público
 
-Hechos en la base: **340** (todas las fechas).
+Hechos en la base: **341** (todas las fechas).
 
 ## Por periodo (comparable: ago-2024 a may-2026)
 
@@ -12,7 +12,9 @@ Hechos en la base: **340** (todas las fechas).
 | **Total** | **138** | **214** | **64%** |
 | Total sin mototaxis ni taxis | 138 | 164 | **84%** |
 
-Además hay 88 ataques sin víctimas en el periodo (el Ministerio Público no los incluye aquí).
+Además hay 89 ataques sin víctimas en el periodo (el Ministerio Público no los incluye aquí).
+
+Ataques a locales, terminales, patios, paraderos o su vigilancia (columna `blanco`, D-22): 13 en toda la base; 1 con víctimas en el periodo, incluidos arriba.
 
 ## Por zona (distrito fiscal, ago-2024 a may-2026, con víctimas)
 
@@ -28,10 +30,10 @@ Además hay 88 ataques sin víctimas en el periodo (el Ministerio Público no lo
 
 ## Calidad de la extracción
 
-- Con empresa/línea: 223 de 340 (66%)
-- Con distrito: 323 de 340
-- Con muerte mencionada: 109
-- Con código de ruta ATU: 175 de 223 con empresa (78%)
+- Con empresa/línea: 224 de 341 (66%)
+- Con distrito: 324 de 341
+- Con muerte mencionada: 110
+- Con código de ruta ATU: 176 de 224 con empresa (79%)
 
 ## Empresas / líneas con más ataques (todas las fechas)
 
@@ -39,8 +41,8 @@ Además hay 88 ataques sin víctimas en el periodo (el Ministerio Público no lo
 |---|---|---|---|
 | santa catalina | 9 | San Juan de Lurigancho, Villa El Salvador | 1057 1059 1108 |
 | el chino | 8 | Los Olivos, Puente Piedra, Villa El Salvador, Villa María del Triunfo | 1185 1239 |
+| el rapido | 8 | Carabayllo, Cercado de Lima, Los Olivos, San Juan de Miraflores, San Martín de Porres | 1021 1195 1237 1243 |
 | translima | 8 | Carabayllo, Comas, Los Olivos, San Martín de Porres | 1011 1013 1031 1113 1159 1377 |
-| el rapido | 7 | Carabayllo, Cercado de Lima, Los Olivos, San Juan de Miraflores, San Martín de Porres | 1021 1195 1237 1243 |
 | vipusa | 6 | Ancón, San Juan de Miraflores, Villa El Salvador | 1131 1240 1468 |
 | rojitos | 6 | San Juan de Miraflores, Villa El Salvador | 1388 |
 | el mandarino | 5 | Comas, San Juan de Lurigancho | — |
