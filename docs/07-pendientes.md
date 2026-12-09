@@ -41,13 +41,13 @@
 
 ## Tras la auditoría de agentes (2026-12-08, D-19)
 - [x] **Hechos que mezclan dos ataques** (2026-12-08, D-21): 7 cortes en `data/manual/hechos_partidos.csv` (Vipusa Ancón, Colonial/Línea 2, Vipusa SJM/El Triángulo, Santa Catalina/Sol de Oro VES, Mariscal Castilla/Av. Argentina, Callao/La Perla, Etmosa/Vipusa). El de Santa Anita/SMP del 22-ago-2025 ya no estaba mezclado.
-- [ ] El Agustino, 12-mar-2026: las notas dicen "Simón Bolívar" y "Los Chinos" para el bus quemado; la empresa del hecho queda en Simón Bolívar por empate.
-- [ ] Callao, óvalo La Perla (11-ago-2026): ¿"Sicario asesina a chofer de colectivo en el Callao" (12-ago) es el mismo ataque? Si lo es, hubo muerte; ahora cuenta sin muerte.
+- [x] El Agustino, 12-mar-2026 (2026-12-09): queda en **Los Chinos** (rutas 1185 y 1239), con la nueva columna `queda_empresa` de `hechos_unidos.csv`. La República y ATV dicen "Los Chinos" en su titular; "Simón Bolívar" sale solo en un resumen de Exitosa de tres buses quemados.
+- [x] Callao, óvalo La Perla (11-ago-2026) (2026-12-09): "Sicario asesina a chofer de colectivo en el Callao" (América TV, 12-ago) se parte como hecho aparte con muerte (D-21). La combi del óvalo es otro vehículo y su chofer quedó herido. Es una sola nota: si otra fuente dice que fue la misma combi, se vuelve a unir.
 - [x] Dudosos de transporte público (2026-12-08, D-21): Barrios Altos 7-nov (camioneta particular), SJL 25-abr y San Miguel 30-abr (sin indicio de transporte público) descartados.
 - [x] Ataques contra locales, patios, paraderos o su vigilancia: marcados con la columna `blanco` y un filtro en el mapa (2026-12-08, D-22; 13 casos en `data/manual/hechos_blanco.csv`). Los casos nuevos se marcan a mano.
 - [ ] La fecha del hecho es la de la primera nota (publicación), no la del crimen. Se corrige a mano con `hechos_unidos.csv` (grupo de una fila).
-- [ ] `recolectar.py` usa fechas UTC: una nota de la noche de Lima puede caer al día siguiente.
+- [x] `recolectar.py` usaba fechas UTC (2026-12-09): desde ahora guarda la fecha de Lima (UTC−5). Las 4 944 notas anteriores conservan la fecha UTC porque el RSS no se guardó con la hora; la tolerancia de ±1 día de `data/manual/` lo cubre.
 - [x] Enlaces de Facebook sin el texto del post en la URL (2026-12-08): `mapa.py` deja solo el número del post, que abre igual.
 - [x] Santa Anita y La Punta: centro fijo en `ubicar.py` (2026-12-08, P-11); los 14 ataques de Santa Anita ya salen en el mapa.
 - [x] Mapa: el mes en curso se ve tenue y punteado en el histograma, con "va hasta el N" en el periodo (2026-12-08). La tabla por año y la tendencia ya usaban solo meses completos.
-- [ ] "Santo Cristo" apunta a la 1084 en el índice; la nota de Pachacamilla podría ser la 1097.
+- [x] "Santo Cristo" (2026-12-09): ya estaba bien. Pachacamilla (Pachacámac, 7-oct) → 1097; Santo Cristo en Chorrillos (9-jun) → 1084, cuya ruta termina en Chorrillos.

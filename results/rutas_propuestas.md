@@ -2,10 +2,10 @@
 
 Generado por `scripts/proponer_rutas.py`. **No entran al conteo por ruta (D-10)**: son pistas para revisar a mano. Pistas: punto ubicado (rutas a ≤300 m), vías nombradas en la nota que están en la ficha técnica de la ruta, y nombre de la empresa en la razón social oficial; siempre dentro del distrito del ataque.
 
-- Ataques sin código: **155**
+- Ataques sin código: **156**
 - Con propuesta: alta (≤2 rutas) **1**, media (3–5) **7**, baja (6–10) **10**
 - Con pistas pero más de 10 rutas posibles: 18
-- Sin ninguna pista (solo distrito o nada): 116
+- Sin ninguna pista (solo distrito o nada): 117
 - Propuestas descartadas tras leer las notas: 3 (y las confirmadas pasan a `codigos_ruta`; ver `data/manual/rutas_revisadas.csv`, D-16)
 
 | Fecha | Distrito | Empresa (prensa) | Confianza | Rutas | Pistas |

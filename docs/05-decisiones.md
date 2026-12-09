@@ -211,6 +211,7 @@ Siete agentes Sonnet de solo lectura revisaron el código, las rutas, las ubicac
 - `hechos_unidos.csv`: 42 uniones más de duplicados y 5 correcciones sueltas (fecha, distrito o muerte de un solo hecho). Ahora acepta:
   - un grupo de **una sola fila**, que solo corrige la fecha o el distrito de ese hecho;
   - la columna **`queda_muerte`**, que fija si hubo muerte cuando el conteo de notas se equivoca.
+  - la columna **`queda_empresa`** (agregada el 2026-12-09), que fija la empresa cuando las notas no coinciden; gana sobre la del titular.
 - Propuesta no aplicada: un agente sugirió poner en VES el cobrador del óvalo Cocharcas (19-nov). Queda en SJM, como decidió el autor en D-18.
 
 **Resultado** (con el histórico completo de las consultas nuevas, D-20):

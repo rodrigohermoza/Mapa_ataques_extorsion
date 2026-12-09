@@ -226,7 +226,8 @@ def unir_a_mano(hechos):
     data/manual/hechos_unidos.csv. Cada fila es un hecho (fecha ±1 día y trozo de un titular);
     las filas con el mismo `grupo` se unen, con la fecha y el distrito de `queda_fecha`/`queda_distrito`.
     Un grupo de una sola fila no une nada: solo corrige la fecha o el distrito de ese hecho.
-    `queda_muerte` (True/False, opcional) fija si hubo muerte cuando el conteo de notas se equivoca."""
+    `queda_muerte` (True/False, opcional) fija si hubo muerte cuando el conteo de notas se equivoca.
+    `queda_empresa` (opcional) fija la empresa cuando las notas no coinciden (gana sobre el titular)."""
     arch = pathlib.Path(__file__).resolve().parent.parent / "data" / "manual" / "hechos_unidos.csv"
     if not arch.exists():
         return hechos
@@ -262,6 +263,8 @@ def unir_a_mano(hechos):
             destino["distrito"] = final["queda_distrito"] or destino["distrito"]
             if final.get("queda_muerte"):
                 destino["_muerte"] = final["queda_muerte"] == "True"
+            if final.get("queda_empresa"):
+                destino["_empresas"] = collections.Counter({final["queda_empresa"]: len(destino["_notas"])})
         else:
             print(f"  aviso: hechos_unidos {g} no tiene queda_fecha; se deja la del primer hecho")
     return [h for i, h in enumerate(hechos) if i not in quitar]

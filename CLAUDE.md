@@ -36,8 +36,8 @@ Recopilar los ataques (balaceras, explosivos, asesinatos) contra cobradores, cho
 | `solicitudes/` | Borradores de solicitudes de acceso a la información (Ley 27806). El autor las envía; aquí se anota el seguimiento. |
 | `data/raw/limites/` | Límites distritales del Perú (`peru_distrital_simple.geojson`, 1.9 MB, github.com/juaneladio/peru-geojson, MPL-2.0). Santa Anita y La Punta vienen sin polígono (P-11). |
 | `data/raw/rutas/` | Lista de rutas del blog (190 KB) y Plan Regulador de Rutas 2024 de la ATU (8.9 MB). |
-| `data/raw/` | `noticias.jsonl` (4 923 notas al 2026-12-08) y logs del histórico (fuera de git). |
-| `data/manual/` | Correcciones hechas a mano tras leer las notas: `rutas_revisadas.csv` (D-16), `hechos_unidos.csv` (uniones; un grupo de una fila corrige fecha, distrito o muerte; D-18, D-19) `hechos_descartados.csv` (no son ataques nuevos; D-19) `hechos_partidos.csv` (saca de un hecho las notas de otro ataque; D-21) y `hechos_blanco.csv` (ataques a locales, patios o paraderos; columna `blanco`, D-22). Cada fila se reconoce por fecha ±1 día y un trozo del titular. `extraer.py` las aplica en cada corrida y avisa si una fila no coincide. |
+| `data/raw/` | `noticias.jsonl` (4 944 notas al 2026-12-09) y logs del histórico (fuera de git). |
+| `data/manual/` | Correcciones hechas a mano tras leer las notas: `rutas_revisadas.csv` (D-16), `hechos_unidos.csv` (uniones; un grupo de una fila corrige fecha, distrito, muerte o empresa; D-18, D-19) `hechos_descartados.csv` (no son ataques nuevos; D-19) `hechos_partidos.csv` (saca de un hecho las notas de otro ataque; D-21) y `hechos_blanco.csv` (ataques a locales, patios o paraderos; columna `blanco`, D-22). Cada fila se reconoce por fecha ±1 día y un trozo del titular. `extraer.py` las aplica en cada corrida y avisa si una fila no coincide. |
 | `data/processed/`, `results/` | Se regeneran con `make procesar`. |
 
 Todo con Python estándar, salvo `scripts/rutas_atu.py` y `scripts/fichas_atu.py`, que usan `pypdf` del venv `~/.venvs/Mapa-crimen` (`.venv` es un enlace; instalar con `uv pip install --python .venv/bin/python pypdf`).

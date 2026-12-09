@@ -1,15 +1,15 @@
 # Retomar
 
-**Última actualización:** 2026-12-08 (sesión 10: hechos partidos a mano D-21, ataques a locales marcados D-22, dudosos descartados y detalles del mapa; antes, sesión 9: D-19, D-20, P-15). Leer primero `../CLAUDE.md`.
+**Última actualización:** 2026-12-09 (sesión 11: pendientes chicos —El Agustino en Los Chinos, colectivo del Callao 12-ago aparte, fechas de Lima en `recolectar.py`—; sesión 10: hechos partidos a mano D-21, ataques a locales marcados D-22, dudosos descartados y detalles del mapa; antes, sesión 9: D-19, D-20, P-15). Leer primero `../CLAUDE.md`.
 
 ## En una frase
-Base automática de ataques al transporte de Lima y Callao armada desde Google Noticias (341 hechos al 8-dic-2026; 84% de cobertura frente al Ministerio Público sin mototaxis ni taxis), con código de ruta ATU para el 77% de los ataques que mencionan empresa. **Los trazados oficiales de la ATU (445 rutas) ya están en GeoJSON y cruzados con los ataques** (`results/rutas_atu.md`). **Mapa publicado** (https://rodrigohermoza.github.io/Mapa_ataques_extorsion/): 327 ataques urbanos ubicados (53 con lugar aproximado, 257 por distrito; D-12), con rutas candidatas acotadas al distrito y rutas propuestas para los ataques sin código (D-13). Rutas coloreadas por ataques del periodo, distritos coloreados por ataques o por el cambio entre años, tendencia de 3 meses y tabla por año (D-15), con filtro por mes/año y ▶ avance. Los interprovinciales quedan fuera (D-14). Sin datos personales del autor en lo público (D-11).
+Base automática de ataques al transporte de Lima y Callao armada desde Google Noticias (342 hechos al 9-dic-2026; 84% de cobertura frente al Ministerio Público sin mototaxis ni taxis), con código de ruta ATU para el 77% de los ataques que mencionan empresa. **Los trazados oficiales de la ATU (445 rutas) ya están en GeoJSON y cruzados con los ataques** (`results/rutas_atu.md`). **Mapa publicado** (https://rodrigohermoza.github.io/Mapa_ataques_extorsion/): 328 ataques urbanos ubicados (53 con lugar aproximado, 258 por distrito; D-12), con rutas candidatas acotadas al distrito y rutas propuestas para los ataques sin código (D-13). Rutas coloreadas por ataques del periodo, distritos coloreados por ataques o por el cambio entre años, tendencia de 3 meses y tabla por año (D-15), con filtro por mes/año y ▶ avance. Los interprovinciales quedan fuera (D-14). Sin datos personales del autor en lo público (D-11).
 
 ## Estado
 **Repositorio:** https://github.com/rodrigohermoza/Mapa_ataques_extorsion (público, rama `main`). Commits con seudónimo (Mapa-crimen). Los titulares de noticias, aunque nombren a víctimas, se quedan públicos (D-08).
 
 **Ataques** (`data/processed/ataques.csv`)
-- Fuente: Google Noticias RSS (`params.json`, 7 consultas cortas: víctima, unidad, empresa, Lima Este y Noroeste; D-20), ago-2024 → hoy. 4 923 notas → 341 hechos (14 interprovinciales, D-14). Duplicados, seguimientos, hechos mezclados y errores corregidos a mano (`data/manual/`, D-18, D-19 y D-21). Sin IA en la tubería.
+- Fuente: Google Noticias RSS (`params.json`, 7 consultas cortas: víctima, unidad, empresa, Lima Este y Noroeste; D-20), ago-2024 → hoy. 4 944 notas → 342 hechos (14 interprovinciales, D-14). Duplicados, seguimientos, hechos mezclados y errores corregidos a mano (`data/manual/`, D-18, D-19 y D-21). Sin IA en la tubería.
 - Cobertura frente al Ministerio Público (ataques con víctimas, ago-2024 a may-2026): 138/214 = 64%; **sin mototaxis ni taxis: 138/164 = 84%** (R-01, D-04).
 - 95% con distrito y 66% con empresa; 13 ataques a locales, patios o paraderos marcados en la columna `blanco` (D-22) (10 de ellos, desde el texto archivado: D-17). Columnas `codigos_ruta` y `cruce_ruta` (exacto / familia / oficial / aproximado).
 - Actualización: **El autor corre `make diario` a mano los fines de semana** (D-06). Retoma desde la última nota bajada.
@@ -41,7 +41,7 @@ Base automática de ataques al transporte de Lima y Callao armada desde Google N
 ## Límites conocidos
 - El RSS de Google no es oficial; puede cambiar.
 - La empresa sale del titular o del inicio del texto archivado (D-17).
-- La fecha del hecho es la de la primera nota publicada (se corrige a mano cuando se sabe).
+- La fecha del hecho es la de la primera nota publicada (se corrige a mano cuando se sabe). Las notas bajadas hasta el 8-dic-2026 llevan fecha UTC; las nuevas, fecha de Lima.
 - Si un hecho junta dos ataques, se parte a mano con `data/manual/hechos_partidos.csv` (D-21).
 - Ninguna consulta debe pasar de ~14 términos con OR: Google ignora las fechas (P-15).
 - El blog de sobrenombres no es oficial (la tabla de la ATU sí).

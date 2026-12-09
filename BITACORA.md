@@ -226,3 +226,13 @@
   - se quitó una unión vieja que le quitaba la muerte al chofer de Etupsa (6-jun-2026).
   Quedan 341 hechos (327 en el mapa); la cobertura sigue en 84 %.
 - **Para retomar:** marcar a mano los ataques a locales nuevos; correr `make diario` el fin de semana; `make archivar-largo` cuando no se use la máquina.
+
+## 2026-12-09 · Sesión 11: pendientes chicos
+- `make diario`: 21 notas nuevas (4 944), **ningún hecho nuevo** (la nota de Panamericana del 5-dic entró al ataque de la cúster de La Bala en el Rímac). El archivado se cortó por un 429 de Google tras 7 notas.
+- **El Agustino, 12-mar-2026:** el bus quemado queda en **Los Chinos** (1185 y 1239). Nueva columna opcional `queda_empresa` en `data/manual/hechos_unidos.csv` (gana sobre el titular).
+- **Callao, 12-ago-2026:** "Sicario asesina a chofer de colectivo" sale del hecho del óvalo La Perla (combi, chofer herido) y queda como hecho aparte con muerte (`hechos_partidos.csv`; va antes del corte de La Perla porque los cortes solo buscan en los hechos de origen).
+- **Santo Cristo:** ya estaba bien (Pachacamilla → 1097, Chorrillos → 1084).
+- **Fechas:** `recolectar.py` guarda la fecha de Lima (UTC−5) desde hoy; las notas anteriores conservan la fecha UTC.
+- Resultado: **342 hechos** (328 en el mapa: 53 con lugar, 258 por distrito); cobertura sin mototaxis ni taxis **84 %** (138/164).
+- Sin agentes en esta sesión.
+- **Para retomar:** `make diario` el fin de semana; `make archivar-largo` cuando no se use la máquina; `make wayback` por partes; Lima Noroeste fiscal (4/18).

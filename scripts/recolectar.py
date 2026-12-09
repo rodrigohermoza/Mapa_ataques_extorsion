@@ -27,6 +27,9 @@ PARAMS = json.loads((RAIZ / "params.json").read_text(encoding="utf-8"))
 CONSULTAS = PARAMS["consultas"]
 PAUSA = PARAMS.get("pausa_segundos", 1.5)
 TOPE = 9  # si una ventana devuelve >= TOPE notas, se divide
+# Lima no tiene horario de verano: UTC-5 todo el año. Las notas de la noche (19-24 h) caían
+# al día siguiente cuando se usaba la fecha UTC del RSS; las bajadas antes del 2026-12-09 siguen así.
+LIMA = dt.timezone(dt.timedelta(hours=-5))
 UA = "Mozilla/5.0 (Macintosh) mapa-crimen/0.1"
 
 
@@ -59,7 +62,7 @@ def pedir(consulta, desde=None, hasta=None, when=None):
         notas.append({
             "titulo": it.findtext("title", "").strip(),
             "medio": it.findtext("source", "").strip(),
-            "fecha": fecha.date().isoformat(),
+            "fecha": fecha.astimezone(LIMA).date().isoformat(),
             "url": it.findtext("link", "").strip(),
             "guid": it.findtext("guid", "").strip(),
         })
