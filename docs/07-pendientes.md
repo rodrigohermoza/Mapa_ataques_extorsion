@@ -54,7 +54,7 @@
 
 ## Tras ampliar el filtro (2026-12-09, D-23)
 - [x] Lima Noroeste fiscal 4/18 → 8/18: faltaban colectiveros (el filtro no reconocía "colectivero") y el ataque a Vipusa en Puente Piedra (1-abr-2026), que un descarte borraba entero (P-16). Nuevas consultas `q1c_colectivero` y `q5c_noroeste` (Santa Rosa, Mi Perú, Ventanilla, Ancón).
-- [ ] Lima Noroeste sigue en 8/18 y Lima Norte en 46/70. Falta saber qué distritos incluye cada distrito fiscal (`validar.py` usa una lista aproximada); si Carabayllo fuera de Noroeste, las cifras cambian.
+- [x] Distritos fiscales (2026-12-09): la Resolución de la Fiscalía de la Nación N.° 462-2020-MP-FN (El Peruano) cambió el nombre de Ventanilla a **Lima Noroeste** y le dio competencia en **Ancón, Santa Rosa, Ventanilla, Mi Perú y Puente Piedra** (Puente Piedra salió de Lima Norte desde el 3-mar-2020). Es justo la lista de `validar.py`; Carabayllo sigue en Lima Norte. Noroeste queda en 8/18 y Norte en 46/70: la brecha de Noroeste es real, no de clasificación.
 - [x] Carabayllo, 23-oct-2024 ("Pensé que ya estaba muerto"): el autor lo cuenta con víctimas (herido), con la nueva columna `queda_victimas` de `hechos_unidos.csv` (2026-12-09).
 - [x] Rímac, 30-may / 1-jun-2026: el autor decidió separarlos (2026-12-09): el ataque al colectivo (30-may, sin muerte) y el asesinato del colectivero (1-jun) son dos hechos.
 - [x] Callao, 7-jul-2025: "Sicarios asesinan a chofer, a niña de dos años…": el autor decidió dejarlo en la base (2026-12-09).

@@ -16,7 +16,8 @@ OFICIAL_PERIODO = {"2024 (ago-dic)": 20, "2025": 107, "2026 (ene-may)": 87}  # s
 OFICIAL_ZONA = {"Lima Norte": 70, "Lima Sur": 44, "Lima Este": 43, "Lima Centro": 21,
                 "Callao": 18, "Lima Noroeste": 18}  # ago-2024 a may-2026
 
-# Distritos fiscales (aproximado: el Ministerio Público no publica la lista exacta en el boletín)
+# Distritos fiscales. Lima Noroeste: Res. FN 462-2020-MP-FN (Ancón, Santa Rosa, Ventanilla, Mi Perú,
+# Puente Piedra). Los demás, aproximados: el boletín del Ministerio Público no trae la lista.
 ZONA = {}
 for z, ds in {
     "Lima Norte": ["Carabayllo", "Comas", "Independencia", "Los Olivos", "San Martín de Porres"],
