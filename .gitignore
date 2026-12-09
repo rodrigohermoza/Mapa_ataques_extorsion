@@ -17,3 +17,4 @@ data/raw/archivo_texto.log
 data/ATU/
 data/raw/atu/*.xlsx
 data/raw/historico_*.log
+data/raw/wayback_*.log

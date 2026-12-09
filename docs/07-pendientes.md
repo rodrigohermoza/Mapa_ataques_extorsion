@@ -33,7 +33,7 @@
 - [x] Proponer rutas a los ataques sin código (2026-12-05, D-13): `proponer_rutas.py`. De 161, 10 tienen propuesta (3 de confianza alta); 134 no tienen ninguna pista además del distrito. Mejorará conforme se archiven textos.
 - [ ] Opcional: pedir a la ATU la ficha correcta de la ruta 1030 (P-09).
 - [ ] Archivar el texto de todas las notas (`make archivar`, D-09): 44 de 1 902 hechas; la primera pasada se detuvo por el límite de Google (P-08). Volver a correr dejando pasar unas horas (~6 h con pausa de 8 s; se puede cortar y retomar).
-- [ ] Copias en Internet Archive de todo el histórico (`make wayback`, ~20 h; correr por partes).
+- [ ] Copias en Internet Archive (por partes de 100, ~50 min cada una: `python3 -I scripts/archivar.py --wayback --primero-ataques --limite 100 > data/raw/wayback_parteN.log 2>&1` en segundo plano). Al 9-dic-2026: 98 de 442 notas con enlace real tienen copia; quedan 344 (unas 4 partes). Los errores 520 de Internet Archive se reintentan solos en la siguiente parte.
 - [ ] Ver si se puede sacar el texto de La República (página armada con JavaScript); por ahora solo Wayback.
 - [ ] Opcional: trazados de OSM para las ~53 rutas que existen.
 - [x] Mapa: distritos coloreados, cambio entre años, tendencia de 3 meses y tabla por año (2026-12-05, D-15).
