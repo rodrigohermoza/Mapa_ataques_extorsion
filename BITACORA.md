@@ -246,3 +246,4 @@
 - **Distritos fiscales:** Lima Noroeste = Ancón, Santa Rosa, Ventanilla, Mi Perú y Puente Piedra (Res. FN 462-2020-MP-FN), igual que `validar.py`; Carabayllo es de Lima Norte. Búsqueda web aprobada por el autor.
 - **Wayback, parte 1** (opción c): 100 notas, primero las de ataques, en 48 min: 46 ya tenían copia, 43 nuevas, 11 errores (10 × 520 de Internet Archive, 1 × 404) que se reintentan en la próxima parte. Van 98 de 442 notas con enlace real; quedan 344.
 - **Wayback, parte 2:** 100 notas en 40 min: 52 ya tenían copia, 37 nuevas, 11 errores (10 × 520 de Internet Archive, 1 sin respuesta) que se reintentan en la próxima parte. Van 187 de 442; quedan 255 (unas 3 partes).
+- **Wayback, parte 3:** 100 notas en 97 min (Internet Archive respondió más lento): 40 ya tenían copia, 46 nuevas, 14 errores (9 × 520, 4 sin respuesta, 1 × 302) que se reintentan en la próxima parte. Van 273 de 442; quedan 169 (unas 2 partes).

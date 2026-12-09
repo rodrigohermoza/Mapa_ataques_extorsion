@@ -33,7 +33,7 @@ Base automática de ataques al transporte de Lima y Callao armada desde Google N
 - Si GitHub avisa por correo que falló "Publicar mapa": suele ser un error pasajero de Pages; relanzar con `gh run rerun <id>` (P-13).
 - **Archivado de textos:** 214 textos archivados (434 notas en el registro de 2 076). Para seguir: `make archivar-largo` en segundo plano (hasta 12 h; log en `data/raw/archivo_texto.log`) y, al terminar, `make procesar` y commit. Mientras corra (`pgrep -f archivar.py`), no correr `make diario`.
 1. Rutas propuestas: revisadas las de confianza alta y media (D-16; 3 confirmadas, 3 descartadas, en `data/manual/rutas_revisadas.csv`).
-2. Copias en Internet Archive: 187 de 442 hechas; quedan unas 3 partes de 100 (`python3 -I scripts/archivar.py --wayback --primero-ataques --limite 100 > data/raw/wayback_parteN.log 2>&1` en segundo plano; ~50 min cada una; no correr `make diario` mientras tanto).
+2. Copias en Internet Archive: 273 de 442 hechas; quedan unas 2 partes de 100 (`python3 -I scripts/archivar.py --wayback --primero-ataques --limite 100 > data/raw/wayback_parteN.log 2>&1` en segundo plano; ~50 min cada una; no correr `make diario` mientras tanto).
 3. Mapa: hecho (D-15). Idea pendiente: ataques por habitante, que necesitaría la población por distrito del INEI (descarga a aprobar).
 4. Lima Este y Noroeste: hecho (D-20). Hechos mezclados: partidos a mano (D-21).
 5. Ataques a locales: marcados (D-22). Al revisar `make diario`, si sale uno nuevo contra un local, patio o paradero, agregarlo a `data/manual/hechos_blanco.csv`. Lo demás está en `docs/07-pendientes.md`.
