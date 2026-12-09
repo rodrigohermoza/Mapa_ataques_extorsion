@@ -240,5 +240,6 @@
   - no reconocía "colectivero";
   - "así fue" y "cámaras captan" bloqueaban la nota.
   Además, cuatro filas de `hechos_descartados.csv` borraban el ataque entero, entre ellos Vipusa en Puente Piedra (1-abr-2026, pasajera muerta). Se corrigió el filtro, se agregaron `q1c_colectivero` y `q5c_noroeste` con su histórico (313 notas; aprobado por el autor) y se revisaron a mano los hechos nuevos: 9 cortes, 7 uniones y 3 descartes. `extraer.py` avisa cuando un descarte quita un hecho de 6 notas o más.
-- Resultado final: **364 hechos** (350 en el mapa: 59 con lugar, 275 por distrito); cobertura sin mototaxis ni taxis **94 %** (154/164); Noroeste fiscal 8/18.
+- **Dudas resueltas por el autor:** Carabayllo 23-oct-2024 con víctimas (nueva columna `queda_victimas`); el Rímac 30-may / 1-jun-2026 se separa en dos hechos; el Callao 7-jul-2025 y el colectivo del 12-ago-2026 se quedan.
+- Resultado final: **365 hechos** (351 en el mapa: 59 con lugar, 276 por distrito); cobertura sin mototaxis ni taxis **94 %** (154/164); Noroeste fiscal 8/18.
 - Pendientes nuevos en `docs/07-pendientes.md` (Carabayllo 23-oct-2024, Rímac 30-may-2026, Callao 7-jul-2025 y 12-ago-2026, distritos fiscales exactos).

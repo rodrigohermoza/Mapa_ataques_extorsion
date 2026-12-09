@@ -1,14 +1,14 @@
 # Validación contra el Ministerio Público
 
-Hechos en la base: **364** (todas las fechas).
+Hechos en la base: **365** (todas las fechas).
 
 ## Por periodo (comparable: ago-2024 a may-2026)
 
 | Periodo | Base propia (con víctimas) | Ministerio Público (con víctimas) | Cobertura |
 |---|---|---|---|
-| 2024 (ago-dic) | 19 | 20 | 95% |
+| 2024 (ago-dic) | 20 | 20 | 100% |
 | 2025 | 78 | 107 | 73% |
-| 2026 (ene-may) | 57 | 87 | 66% |
+| 2026 (ene-may) | 56 | 87 | 64% |
 | **Total** | **154** | **214** | **72%** |
 | Total sin mototaxis ni taxis | 154 | 164 | **94%** |
 
@@ -20,18 +20,18 @@ Ataques a locales, terminales, patios, paraderos o su vigilancia (columna `blanc
 
 | Zona | Base propia | Ministerio Público |
 |---|---|---|
-| Lima Norte | 46 | 70 |
+| Lima Norte | 47 | 70 |
 | Lima Sur | 34 | 44 |
 | Lima Este | 33 | 43 |
-| Lima Centro | 18 | 21 |
+| Lima Centro | 17 | 21 |
 | Callao | 13 | 18 |
 | Lima Noroeste | 8 | 18 |
 | Sin distrito | 2 | — |
 
 ## Calidad de la extracción
 
-- Con empresa/línea: 228 de 364 (63%)
-- Con distrito: 348 de 364
+- Con empresa/línea: 228 de 365 (62%)
+- Con distrito: 349 de 365
 - Con muerte mencionada: 130
 - Con código de ruta ATU: 180 de 228 con empresa (79%)
 

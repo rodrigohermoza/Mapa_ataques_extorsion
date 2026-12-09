@@ -228,7 +228,8 @@ def unir_a_mano(hechos):
     las filas con el mismo `grupo` se unen, con la fecha y el distrito de `queda_fecha`/`queda_distrito`.
     Un grupo de una sola fila no une nada: solo corrige la fecha o el distrito de ese hecho.
     `queda_muerte` (True/False, opcional) fija si hubo muerte cuando el conteo de notas se equivoca.
-    `queda_empresa` (opcional) fija la empresa cuando las notas no coinciden (gana sobre el titular)."""
+    `queda_empresa` (opcional) fija la empresa cuando las notas no coinciden (gana sobre el titular).
+    `queda_victimas` (True/False, opcional) fija si hubo víctimas (muertos o heridos) cuando los titulares no lo dicen."""
     arch = pathlib.Path(__file__).resolve().parent.parent / "data" / "manual" / "hechos_unidos.csv"
     if not arch.exists():
         return hechos
@@ -264,6 +265,8 @@ def unir_a_mano(hechos):
             destino["distrito"] = final["queda_distrito"] or destino["distrito"]
             if final.get("queda_muerte"):
                 destino["_muerte"] = final["queda_muerte"] == "True"
+            if final.get("queda_victimas"):
+                destino["_victimas"] = final["queda_victimas"] == "True"
             if final.get("queda_empresa"):
                 destino["_empresas"] = collections.Counter({final["queda_empresa"]: len(destino["_notas"])})
         else:
@@ -467,7 +470,8 @@ def agrupar(notas):
             # mayoría relativa: en hechos de muchas notas, una nota que cita otro crimen no basta
             hubo_muerte=h.get("_muerte", sum(x["muerte"] for x in ns) >= max(1, len(ns) / 4)),
             # si la muerte se fijó a mano en False, solo cuentan las notas con heridos (D-23)
-            con_victimas=(any(LESION.search(norm(x["titulo"])) for x in ns) if h.get("_muerte") is False
+            con_victimas=(h["_victimas"] if "_victimas" in h else
+                          any(LESION.search(norm(x["titulo"])) for x in ns) if h.get("_muerte") is False
                           else any(x["con_victimas"] for x in ns)), n_notas=len(ns),
             blanco=h.get("_blanco", "unidad"),
             titular=max(ns, key=lambda x: len(x["titulo"]))["titulo"],

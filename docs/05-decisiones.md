@@ -285,6 +285,7 @@ Siete agentes Sonnet de solo lectura revisaron el código, las rutas, las ubicac
 - **Consultas nuevas** (`params.json`; histórico desde ago-2024 el 9-dic-2026, 313 notas nuevas):
   - `q1c_colectivero`: colectivero o "taxi colectivo" con verbos de ataque, en Lima o Callao;
   - `q5c_noroeste`: Santa Rosa, Mi Perú, Ventanilla y Ancón, que ninguna consulta nombraba.
-- **`hechos_unidos.csv`:** columna opcional `queda_empresa`. Si `queda_muerte` es False, el hecho solo cuenta "con víctimas" cuando una nota habla de heridos.
+- **`hechos_unidos.csv`:** columnas opcionales `queda_empresa` y `queda_victimas` (fija si hubo muertos o heridos cuando los titulares no lo dicen). Si `queda_muerte` es False y no hay `queda_victimas`, el hecho solo cuenta "con víctimas" cuando una nota habla de heridos.
 - **Correcciones a mano tras el cambio:** 4 descartes que borraban ataques (P-16); 9 cortes (molotov de Vipusa en Santa Anita, colectiveros de SJL del 29-may y 24-jun-2025, Etusa 30-may-2025, taxi colectivo del Callao 16-jul-2026, av. Colonial 20-jul, av. Faucett 13-ago, La Perla 15-ago, San Miguel 30-nov-2026); 7 uniones; 3 descartes (Santa Rosa de El Oro en Ecuador, un taxista y un secuestro por falsos colectiveros).
-- **Resultado:** 342 → **364 hechos** (350 en el mapa). Cobertura sin mototaxis ni taxis: 84 % → **94 %** (154/164). Lima Noroeste fiscal 4 → 8 de 18; Lima Este 29 → 33 de 43; Lima Centro 13 → 18 de 21.
+- **Dudas resueltas por el autor:** Carabayllo 23-oct-2024 cuenta con víctimas (herido); el Rímac 30-may / 1-jun-2026 son dos hechos; el Callao 7-jul-2025 y el colectivo del Callao 12-ago-2026 se quedan como están.
+- **Resultado:** 342 → **365 hechos** (351 en el mapa). Cobertura sin mototaxis ni taxis: 84 % → **94 %** (154/164). Lima Noroeste fiscal 4 → 8 de 18; Lima Este 29 → 33 de 43; Lima Centro 13 → 18 de 21.

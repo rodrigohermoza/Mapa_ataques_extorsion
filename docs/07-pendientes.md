@@ -55,7 +55,7 @@
 ## Tras ampliar el filtro (2026-12-09, D-23)
 - [x] Lima Noroeste fiscal 4/18 → 8/18: faltaban colectiveros (el filtro no reconocía "colectivero") y el ataque a Vipusa en Puente Piedra (1-abr-2026), que un descarte borraba entero (P-16). Nuevas consultas `q1c_colectivero` y `q5c_noroeste` (Santa Rosa, Mi Perú, Ventanilla, Ancón).
 - [ ] Lima Noroeste sigue en 8/18 y Lima Norte en 46/70. Falta saber qué distritos incluye cada distrito fiscal (`validar.py` usa una lista aproximada); si Carabayllo fuera de Noroeste, las cifras cambian.
-- [ ] Carabayllo, 23-oct-2024 ("Pensé que ya estaba muerto"): con `queda_muerte=False` ya no cuenta con víctimas porque ninguna nota dice herido. ¿El chofer quedó herido?
-- [ ] Rímac, 30-may / 1-jun-2026: "colectivo atacado" y "asesinato de colectivero" quedan como un solo hecho con muerte. ¿Son el mismo?
-- [ ] Callao, 7-jul-2025: "Sicarios asesinan a chofer, a niña de dos años…" (una nota, sin texto archivado). ¿Chofer de transporte público?
-- [ ] Callao, 12-ago-2026: el colectivo de la av. La Marina (D-23) es la combi del óvalo La Perla; "Sicario asesina a chofer de colectivo" (América TV) sigue aparte con muerte. Revisar si es otro caso.
+- [x] Carabayllo, 23-oct-2024 ("Pensé que ya estaba muerto"): el autor lo cuenta con víctimas (herido), con la nueva columna `queda_victimas` de `hechos_unidos.csv` (2026-12-09).
+- [x] Rímac, 30-may / 1-jun-2026: el autor decidió separarlos (2026-12-09): el ataque al colectivo (30-may, sin muerte) y el asesinato del colectivero (1-jun) son dos hechos.
+- [x] Callao, 7-jul-2025: "Sicarios asesinan a chofer, a niña de dos años…": el autor decidió dejarlo en la base (2026-12-09).
+- [x] Callao, 12-ago-2026: "Sicario asesina a chofer de colectivo" (América TV) queda aparte con muerte, por decisión del autor (2026-12-09); el colectivo de la av. La Marina es la combi del óvalo La Perla.
