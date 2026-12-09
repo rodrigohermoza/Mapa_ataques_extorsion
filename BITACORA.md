@@ -245,3 +245,4 @@
 - Pendientes nuevos en `docs/07-pendientes.md` (Carabayllo 23-oct-2024, Rímac 30-may-2026, Callao 7-jul-2025 y 12-ago-2026, distritos fiscales exactos).
 - **Distritos fiscales:** Lima Noroeste = Ancón, Santa Rosa, Ventanilla, Mi Perú y Puente Piedra (Res. FN 462-2020-MP-FN), igual que `validar.py`; Carabayllo es de Lima Norte. Búsqueda web aprobada por el autor.
 - **Wayback, parte 1** (opción c): 100 notas, primero las de ataques, en 48 min: 46 ya tenían copia, 43 nuevas, 11 errores (10 × 520 de Internet Archive, 1 × 404) que se reintentan en la próxima parte. Van 98 de 442 notas con enlace real; quedan 344.
+- **Wayback, parte 2:** 100 notas en 40 min: 52 ya tenían copia, 37 nuevas, 11 errores (10 × 520 de Internet Archive, 1 sin respuesta) que se reintentan en la próxima parte. Van 187 de 442; quedan 255 (unas 3 partes).
