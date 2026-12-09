@@ -51,3 +51,11 @@
 - [x] Santa Anita y La Punta: centro fijo en `ubicar.py` (2026-12-08, P-11); los 14 ataques de Santa Anita ya salen en el mapa.
 - [x] Mapa: el mes en curso se ve tenue y punteado en el histograma, con "va hasta el N" en el periodo (2026-12-08). La tabla por año y la tendencia ya usaban solo meses completos.
 - [x] "Santo Cristo" (2026-12-09): ya estaba bien. Pachacamilla (Pachacámac, 7-oct) → 1097; Santo Cristo en Chorrillos (9-jun) → 1084, cuya ruta termina en Chorrillos.
+
+## Tras ampliar el filtro (2026-12-09, D-23)
+- [x] Lima Noroeste fiscal 4/18 → 8/18: faltaban colectiveros (el filtro no reconocía "colectivero") y el ataque a Vipusa en Puente Piedra (1-abr-2026), que un descarte borraba entero (P-16). Nuevas consultas `q1c_colectivero` y `q5c_noroeste` (Santa Rosa, Mi Perú, Ventanilla, Ancón).
+- [ ] Lima Noroeste sigue en 8/18 y Lima Norte en 46/70. Falta saber qué distritos incluye cada distrito fiscal (`validar.py` usa una lista aproximada); si Carabayllo fuera de Noroeste, las cifras cambian.
+- [ ] Carabayllo, 23-oct-2024 ("Pensé que ya estaba muerto"): con `queda_muerte=False` ya no cuenta con víctimas porque ninguna nota dice herido. ¿El chofer quedó herido?
+- [ ] Rímac, 30-may / 1-jun-2026: "colectivo atacado" y "asesinato de colectivero" quedan como un solo hecho con muerte. ¿Son el mismo?
+- [ ] Callao, 7-jul-2025: "Sicarios asesinan a chofer, a niña de dos años…" (una nota, sin texto archivado). ¿Chofer de transporte público?
+- [ ] Callao, 12-ago-2026: el colectivo de la av. La Marina (D-23) es la combi del óvalo La Perla; "Sicario asesina a chofer de colectivo" (América TV) sigue aparte con muerte. Revisar si es otro caso.

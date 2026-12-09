@@ -2,18 +2,22 @@
 
 Generado por `scripts/proponer_rutas.py`. **No entran al conteo por ruta (D-10)**: son pistas para revisar a mano. Pistas: punto ubicado (rutas a ≤300 m), vías nombradas en la nota que están en la ficha técnica de la ruta, y nombre de la empresa en la razón social oficial; siempre dentro del distrito del ataque.
 
-- Ataques sin código: **156**
-- Con propuesta: alta (≤2 rutas) **1**, media (3–5) **7**, baja (6–10) **10**
-- Con pistas pero más de 10 rutas posibles: 18
-- Sin ninguna pista (solo distrito o nada): 117
+- Ataques sin código: **174**
+- Con propuesta: alta (≤2 rutas) **3**, media (3–5) **9**, baja (6–10) **10**
+- Con pistas pero más de 10 rutas posibles: 21
+- Sin ninguna pista (solo distrito o nada): 128
 - Propuestas descartadas tras leer las notas: 3 (y las confirmadas pasan a `codigos_ruta`; ver `data/manual/rutas_revisadas.csv`, D-16)
 
 | Fecha | Distrito | Empresa (prensa) | Confianza | Rutas | Pistas |
 |---|---|---|---|---|---|
-| 2025-02-27 | Cercado de Lima |  | alta | 1263 1463 | vía Avenida Arequipa |
+| 2025-02-26 | Cercado de Lima |  | alta | 1263 1463 | vía Avenida Arequipa |
+| 2026-03-23 | Cercado de Lima | ruta b | alta | 1007 | punto (Jirón Chota); vía Jirón Chota |
+| 2026-07-22 | Callao |  | alta | 1134 | punto (Avenida Argentina); vía Avenida Argentina; vía Avenida Santa Rosa |
+| 2025-12-05 | San Borja |  | media | 1241 | vía Avenida Javier Prado (las demás pistas no coinciden) |
 | 2026-06-16 | Ventanilla | midivisa | media | 1131 1171 1454 | punto (Avenida Pachacútec); vía Avenida Pachacútec |
 | 2026-07-20 | Cercado de Lima |  | media | 1120 | vía Avenida Colonial (las demás pistas no coinciden) |
 | 2026-08-11 | Callao |  | media | 1143 1460 | vía Óvalo de La Perla (las demás pistas no coinciden) |
+| 2026-08-13 | Callao |  | media | 1438 1448 1482 | vía Avenida Faucett |
 | 2026-08-14 | La Perla | etmosa | media | 1448 | vía Avenida Faucett (las demás pistas no coinciden) |
 | 2026-08-19 | Callao | etmosa | media | 1293 1300 1316 1456 1457 | punto (Avenida José Gá); vía Avenida José Gálvez |
 | 2026-11-01 | Surquillo |  | media | 1093 1126 | vía Jirón Domingo Elías (las demás pistas no coinciden) |

@@ -63,7 +63,7 @@ FUERA_DE_LIMA = re.compile(r"\b(trujillo|piura|chiclayo|arequipa|tumbes|chimbote
                            r"huarochiri|san antonio de chaclla)\b")
 # "Av. Arequipa", "Jr. Cusco": avenidas de Lima con nombre de ciudad (revisión 2026-12-07)
 VIA_CIUDAD = re.compile(r"\b(?:av\.?|avenida|jr\.?|jiron|calle|ovalo|paradero|plaza)\s+(?:de\s+)?\w+")
-TRANSPORTE = re.compile(r"\b(bus|buses|combi|combis|custer|coaster|colectivo|omnibus|microbus|"
+TRANSPORTE = re.compile(r"\b(bus|buses|combi|combis|custer|coaster|colectivo|colectivos|colectivero|colectiveros|omnibus|microbus|"
                         r"chofer|choferes|chofere?s?|cobrador|cobradora|cobradores|conductor|conductora|conductores|"
                         r"transportista|transportistas|"
                         r"empresa de transportes?|transporte publico|unidad de transporte|linea)\b")
@@ -79,7 +79,8 @@ NO_HECHO = re.compile(r"(captur|detien|detenid|\bcaen?\b|desarticul|prision|cond
                       r"\bcongreso\b|ministro|ministerio|premier|presidente|opinion|editorial|metro de lima|del metro|"
                       r"\bcomo\b.*\?|\bque se sabe\b|\bquienes son\b|homenaje|velorio|sepelio|despiden|"
                       r"policia (?:detuvo|identifica|captura)|mininter|plan escudo|patrullaje|"
-                      r"audios|revelan|asi coordinan|asi fue|videos? del|camaras captan|"
+                      # "así fue" y "cámaras captan" se quitaron (D-23): suelen ser el titular del propio ataque
+                      r"audios|revelan|asi coordinan|videos? del|"
                       r"\b(?:dos|tres|cuatro|cinco) (?:atentados|ataques)|doble atentado|ultimas 24 horas|"
                       r"fin de semana sangrient|en lo que va del|en lo que va de|"
                       r"gerente|dirigente|jalador|vigilante|mototaxi|"
@@ -378,7 +379,8 @@ def unir_huerfanos(hechos):
 
 def descartar_a_mano(hechos):
     """Quita hechos que, leídas las notas, no son un ataque nuevo al transporte urbano (D-19):
-    data/manual/hechos_descartados.csv (fecha ±1 día y trozo de un titular)."""
+    data/manual/hechos_descartados.csv (fecha ±1 día y trozo de un titular). Quita el hecho entero
+    donde está la nota: si el seguimiento quedó agrupado con el ataque, hay que partirlo antes (P-16)."""
     arch = pathlib.Path(__file__).resolve().parent.parent / "data" / "manual" / "hechos_descartados.csv"
     if not arch.exists():
         return hechos
@@ -391,6 +393,9 @@ def descartar_a_mano(hechos):
         if len(hits) != 1:
             print(f"  aviso: hechos_descartados {r['fecha']} coincide con {len(hits)} hechos; no se descarta")
             continue
+        n = len(hechos[hits[0]]["_notas"])
+        if n >= 6:  # un seguimiento suele ser 1-3 notas; un hecho grande puede ser el ataque mismo (P-16)
+            print(f"  aviso: hechos_descartados {r['fecha']} quita un hecho de {n} notas; revisar que no sea el ataque")
         quitar.add(hits[0])
     return [h for i, h in enumerate(hechos) if i not in quitar]
 
@@ -461,7 +466,9 @@ def agrupar(notas):
             roles=";".join(r for r, _ in roles.most_common()),
             # mayoría relativa: en hechos de muchas notas, una nota que cita otro crimen no basta
             hubo_muerte=h.get("_muerte", sum(x["muerte"] for x in ns) >= max(1, len(ns) / 4)),
-            con_victimas=any(x["con_victimas"] for x in ns), n_notas=len(ns),
+            # si la muerte se fijó a mano en False, solo cuentan las notas con heridos (D-23)
+            con_victimas=(any(LESION.search(norm(x["titulo"])) for x in ns) if h.get("_muerte") is False
+                          else any(x["con_victimas"] for x in ns)), n_notas=len(ns),
             blanco=h.get("_blanco", "unidad"),
             titular=max(ns, key=lambda x: len(x["titulo"]))["titulo"],
             urls=" ".join(x["url"] for x in ns[:5]),

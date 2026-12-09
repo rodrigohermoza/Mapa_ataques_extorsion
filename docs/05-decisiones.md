@@ -275,3 +275,16 @@ Siete agentes Sonnet de solo lectura revisaron el código, las rutas, las ubicac
   - la cochera de El Rápido (18-nov-2025) estaba dentro del ataque a San Germán;
   - la agencia de Z Bus (10-jun-2026) estaba dentro del asesinato del chofer de Etupsa (6-jun).
 - Se quitó la fila `zbus-granada-6jun26` de `hechos_unidos.csv`: le quitaba la muerte al chofer de Etupsa.
+
+## D-23 — Colectiveros, titulares "así fue" y dos consultas nuevas
+**Fecha:** 2026-12-09 · **Estado:** aplicado (lo aprobó el autor)
+
+- **Filtro** (`extraer.py`):
+  - "colectivero(s)" y "colectivos" cuentan como transporte. "Colectivo" ya contaba, y el Ministerio Público incluye 36 ataques a colectivos (minivan y auto) entre sus 164 comparables (D-04).
+  - "así fue" y "cámaras captan" ya no descartan una nota: suelen ser el titular del propio ataque (Vipusa en Puente Piedra, 1-abr-2026). "Videos del", "audios" y "revelan" se quedan, porque casi siempre son seguimientos.
+- **Consultas nuevas** (`params.json`; histórico desde ago-2024 el 9-dic-2026, 313 notas nuevas):
+  - `q1c_colectivero`: colectivero o "taxi colectivo" con verbos de ataque, en Lima o Callao;
+  - `q5c_noroeste`: Santa Rosa, Mi Perú, Ventanilla y Ancón, que ninguna consulta nombraba.
+- **`hechos_unidos.csv`:** columna opcional `queda_empresa`. Si `queda_muerte` es False, el hecho solo cuenta "con víctimas" cuando una nota habla de heridos.
+- **Correcciones a mano tras el cambio:** 4 descartes que borraban ataques (P-16); 9 cortes (molotov de Vipusa en Santa Anita, colectiveros de SJL del 29-may y 24-jun-2025, Etusa 30-may-2025, taxi colectivo del Callao 16-jul-2026, av. Colonial 20-jul, av. Faucett 13-ago, La Perla 15-ago, San Miguel 30-nov-2026); 7 uniones; 3 descartes (Santa Rosa de El Oro en Ecuador, un taxista y un secuestro por falsos colectiveros).
+- **Resultado:** 342 → **364 hechos** (350 en el mapa). Cobertura sin mototaxis ni taxis: 84 % → **94 %** (154/164). Lima Noroeste fiscal 4 → 8 de 18; Lima Este 29 → 33 de 43; Lima Centro 13 → 18 de 21.

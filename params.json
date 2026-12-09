@@ -2,12 +2,14 @@
   "consultas": {
     "q1a_victima": "(chofer OR cobrador OR conductor) (combi OR cúster OR bus) (asesinado OR asesinan OR baleado OR balean) (Lima OR Callao)",
     "q1b_victima": "(chofer OR cobrador OR conductor) (\"transporte público\" OR colectivo) (asesinado OR baleado OR herido OR disparan) (Lima OR Callao)",
+    "q1c_colectivero": "(colectivero OR colectiveros OR \"taxi colectivo\") (asesinan OR asesinado OR balean OR baleado OR acribillan) (Lima OR Callao)",
     "q2_unidad": "(bus OR combi OR cúster OR \"unidad de transporte\") (balacera OR \"a balazos\" OR explosivo OR atentado OR atacan) (Lima OR Callao)",
     "q3_empresa": "\"empresa de transportes\" (atentado OR sicarios OR extorsionadores OR balean) (Lima OR Callao)",
     "q4a_este": "(chofer OR cobrador OR bus OR combi OR cúster) (balean OR asesinan OR atacan OR atentado) (\"San Juan de Lurigancho\" OR Ate OR \"Santa Anita\" OR \"El Agustino\")",
     "q4b_este": "(chofer OR cobrador OR bus OR combi OR cúster) (balean OR asesinan OR atacan OR atentado) (Huachipa OR Chosica OR \"La Molina\" OR Chaclacayo)",
     "q5a_noroeste": "(chofer OR cobrador OR bus OR combi OR cúster) (balean OR asesinan OR atacan OR atentado) (Comas OR Carabayllo OR \"Puente Piedra\" OR Ancón)",
-    "q5b_noroeste": "(chofer OR cobrador OR bus OR combi OR cúster) (balean OR asesinan OR atacan OR atentado) (\"San Martín de Porres\" OR \"Los Olivos\" OR Independencia OR Ventanilla)"
+    "q5b_noroeste": "(chofer OR cobrador OR bus OR combi OR cúster) (balean OR asesinan OR atacan OR atentado) (\"San Martín de Porres\" OR \"Los Olivos\" OR Independencia OR Ventanilla)",
+    "q5c_noroeste": "(chofer OR cobrador OR bus OR combi OR cúster OR colectivero) (balean OR asesinan OR atacan OR atentado) (\"Santa Rosa\" OR \"Mi Perú\" OR Ventanilla OR Ancón)"
   },
   "pausa_segundos": 1.5,
   "pausa_google_segundos": 8,

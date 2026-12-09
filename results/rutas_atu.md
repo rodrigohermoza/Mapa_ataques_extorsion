@@ -10,7 +10,7 @@ Generado por `scripts/cruce_rutas.py` (`make procesar`). Fuente: respuesta SAIP 
 | Rutas sin ficha técnica válida | 1030 (el PDF «RUTA 1030» que envió la ATU es copia de la ficha 1130) |
 | Rutas con ida y vuelta | 445 de 445 |
 | Coordenadas dentro de Lima y Callao | sí (lat -12.494 a -11.726, lon -77.176 a -76.667) |
-| Ataques con rutas candidatas acotadas al distrito del ataque (D-13) | 66 |
+| Ataques con rutas candidatas acotadas al distrito del ataque (D-13) | 67 |
 | Longitud del trazado vs. campo LONGITUD (±5 %) | 440 de 445 coinciden |
 | Código antiguo distinto entre Plan 2024 y shapefile | 0  |
 | Catálogo unificado | 494 rutas: 413 vigentes, 32 nuevas, 49 retiradas |
@@ -27,8 +27,8 @@ Rutas cuya longitud no cuadra (km): en todas, la ficha técnica coincide con el 
 
 ## Cruce con ataques
 
-- Ataques: 342; con código de ruta: 172; con al menos una ruta con trazado: 172.
-- Peso repartido entre rutas: 172.0 (debe ser igual a 172).
+- Ataques: 364; con código de ruta: 176; con al menos una ruta con trazado: 176.
+- Peso repartido entre rutas: 176.0 (debe ser igual a 176).
 - Rutas retiradas que aparecen en ataques (sin trazado actual): 1335.
 - Rutas con algún ataque: 116 de 494.
 
@@ -39,11 +39,11 @@ Rutas cuya longitud no cuadra (km): en todas, la ficha técnica coincide con el 
 | 1388 | EMPRESA DE TRANSPORTES Y SERVICIOS SAN PEDRO DE PAMPLONA S.A | vigente | 6.00 | 6 | 6 |
 | 1185 | EMPRESA DE TRANSPORTES URBANOS LOS CHINOS S.A. | vigente | 5.50 | 9 | 2 |
 | 1180 | EMPRESA DE TRANSPORTES Y SERVICIOS NUEVA AMERICA S.A. | vigente | 5.00 | 5 | 5 |
+| 1240 | EMPRESA DE TRANSPORTES Y SERVICIOS VIRGEN DE LA PUERTA S.A. | vigente | 4.83 | 9 | 2 |
 | 1092 | EMPRESA DE TRANSPORTES Y SERVICIOS MULTIPLES SAN GENARO S.A. | vigente | 4.00 | 4 | 4 |
 | 1108 | EMP DE SERV DE TRANSP STA CATALINA S A | vigente | 4.00 | 4 | 4 |
 | 1235 | EMPRESA TRANSP. SALAMANCA PARRAL S.A. | vigente | 4.00 | 4 | 4 |
 | 1262 | EMPRESA DE TRANSPORTES 41 S.A. | vigente | 4.00 | 4 | 4 |
-| 1240 | EMPRESA DE TRANSPORTES Y SERVICIOS VIRGEN DE LA PUERTA S.A. | vigente | 3.83 | 6 | 2 |
 | 1239 | EMPRESA DE SERVICIOS MULTIPLES "EL CONDOR" SOCIEDAD ANONIMA  | vigente | 3.50 | 7 | 0 |
 | 1258 | EMPRESA DE TRANSPORTES  LAS FLORES  S.A. | vigente | 3.50 | 4 | 3 |
 | 1436 | EMPRESA DE TRANSPORTES Y SERVICIOS SAGRADO CORAZON DE COLLIQ | vigente | 3.25 | 4 | 3 |
@@ -56,9 +56,9 @@ Rutas cuya longitud no cuadra (km): en todas, la ficha técnica coincide con el 
 
 | Empresa | RUC | Rutas vigentes | Ponderados | Posibles |
 |---|---|---|---|---|
+| EMPRESA DE TRANSPORTES Y SERVICIOS VIRGEN DE LA PUERTA S.A. | 20156930963 | 3 | 9.00 | 9 |
 | EMP DE SERV DE TRANSP STA CATALINA S A | 20100830362 | 3 | 9.00 | 9 |
-| TRANSLIMA S.A. | 20136617746 | 6 | 8.00 | 8 |
-| EMPRESA DE TRANSPORTES Y SERVICIOS VIRGEN DE LA PUERTA S.A. | 20156930963 | 3 | 6.00 | 6 |
+| TRANSLIMA S.A. | 20136617746 | 6 | 9.00 | 9 |
 | EMPRESA DE TRANSPORTES Y SERVICIOS SAN PEDRO DE PAMPLONA S.A | 20113339072 | 2 | 6.00 | 6 |
 | EMPRESA DE TRANSPORTES URBANOS LOS CHINOS S.A. | 20194541008 | 1 | 5.50 | 9 |
 | EMPRESA DE TRANSPORTES Y SERVICIOS NUEVA AMERICA S.A. | 20160058430 | 3 | 5.00 | 5 |

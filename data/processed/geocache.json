@@ -2,6 +2,7 @@
 "Asentamiento humano Nueva Caledonia, Chorrillos, Lima, Perú": [],
 "Asentamiento humano Santa Rosa, Callao, Lima, Perú": [],
 "Asentamiento humano Santa Rosa, Ventanilla, Lima, Perú": [],
+"Asentamiento humano Unidad Vecinal de Huaycán, Ate, Lima, Perú": [],
 "Avenida 1 de Mayo, Villa El Salvador, Lima, Perú": [
 {
 "lat": -12.1922105,
@@ -517,6 +518,23 @@
 "nombre": "Avenida Javier Prado Este, La Victoria, Lima, Lima Metropolitana, Lima, 15033, Perú"
 }
 ],
+"Avenida Javier Prado, San Borja, Lima, Perú": [
+{
+"lat": -12.0887444,
+"lon": -77.0086845,
+"nombre": "Avenida Javier Prado Este, San Juan Macías, San Borja, Lima, Lima Metropolitana, Lima, 15033, Perú"
+},
+{
+"lat": -12.0871793,
+"lon": -76.9978786,
+"nombre": "Avenida Javier Prado Este, Jacaranda, San Borja, Lima, Lima Metropolitana, Lima, 15041, Perú"
+},
+{
+"lat": -12.0853044,
+"lon": -76.9856864,
+"nombre": "Avenida Javier Prado Este, Jacaranda Etapa Dos, San Borja, Lima, Lima Metropolitana, Lima, 15041, Perú"
+}
+],
 "Avenida José Granda, Callao, Lima, Perú": [],
 "Avenida José Gá, Callao, Lima, Perú": [
 {
@@ -787,6 +805,23 @@
 }
 ],
 "Avenida Morales Duárez, Cercado de Lima, Lima, Perú": [],
+"Avenida México, La Victoria, Lima, Perú": [
+{
+"lat": -12.0709342,
+"lon": -77.0102101,
+"nombre": "Avenida México, Urbanización San German, La Victoria, Lima, Lima Metropolitana, Lima, 15018, Perú"
+},
+{
+"lat": -12.0724162,
+"lon": -77.0125312,
+"nombre": "Avenida México, Apolo, La Victoria, Lima, Lima Metropolitana, Lima, 15018, Perú"
+},
+{
+"lat": -12.0741898,
+"lon": -77.0212623,
+"nombre": "Avenida México, Pueblo Joven Matute, La Victoria, Lima, Lima Metropolitana, Lima, 15018, Perú"
+}
+],
 "Avenida Naciones Unidas, Cercado de Lima, Lima, Perú": [],
 "Avenida Naranjal, San Martín de Porres, Lima, Perú": [
 {
@@ -1066,6 +1101,13 @@
 "nombre": "Avenida Solidaridad, Ollantay, Pamplona, San Juan de Miraflores, Lima, Lima Metropolitana, Lima, 15804, Perú"
 }
 ],
+"Avenida Tacna, Cercado de Lima, Lima, Perú": [
+{
+"lat": -12.0479679,
+"lon": -77.0387026,
+"nombre": "Avenida Tacna, Urbanización Cercado de Lima, Lima, Lima Metropolitana, Lima, 15001, Perú"
+}
+],
 "Avenida Túpac Amaru, Comas, Lima, Perú": [
 {
 "lat": -11.9230443,
@@ -1266,6 +1308,23 @@
 "Carretera Vencedores, Carabayllo, Lima, Perú": [],
 "Distrito de La Punta, Lima, Perú": [],
 "Distrito de Santa Anita, Lima, Perú": [],
+"Jirón Chota, Cercado de Lima, Lima, Perú": [
+{
+"lat": -12.0539431,
+"lon": -77.0406649,
+"nombre": "Jirón Chota, Urbanización Cercado de Lima, Lima, Lima Metropolitana, Lima, 15001, Perú"
+},
+{
+"lat": -12.0590684,
+"lon": -77.0402284,
+"nombre": "Jirón Chota, Urbanización Cercado de Lima, Lima, Lima Metropolitana, Lima, 15083, Perú"
+},
+{
+"lat": -12.0608586,
+"lon": -77.0402917,
+"nombre": "Jirón Chota, Urbanización Cercado de Lima, Santa Beatriz, Lima, Lima Metropolitana, Lima, 15083, Perú"
+}
+],
 "Jirón Colina, Callao, Lima, Perú": [
 {
 "lat": -12.0646214,
@@ -1298,6 +1357,23 @@
 "nombre": "jirón Juan Crespo y Castillo, Urbanización Industrial Wiese, Lima, Lima Metropolitana, Lima, 07006, Perú"
 }
 ],
+"Jirón Educación, Independencia, Lima, Perú": [
+{
+"lat": -11.9912913,
+"lon": -77.0420712,
+"nombre": "Jirón Educacion, El Ermitaño, Independencia, Lima, Lima Metropolitana, Lima, 15331, Perú"
+},
+{
+"lat": -11.9901084,
+"lon": -77.0412158,
+"nombre": "Jirón Educacion, Independencia, Lima, Lima Metropolitana, Lima, 15331, Perú"
+},
+{
+"lat": -11.9887673,
+"lon": -77.0414703,
+"nombre": "Jirón Educacion, Independencia, Lima, Lima Metropolitana, Lima, 15331, Perú"
+}
+],
 "Jirón Miro Quesada, Callao, Lima, Perú": [],
 "Jirón Miro Quesada, Villa El Salvador, Lima, Perú": [],
 "Jirón Miroquesada, Callao, Lima, Perú": [],
@@ -1314,6 +1390,7 @@
 }
 ],
 "Paradero 8 de Pamplona Alta, San Juan de Miraflores, Lima, Perú": [],
+"Paradero El Tanque, Independencia, Lima, Perú": [],
 "Paradero Materiales, Cercado de Lima, Lima, Perú": [],
 "Paradero Pollería, San Juan de Miraflores, Lima, Perú": [],
 "Paradero Primera de Pro, Cercado de Lima, Lima, Perú": [],

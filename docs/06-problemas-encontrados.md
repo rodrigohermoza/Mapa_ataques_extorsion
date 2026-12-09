@@ -136,3 +136,15 @@ Con 157 textos nuevos aparecieron lugares cortados o rotos:
 - **Efecto:** `q1_victima` era larga, así que su histórico nunca bajó notas antiguas. Explica parte de la cobertura baja de antes.
 - **Solución:** consultas cortas (D-20) y un aviso automático en `recolectar.py`, que registra la ventana como fallida y no la parte en ventanas más pequeñas.
 - **Regla:** ninguna consulta nueva en `params.json` debe pasar de ~14 términos (lo dice `nota_consultas`).
+
+## P-16 — Descartes que borraban el ataque entero
+**Fecha:** 2026-12-09
+
+- **Problema:** `hechos_descartados.csv` quita el hecho entero donde está la nota indicada. Si la nota de seguimiento quedó agrupada con su ataque, se borra también el ataque.
+- **Casos encontrados:** cuatro ataques reales desaparecían:
+  - Vipusa en Puente Piedra (1-abr-2026, pasajera muerta, 18 notas), por "denunció que no contaba con resguardo policial";
+  - Vipusa en la Panamericana Norte (5-may-2025), por "Chofer de bus Vipusa exige justicia";
+  - un chofer de combi asesinado en el Callao (19-may-2026), por "Extorsionadores elevan amenazas";
+  - Translima en Los Olivos (17-jul-2026), por "efectivos de la Policía Nacional comenzaron a acompañar".
+- **Solución:** se quitaron esas cuatro filas. `extraer.py` avisa cuando un descarte quita un hecho de 6 notas o más. Si un seguimiento queda dentro de su ataque, no se descarta: se deja ahí o se parte antes (D-21).
+- **Otro efecto de agrupar con notas nuevas:** una nota nueva puede hacer de puente entre dos hechos y llevarse notas de un tercero, lo que rompe las uniones y los cortes a mano (avisan con "coincide con 0 hechos"). Se resuelve partiendo el hecho (D-21). Los cortes solo buscan en los hechos que arma la agrupación, no en los que sale de otro corte: si hace falta, se corta antes, en el hecho de origen.
