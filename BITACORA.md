@@ -257,4 +257,5 @@
 - `make procesar` hizo 3 consultas nuevas a Nominatim. Nada instalado ni descargado.
 - Mapa: "va hasta el N" usaba el día en que se generaba el mapa (18-dic) y no el de la última nota (9-dic). Ahora usa la última nota (`meta.hasta` en `mapa.py`). Revisado en el navegador, sin errores en la consola.
 - El autor decidió dejar separados a El Rápido y JC Bus (SMP, 14 y 15-feb-2026). También decidió descartar al conductor de la av. Canta (Callao, 19-jul-2025): quedan **356 hechos** (341 en el mapa) y la cobertura en **92 %** (151/164). Vipusa en SJM (1 y 2-oct-2025) queda como un solo hecho. No quedan dudas de esta revisión.
-- **Wayback, parte 4:** en curso al cerrar esta entrada.
+- **Wayback, parte 4:** 100 notas en 25 min: 53 ya tenían copia, 32 nuevas, 15 errores (12 × 520, 1 × 503, 1 × 429, 1 × 404) que se reintentan en la próxima parte. Van 358 de 442; quedan 84 (una parte).
+- **Para retomar:** Wayback parte 5 (quedan 84 notas, mismo comando, en segundo plano); `make diario` el fin de semana (no a la vez que Wayback); `make archivar-largo` cuando no se use la máquina; ataques por habitante (requiere aprobar la descarga del INEI).
