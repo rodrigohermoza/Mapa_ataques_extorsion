@@ -2,16 +2,17 @@
 
 Generado por `scripts/proponer_rutas.py`. **No entran al conteo por ruta (D-10)**: son pistas para revisar a mano. Pistas: punto ubicado (rutas a ≤300 m), vías nombradas en la nota que están en la ficha técnica de la ruta, y nombre de la empresa en la razón social oficial; siempre dentro del distrito del ataque.
 
-- Ataques sin código: **166**
-- Con propuesta: alta (≤2 rutas) **2**, media (3–5) **10**, baja (6–10) **9**
-- Con pistas pero más de 10 rutas posibles: 18
-- Sin ninguna pista (solo distrito o nada): 124
+- Ataques sin código: **163**
+- Con propuesta: alta (≤2 rutas) **3**, media (3–5) **11**, baja (6–10) **9**
+- Con pistas pero más de 10 rutas posibles: 20
+- Sin ninguna pista (solo distrito o nada): 117
 - Propuestas descartadas tras leer las notas: 3 (y las confirmadas pasan a `codigos_ruta`; ver `data/manual/rutas_revisadas.csv`, D-16)
 
 | Fecha | Distrito | Empresa (prensa) | Confianza | Rutas | Pistas |
 |---|---|---|---|---|---|
 | 2025-02-26 | Cercado de Lima |  | alta | 1263 1463 | vía Avenida Arequipa |
 | 2026-07-22 | Callao |  | alta | 1134 | punto (Avenida Argentina); vía Avenida Argentina; vía Avenida Santa Rosa |
+| 2026-10-05 | Independencia |  | alta | 1029 1164 | vía Avenida Baños del Inca |
 | 2025-12-05 | San Borja |  | media | 1241 | vía Avenida Javier Prado (las demás pistas no coinciden) |
 | 2026-06-16 | Ventanilla | midivisa | media | 1131 1171 1454 | punto (Avenida Pachacútec); vía Avenida Pachacútec |
 | 2026-07-20 | Cercado de Lima |  | media | 1120 | vía Avenida Colonial (las demás pistas no coinciden) |
@@ -19,8 +20,9 @@ Generado por `scripts/proponer_rutas.py`. **No entran al conteo por ruta (D-10)*
 | 2026-08-11 | Callao |  | media | 1143 1460 | vía Óvalo de La Perla (las demás pistas no coinciden) |
 | 2026-08-13 | Callao |  | media | 1438 1448 1482 | vía Avenida Faucett |
 | 2026-08-14 | La Perla | etmosa | media | 1448 | vía Avenida Faucett (las demás pistas no coinciden) |
-| 2026-08-19 | Callao | etmosa | media | 1293 1300 1316 1456 1457 | punto (Avenida José Gá); vía Avenida José Gálvez |
+| 2026-08-19 | Callao | etmosa | media | 1143 1460 | vía Óvalo La Perla (las demás pistas no coinciden) |
 | 2026-11-01 | Surquillo |  | media | 1093 1126 | vía Jirón Domingo Elías (las demás pistas no coinciden) |
+| 2026-11-01 | Carabayllo |  | media | 1008 1236 1337 | punto (Avenida Santa María); vía Avenida Santa María |
 | 2026-12-07 | Callao |  | media | 1143 1460 | vía Óvalo La Perla (las demás pistas no coinciden) |
 | 2025-04-08 | San Miguel |  | baja | 1007 1148 1149 1218 1223 1234 1286 1316 | punto (Avenida Venezuela); vía Avenida Venezuela |
 | 2025-10-24 | Callao | liventur. transportistas | baja | 1227 1433 1440 1448 1455 1457 1460 | punto (Avenida Néstor Gambetta); vía Avenida Néstor Gambetta |

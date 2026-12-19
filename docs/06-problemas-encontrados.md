@@ -148,3 +148,10 @@ Con 157 textos nuevos aparecieron lugares cortados o rotos:
   - Translima en Los Olivos (17-jul-2026), por "efectivos de la Policía Nacional comenzaron a acompañar".
 - **Solución:** se quitaron esas cuatro filas. `extraer.py` avisa cuando un descarte quita un hecho de 6 notas o más. Si un seguimiento queda dentro de su ataque, no se descarta: se deja ahí o se parte antes (D-21).
 - **Otro efecto de agrupar con notas nuevas:** una nota nueva puede hacer de puente entre dos hechos y llevarse notas de un tercero, lo que rompe las uniones y los cortes a mano (avisan con "coincide con 0 hechos"). Se resuelve partiendo el hecho (D-21). Los cortes solo buscan en los hechos que arma la agrupación, no en los que sale de otro corte: si hace falta, se corta antes, en el hecho de origen.
+
+## P-17 — El aviso legal de El Comercio pasaba por empresa, y un apodo también
+**Fecha:** 2026-12-19
+
+- **Problema:** los textos de El Comercio empiezan con "Empresa Editora El Comercio. Todos los derechos reservados". Al buscar la empresa en el texto (D-17), dos hechos quedaron con "editora el comercio". Además, el aviso ocupaba parte de los 800 caracteres que se leen.
+- **Solución:** `extraer.py` quita ese aviso antes de buscar (`AVISO_LEGAL`).
+- **Otro caso:** un titular con el apodo de un chofer entre comillas ("combi '…'") se tomó como empresa. Se corrigió a mano (Liventur). Al revisar hechos nuevos conviene desconfiar de las empresas que salen una sola vez y no cruzan con ninguna ruta.

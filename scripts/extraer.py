@@ -484,6 +484,8 @@ def agrupar(notas):
 
 
 LARGO_TEXTO = 800  # solo el inicio de la nota: más abajo suelen citar otros ataques
+# El Comercio abre sus textos con este aviso: "Empresa Editora El Comercio" no es una empresa de transporte (P-17)
+AVISO_LEGAL = re.compile(r"Entérate de todo.{0,120}?Todos los derechos reservados\s*", re.S)
 
 
 def empresa_del_texto(filas):
@@ -514,7 +516,7 @@ def empresa_del_texto(filas):
             arch = raiz / "data" / "raw" / "articulos" / f"{nid}.json"
             if not (nid and arch.exists()):
                 continue
-            texto = json.loads(arch.read_text(encoding="utf-8"))["texto"][:LARGO_TEXTO]
+            texto = AVISO_LEGAL.sub("", json.loads(arch.read_text(encoding="utf-8"))["texto"])[:LARGO_TEXTO]
             e = empresa_de(texto, PAT_EMPRESA[:6])
             if e:
                 votos[e] += 1

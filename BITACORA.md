@@ -266,3 +266,13 @@
   - 5 consultas nuevas a Nominatim. El autor decidió unir la nota de EMTRATASA (16-dic) con el asesinato de la 12 de Noviembre (15-dic). No quedan dudas. Sin agentes en esta parte.
 - **Wayback, pasada corta:** 19 notas en 8 min: 5 ya tenían copia, 8 nuevas, 6 errores (5 × 520, 1 × 500). Van **443 de 449**; faltan 4 de TV Perú, 1 de Radio Nacional y 1 de Willax.
 - **Para retomar:** `make diario` el próximo fin de semana; `make archivar-largo` cuando no se use la máquina; ataques por habitante (requiere aprobar la descarga del INEI).
+
+## 2026-12-19 · Sesión 12b: archivado largo y textos nuevos (P-17)
+- **`make archivar-largo`:** 11 h en segundo plano; 203 notas procesadas y 88 textos nuevos (334 en total). El resto: 74 sin cuerpo (casi todo Facebook), 34 con 403 y 7 con otros fallos. Google frenó dos veces (429).
+- **Lo que aportaron los textos:**
+  - dos duplicados que los titulares no mostraban: la 10E en Pachacámac (6-oct-2026, América TV decía Lurín; sin heridos) y el chofer de Liventur en Ventanilla (10-dic-2026, contado también el 12-dic);
+  - 7 ataques más con lugar aproximado (58 → 65).
+- **Corregido (P-17):** el aviso legal de El Comercio y el apodo de un chofer pasaban por empresas.
+- Resultado: **366 hechos** (351 en el mapa: 65 con lugar, 279 por distrito, 7 sin ubicar); cobertura **92 %** (151/164), sin cambios. Nominatim tardó más de lo usual por los lugares nuevos de los textos; ya están en la caché.
+- Sin agentes en esta parte. Nada instalado ni descargado.
+- **Para retomar:** Wayback para las 131 notas archivadas hoy (1 o 2 partes); `make diario` el próximo fin de semana; otra noche de `make archivar-largo` cuando no se use la máquina; ataques por habitante (requiere aprobar la descarga del INEI).

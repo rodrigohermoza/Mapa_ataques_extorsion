@@ -1,8 +1,12 @@
 {
+"Asentamiento humano Cajamarquilla, Lurigancho-Chosica, Lima, Perú": [],
+"Asentamiento humano Laderas de Pachacámac, Pachacámac, Lima, Perú": [],
 "Asentamiento humano Nueva Caledonia, Chorrillos, Lima, Perú": [],
 "Asentamiento humano Santa Rosa, Callao, Lima, Perú": [],
 "Asentamiento humano Santa Rosa, Ventanilla, Lima, Perú": [],
 "Asentamiento humano Unidad Vecinal de Huaycán, Ate, Lima, Perú": [],
+"Asentamiento humano Ventanilla Alta, Callao, Lima, Perú": [],
+"Asentamiento humano Ventanilla Alta, Ventanilla, Lima, Perú": [],
 "Avenida 1 de Mayo, Villa El Salvador, Lima, Perú": [
 {
 "lat": -12.1922105,
@@ -126,6 +130,18 @@
 "nombre": "Avenida Alfredo Mendiola, Los Olivos, Lima, Lima Metropolitana, Lima, 15304, Perú"
 }
 ],
+"Avenida Alfredo Mendiola, San Martín de Porres, Lima, Perú": [
+{
+"lat": -11.9780674,
+"lon": -77.0651677,
+"nombre": "Avenida Alfredo Mendiola, Urbanización Industrial El Naranjal, San Martín de Porres, Lima, Lima Metropolitana, Lima, 153"
+},
+{
+"lat": -11.9848769,
+"lon": -77.0644981,
+"nombre": "Avenida Alfredo Mendiola, Urbanización El Naranjal, San Martín de Porres, Lima, Lima Metropolitana, Lima, 15304, Perú"
+}
+],
 "Avenida Angamos, Surquillo, Lima, Perú": [
 {
 "lat": -12.1118776,
@@ -143,6 +159,8 @@
 "nombre": "Avenida Angamos Este, La Calera de la Merced, Surquillo, Lima, Lima Metropolitana, Lima, 15038, Perú"
 }
 ],
+"Avenida Arequipa 1110 Santa Beatriz Lima, Lurigancho-Chosica, Lima, Perú": [],
+"Avenida Arequipa 1110 Santa Beatriz Lima, San Juan de Miraflores, Lima, Perú": [],
 "Avenida Arequipa, Cercado de Lima, Lima, Perú": [],
 "Avenida Argentina, Callao, Lima, Perú": [
 {
@@ -156,6 +174,7 @@
 "nombre": "Avenida República de Argentina, Callao, Lima, Lima Metropolitana, Lima, 15081, Perú"
 }
 ],
+"Avenida Baños del Inca, Independencia, Lima, Perú": [],
 "Avenida Belaúnde Oeste, Comas, Lima, Perú": [
 {
 "lat": -11.9325049,
@@ -299,6 +318,30 @@
 "lat": -11.997559,
 "lon": -77.1137821,
 "nombre": "Avenida Canta Callao, Alameda Portuaria, Taboada, Callao, Lima Metropolitana, Callao, 15112, Perú"
+}
+],
+"Avenida Cantoral, San Juan de Lurigancho, Lima, Perú": [
+{
+"lat": -11.9421895,
+"lon": -77.0036343,
+"nombre": "Institución educativa inicial Esperanza Del Peru, Avenida Saúl Cantoral, Saúl Cantoral, San Juan de Lurigancho, Lima, Li"
+}
+],
+"Avenida Carlos Izaguirre, San Martín de Porres, Lima, Perú": [
+{
+"lat": -11.9909656,
+"lon": -77.0937439,
+"nombre": "Iglesia Cristiana Pentecostal del Peru, Avenida Carlos Alberto Izaguirre, Santa Rosa, San Martín de Porres, Lima, Lima M"
+},
+{
+"lat": -11.9892914,
+"lon": -77.0578267,
+"nombre": "Boticas Perú, 119, Avenida Carlos Alberto Izaguirre, San Martín de Porres, Lima, Lima Metropolitana, Lima, 15311, Perú"
+},
+{
+"lat": -11.9899734,
+"lon": -77.0960884,
+"nombre": "Cable Perú, Avenida Carlos Alberto Izaguirre, Santa Rosa, San Martín de Porres, Lima, Lima Metropolitana, Lima, 15109, P"
 }
 ],
 "Avenida Central, San Juan de Lurigancho, Lima, Perú": [
@@ -607,6 +650,23 @@
 "nombre": "Avenida de La Marina, La Perla, Callao, Lima Metropolitana, Callao, 07011, Perú"
 }
 ],
+"Avenida La Marina, San Miguel, Lima, Perú": [
+{
+"lat": -12.0729123,
+"lon": -77.1031775,
+"nombre": "Avenida de La Marina, Rafael Escardó, San Miguel, Lima, Lima Metropolitana, Lima, 15087, Perú"
+},
+{
+"lat": -12.0756959,
+"lon": -77.0961127,
+"nombre": "Avenida La Marina, Maranga 2, San Miguel, Lima, Lima Metropolitana, Lima, 15087, Perú"
+},
+{
+"lat": -12.0714721,
+"lon": -77.1074006,
+"nombre": "Avenida de La Marina, La Perla, Callao, Lima Metropolitana, Callao, 07011, Perú"
+}
+],
 "Avenida La Paz, Callao, Lima, Perú": [
 {
 "lat": -12.0773115,
@@ -774,6 +834,7 @@
 "nombre": "Avenida Mariano Pastor Sevilla, Villa El Salvador, Lima, Lima Metropolitana, Lima, 15836, Perú"
 }
 ],
+"Avenida Materiales, Cercado de Lima, Lima, Perú": [],
 "Avenida Miguel Grau, Callao, Lima, Perú": [
 {
 "lat": -11.8319011,
@@ -958,6 +1019,35 @@
 "nombre": "Avenida Mariano Pastor Sevilla, José Carlos Mariátegui, San Juan de Miraflores, Lima, Lima Metropolitana, Lima, 15829, P"
 }
 ],
+"Avenida Pedro Beltrán, Callao, Lima, Perú": [
+{
+"lat": -11.8723406,
+"lon": -77.1235218,
+"nombre": "Avenida Pedro Beltrán, Ventanilla, Callao, Lima Metropolitana, Callao, 07051, Perú"
+},
+{
+"lat": -11.8686585,
+"lon": -77.1133964,
+"nombre": "Avenida Pedro Beltrán, Santa Rosa, Ventanilla, Callao, Lima Metropolitana, Callao, 07051, Perú"
+},
+{
+"lat": -11.8749394,
+"lon": -77.1048458,
+"nombre": "Avenida A, Ventanilla, Callao, Lima Metropolitana, Callao, 07051, Perú"
+}
+],
+"Avenida Pedro Beltrán, Ventanilla, Lima, Perú": [
+{
+"lat": -11.8697165,
+"lon": -77.1189143,
+"nombre": "Avenida Pedro Beltrán, Ventanilla, Callao, Lima Metropolitana, Callao, 07051, Perú"
+},
+{
+"lat": -11.8686585,
+"lon": -77.1133964,
+"nombre": "Avenida Pedro Beltrán, Santa Rosa, Ventanilla, Callao, Lima Metropolitana, Callao, 07051, Perú"
+}
+],
 "Avenida Perú, Callao, Lima, Perú": [
 {
 "lat": -12.0298965,
@@ -1058,6 +1148,23 @@
 "nombre": "Avenida Revolución, Collique Zona 1, Año Nuevo, Comas, Lima, Lima Metropolitana, Lima, 15313, Perú"
 }
 ],
+"Avenida Revolución, Villa El Salvador, Lima, Perú": [
+{
+"lat": -12.2394643,
+"lon": -76.9204814,
+"nombre": "Avenida Revolución, Sector 4, Villa El Salvador, Lima, Lima Metropolitana, Lima, 15837, Perú"
+},
+{
+"lat": -12.1968866,
+"lon": -76.9466686,
+"nombre": "Avenida Revolución, Sector 1, Villa El Salvador, Lima, Lima Metropolitana, Lima, 15829, Perú"
+},
+{
+"lat": -12.2171191,
+"lon": -76.9343906,
+"nombre": "Avenida Revolución, Sector 3, Villa El Salvador, Lima, Lima Metropolitana, Lima, 15834, Perú"
+}
+],
 "Avenida Salvador Allende, San Juan de Miraflores, Lima, Perú": [
 {
 "lat": -12.1452744,
@@ -1090,6 +1197,23 @@
 "lat": -12.1540492,
 "lon": -76.9717859,
 "nombre": "Avenida San Juan, Ciudad de Dios, San Juan de Miraflores, Lima, Lima Metropolitana, Lima, 15801, Perú"
+}
+],
+"Avenida Santa María, Carabayllo, Lima, Perú": [
+{
+"lat": -11.8414666,
+"lon": -77.0456764,
+"nombre": "Avenida Santa María, Boulevard Santa María, Santa María, San Pedro de Carabayllo, Carabayllo, Lima, Lima Metropolitana, "
+},
+{
+"lat": -11.8365035,
+"lon": -77.0536274,
+"nombre": "Avenida Santa María, Villa Club I, Santa María, Carabayllo, Lima, Lima Metropolitana, Lima, 15121, Perú"
+},
+{
+"lat": -11.8370517,
+"lon": -77.0780095,
+"nombre": "Avenida Santa María, Santa Rosa de Villa, Carabayllo, Lima, Lima Metropolitana, Lima, 15122, Perú"
 }
 ],
 "Avenida Santa Rosa, Chorrillos, Lima, Perú": [
@@ -1206,6 +1330,18 @@
 }
 ],
 "Avenida Venezuela.Luego, Callao, Lima, Perú": [],
+"Avenida Víctor Andrés Belaunde, Comas, Lima, Perú": [
+{
+"lat": -11.9301639,
+"lon": -77.0649192,
+"nombre": "Avenida Victor Andres Belaunde Oeste, El Retablo 3, Comas, Lima, Lima Metropolitana, Lima, 15314, Perú"
+},
+{
+"lat": -11.9301035,
+"lon": -77.0648844,
+"nombre": "Avenida Victor Andres Belaunde Oeste, Comas, Lima, Lima Metropolitana, Lima, 15314, Perú"
+}
+],
 "Avenida Zarumilla, Lurín, Lima, Perú": [],
 "Avenida de San Martín, San Martín de Porres, Lima, Perú": [
 {
@@ -1300,6 +1436,7 @@
 }
 ],
 "Calle Fernando Velasco, Chorrillos, Lima, Perú": [],
+"Calle Los Almendros, Rímac, Lima, Perú": [],
 "Calle Los Parques, Ate, Lima, Perú": [],
 "Calle Palma, Cercado de Lima, Lima, Perú": [],
 "Calle Palma.Transportistas, Cercado de Lima, Lima, Perú": [],
@@ -1321,9 +1458,23 @@
 }
 ],
 "Calle Rodr, Cercado de Lima, Lima, Perú": [],
+"Carretera Panamericana Sur, San Juan de Miraflores, Lima, Perú": [
+{
+"lat": -12.1899156,
+"lon": -76.9730583,
+"nombre": "Carretera Panamericana Sur, Las Flores de Villa 1, San Juan de Miraflores, Lima, Lima Metropolitana, Lima, 15829, Perú"
+},
+{
+"lat": -12.1942935,
+"lon": -76.9727693,
+"nombre": "Carretera Panamericana Sur, Villa El Salvador, Lima, Lima Metropolitana, Lima, 15829, Perú"
+}
+],
 "Carretera Vencedores, Carabayllo, Lima, Perú": [],
+"Cooperativa de Transportes Comité Cien Ltda, Ate, Lima, Perú": [],
 "Distrito de La Punta, Lima, Perú": [],
 "Distrito de Santa Anita, Lima, Perú": [],
+"Jirón 12 de Noviembre, San Juan de Miraflores, Lima, Perú": [],
 "Jirón Chota, Cercado de Lima, Lima, Perú": [
 {
 "lat": -12.0539431,
@@ -1408,7 +1559,10 @@
 "Paradero 8 de Pamplona Alta, San Juan de Miraflores, Lima, Perú": [],
 "Paradero Acho, Cercado de Lima, Lima, Perú": [],
 "Paradero Acho, Rímac, Lima, Perú": [],
+"Paradero El Sol, Pachacámac, Lima, Perú": [],
 "Paradero El Tanque, Independencia, Lima, Perú": [],
+"Paradero Fiori, San Martín de Porres, Lima, Perú": [],
+"Paradero Huaycoloro, Lurigancho-Chosica, Lima, Perú": [],
 "Paradero Materiales, Cercado de Lima, Lima, Perú": [],
 "Paradero Pollería, San Juan de Miraflores, Lima, Perú": [],
 "Paradero Primera de Pro, Cercado de Lima, Lima, Perú": [],
@@ -1422,6 +1576,8 @@
 }
 ],
 "Paradero Primera, Los Olivos, Lima, Perú": [],
+"Paradero Próceres de San Juan de Miraflores, San Juan de Miraflores, Lima, Perú": [],
+"Paradero Senati, Los Olivos, Lima, Perú": [],
 "Paradero Soyuz, Santiago de Surco, Lima, Perú": [],
 "Paradero Vega, Carabayllo, Lima, Perú": [],
 "Paradero Velasco, Comas, Lima, Perú": [],
@@ -1461,8 +1617,11 @@
 "nombre": "Paradero Horacio Zevallos, Avenida Jaime Zubieta Calderón, Pariachi, Huaycán, Ate, Lima, Lima Metropolitana, Lima, 15474"
 }
 ],
+"Paradero de Miraflores Luego, San Juan de Miraflores, Lima, Perú": [],
 "Paradero de Pro, Los Olivos, Lima, Perú": [],
+"Paradero de Puente Nuevo, Cercado de Lima, Lima, Perú": [],
 "Paradero de Villa Poeta, Pachacámac, Lima, Perú": [],
+"Paradero de la Panamericana Sur, San Juan de Miraflores, Lima, Perú": [],
 "Parque Cahuide, Ate, Lima, Perú": [
 {
 "lat": -12.0574033,
@@ -1533,6 +1692,7 @@
 }
 ],
 "Puente Acho, Cercado de Lima, Lima, Perú": [],
+"Puente Acho, Pachacámac, Lima, Perú": [],
 "Puente Acho, Rímac, Lima, Perú": [
 {
 "lat": -12.0426123,
@@ -1575,6 +1735,14 @@
 "nombre": "Puente Nuevo, Vía de Evitamiento, Urbanización Residencial Primavera, El Agustino, Lima, Lima Metropolitana, Lima, 15401"
 }
 ],
+"Puente Tottus, San Juan de Miraflores, Lima, Perú": [
+{
+"lat": -12.1451287,
+"lon": -76.9818601,
+"nombre": "Puente Tottus, Jesús Poderoso, San Juan de Miraflores, Lima, Lima Metropolitana, Lima, 15803, Perú"
+}
+],
+"Puente Trujillo, Pachacámac, Lima, Perú": [],
 "Puente Trujillo, Rímac, Lima, Perú": [
 {
 "lat": -12.0432684,
@@ -1593,6 +1761,7 @@
 "Urbanización San Ignacio de Loyola, Santiago de Surco, Lima, Perú": [],
 "Urbanización Santo Domingo, Carabayllo, Lima, Perú": [],
 "Urbanización Valdivieso, Ate, Lima, Perú": [],
+"Urbanización Valdivieso, Lima, Perú": [],
 "Urbanización Valdiviezo, Ate, Lima, Perú": [],
 "Óvalo Chepén, Lurín, Lima, Perú": [],
 "Óvalo Cocharcas, San Juan de Miraflores, Lima, Perú": [
