@@ -64,6 +64,6 @@
 - [x] Los 365 hechos revisados por lotes y corregidos a mano (2026-12-18): quedan 356.
 - [x] SMP, 14 y 15-feb-2026: el chofer de El Rápido y el de JC Bus quedan como dos hechos, por decisión del autor (2026-12-18). Podrían ser el mismo, pero ninguna nota lo confirma.
 - [x] Callao, 19-jul-2025, "asesinan a joven conductor en la av. Canta": descartado por decisión del autor (2026-12-18); la nota no dice bus, combi, colectivo ni empresa (criterio de D-21).
-- [ ] **Duda para el autor:** SJM, 1 y 2-oct-2025, Vipusa: hoy es un hecho, pero dos titulares del día 2 dicen "nueva balacera" y "por segunda vez".
+- [x] SJM, 1 y 2-oct-2025, Vipusa: queda como un solo hecho, por decisión del autor (2026-12-18), aunque dos titulares del día 2 dicen "nueva balacera" y "por segunda vez".
 - [ ] Siguen sin distrito 7 hechos: los titulares no lo dicen y no tienen texto archivado que lo aclare.
 - [ ] Los lotes llevaban como máximo 5 titulares por hecho (los que guarda `ataques.csv`): un ataque mezclado en un hecho con más notas pudo pasar inadvertido.

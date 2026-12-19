@@ -300,5 +300,5 @@ Siete agentes Sonnet de solo lectura revisaron el código, las rutas, las ubicac
 - **Duplicados unidos:** combi Lima–Callao (9-ago-2026), Los Azulitos (17-feb y 24-feb-2026), Translima (13-ago-2025), El Rápido / "La F" (28-oct-2026) y Urbanitos / Los Pitufitos (14-oct-2026).
 - **Notas pasadas a su hecho:** Línea 23 de Santa Catalina (24-sep-2025), Línea 41 (7-ene-2026), Pesqueros (10-feb-2026) y Nueva América (4-jun-2026).
 - **Empresa o distrito completados** en 10 hechos, y el explosivo del paradero de Carabayllo (14-ene-2026) marcado como local.
-- **Decisiones del autor (2026-12-18):** El Rápido y JC Bus (SMP, 14 y 15-feb-2026) quedan como dos hechos; el conductor de la av. Canta (Callao, 19-jul-2025) se descarta.
+- **Decisiones del autor (2026-12-18):** El Rápido y JC Bus (SMP, 14 y 15-feb-2026) quedan como dos hechos; el conductor de la av. Canta (Callao, 19-jul-2025) se descarta; Vipusa en SJM (1 y 2-oct-2025) queda como un hecho.
 - **Resultado:** 365 → **356 hechos** (341 urbanos en el mapa). Cobertura sin mototaxis ni taxis: 94 % → **92 %** (151/164): baja porque algunos casos contaban de más.

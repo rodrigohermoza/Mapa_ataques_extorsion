@@ -36,7 +36,7 @@ Base automática de ataques al transporte de Lima y Callao armada desde Google N
 2. Copias en Internet Archive: 273 de 442 hechas; quedan unas 2 partes de 100 (`python3 -I scripts/archivar.py --wayback --primero-ataques --limite 100 > data/raw/wayback_parteN.log 2>&1` en segundo plano; 50 a 100 min cada una según responda Internet Archive; los errores se reintentan solos; no correr `make diario` mientras tanto). Al terminar cada parte: anotar el conteo en `BITACORA.md`, actualizar este número y `docs/07-pendientes.md`, y commit de `data/raw/archivo.jsonl`.
 3. Mapa: hecho (D-15). Idea pendiente: ataques por habitante, que necesitaría la población por distrito del INEI (descarga a aprobar).
 4. Lima Este y Noroeste: hecho (D-20). Hechos mezclados: partidos a mano (D-21).
-5. Dudas para el autor de la revisión D-24: ver `docs/07-pendientes.md`.
+5. Revisión con agentes: hecha y con las dudas resueltas por el autor (D-24).
 6. Ataques a locales: marcados (D-22). Al revisar `make diario`, si sale uno nuevo contra un local, patio o paradero, agregarlo a `data/manual/hechos_blanco.csv`. Lo demás está en `docs/07-pendientes.md`.
 
 ## Límites conocidos
