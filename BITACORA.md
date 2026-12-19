@@ -256,5 +256,5 @@
 - Resultado: **357 hechos** (342 urbanos en el mapa: 59 con lugar, 276 por distrito, 7 sin ubicar); cobertura sin mototaxis ni taxis **93 %** (152/164); 80 % de los hechos con empresa tienen código de ruta.
 - `make procesar` hizo 3 consultas nuevas a Nominatim. Nada instalado ni descargado.
 - Mapa: "va hasta el N" usaba el día en que se generaba el mapa (18-dic) y no el de la última nota (9-dic). Ahora usa la última nota (`meta.hasta` en `mapa.py`). Revisado en el navegador, sin errores en la consola.
-- El autor decidió dejar separados a El Rápido y JC Bus (SMP, 14 y 15-feb-2026). Quedan 2 dudas para el autor en `docs/07-pendientes.md`.
+- El autor decidió dejar separados a El Rápido y JC Bus (SMP, 14 y 15-feb-2026). También decidió descartar al conductor de la av. Canta (Callao, 19-jul-2025): quedan **356 hechos** (341 en el mapa) y la cobertura en **92 %** (151/164). Queda 1 duda en `docs/07-pendientes.md` (Vipusa, SJM, 1 y 2-oct-2025).
 - **Wayback, parte 4:** en curso al cerrar esta entrada.
