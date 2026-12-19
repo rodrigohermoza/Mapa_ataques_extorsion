@@ -10,6 +10,13 @@
 "nombre": "Peru Jesu Cristo, Avenida Primero de Mayo, Sector 1, Villa El Salvador, Lima, Lima Metropolitana, Lima, 15829, Perú"
 }
 ],
+"Avenida 12 de Noviembre, San Juan de Miraflores, Lima, Perú": [
+{
+"lat": -12.134739,
+"lon": -76.9675624,
+"nombre": "Avenida 12 de Noviembre, Ollantay, Pamplona, San Juan de Miraflores, Lima, Lima Metropolitana, Lima, 10853, Perú"
+}
+],
 "Avenida 12 de Octubre, San Martín de Porres, Lima, Perú": [
 {
 "lat": -12.0074101,
@@ -208,6 +215,7 @@
 "nombre": "Avenida Simón Bolivar, Oyague, Jesús María, Lima, Lima Metropolitana, Lima, 15072, Perú"
 }
 ],
+"Avenida Caminos del Inca, San Juan de Miraflores, Lima, Perú": [],
 "Avenida Canadá, La Victoria, Lima, Perú": [
 {
 "lat": -12.0827116,
@@ -1398,6 +1406,8 @@
 }
 ],
 "Paradero 8 de Pamplona Alta, San Juan de Miraflores, Lima, Perú": [],
+"Paradero Acho, Cercado de Lima, Lima, Perú": [],
+"Paradero Acho, Rímac, Lima, Perú": [],
 "Paradero El Tanque, Independencia, Lima, Perú": [],
 "Paradero Materiales, Cercado de Lima, Lima, Perú": [],
 "Paradero Pollería, San Juan de Miraflores, Lima, Perú": [],
@@ -1522,6 +1532,7 @@
 "nombre": "Galería Plaza Union, 87, Plaza Ramón Castilla, Urbanización Cercado de Lima, Lima, Lima Metropolitana, Lima, 15001, Perú"
 }
 ],
+"Puente Acho, Cercado de Lima, Lima, Perú": [],
 "Puente Acho, Rímac, Lima, Perú": [
 {
 "lat": -12.0426123,

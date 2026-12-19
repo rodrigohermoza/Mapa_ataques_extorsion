@@ -1,6 +1,6 @@
 # Validación contra el Ministerio Público
 
-Hechos en la base: **356** (todas las fechas).
+Hechos en la base: **369** (todas las fechas).
 
 ## Por periodo (comparable: ago-2024 a may-2026)
 
@@ -14,7 +14,7 @@ Hechos en la base: **356** (todas las fechas).
 
 Además hay 87 ataques sin víctimas en el periodo (el Ministerio Público no los incluye aquí).
 
-Ataques a locales, terminales, patios, paraderos o su vigilancia (columna `blanco`, D-22): 15 en toda la base; 2 con víctimas en el periodo, incluidos arriba.
+Ataques a locales, terminales, patios, paraderos o su vigilancia (columna `blanco`, D-22): 17 en toda la base; 2 con víctimas en el periodo, incluidos arriba.
 
 ## Por zona (distrito fiscal, ago-2024 a may-2026, con víctimas)
 
@@ -30,10 +30,10 @@ Ataques a locales, terminales, patios, paraderos o su vigilancia (columna `blanc
 
 ## Calidad de la extracción
 
-- Con empresa/línea: 229 de 356 (64%)
-- Con distrito: 349 de 356
-- Con muerte mencionada: 126
-- Con código de ruta ATU: 184 de 229 con empresa (80%)
+- Con empresa/línea: 238 de 369 (64%)
+- Con distrito: 362 de 369
+- Con muerte mencionada: 133
+- Con código de ruta ATU: 192 de 238 con empresa (81%)
 
 ## Empresas / líneas con más ataques (todas las fechas)
 

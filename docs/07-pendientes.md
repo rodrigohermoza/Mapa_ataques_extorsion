@@ -33,7 +33,7 @@
 - [x] Proponer rutas a los ataques sin código (2026-12-05, D-13): `proponer_rutas.py`. De 161, 10 tienen propuesta (3 de confianza alta); 134 no tienen ninguna pista además del distrito. Mejorará conforme se archiven textos.
 - [ ] Opcional: pedir a la ATU la ficha correcta de la ruta 1030 (P-09).
 - [ ] Archivar el texto de todas las notas (`make archivar`, D-09): 44 de 1 902 hechas; la primera pasada se detuvo por el límite de Google (P-08). Volver a correr dejando pasar unas horas (~6 h con pausa de 8 s; se puede cortar y retomar).
-- [ ] Copias en Internet Archive (por partes de 100, ~50 min cada una: `python3 -I scripts/archivar.py --wayback --primero-ataques --limite 100 > data/raw/wayback_parteN.log 2>&1` en segundo plano). Al 18-dic-2026: 430 de 442 notas con enlace real tienen copia; las 12 que faltan dieron error (9 × 520, 500, 429 y 404), sobre todo de Perú 21 y TV Perú. Los errores 520 de Internet Archive se reintentan solos en la siguiente parte.
+- [ ] Copias en Internet Archive (por partes de 100, ~50 min cada una: `python3 -I scripts/archivar.py --wayback --primero-ataques --limite 100 > data/raw/wayback_parteN.log 2>&1` en segundo plano). Al 18-dic-2026: 430 de 449 notas con enlace real tienen copia; faltan 12 que dieron error (9 × 520, 500, 429 y 404), sobre todo de Perú 21 y TV Perú, y las 7 nuevas del 18-dic. Los errores 520 de Internet Archive se reintentan solos en la siguiente parte.
 - [ ] Ver si se puede sacar el texto de La República (página armada con JavaScript); por ahora solo Wayback.
 - [ ] Opcional: trazados de OSM para las ~53 rutas que existen.
 - [x] Mapa: distritos coloreados, cambio entre años, tendencia de 3 meses y tabla por año (2026-12-05, D-15).
@@ -67,3 +67,6 @@
 - [x] SJM, 1 y 2-oct-2025, Vipusa: queda como un solo hecho, por decisión del autor (2026-12-18), aunque dos titulares del día 2 dicen "nueva balacera" y "por segunda vez".
 - [ ] Siguen sin distrito 7 hechos: los titulares no lo dicen y no tienen texto archivado que lo aclare.
 - [ ] Los lotes llevaban como máximo 5 titulares por hecho (los que guarda `ataques.csv`): un ataque mezclado en un hecho con más notas pudo pasar inadvertido.
+
+## Tras `make diario` del 18-dic-2026
+- [ ] **Duda para el autor:** SJM, 16-dic-2026: una nota de Exitosa habla del asesinato de un chofer de EMTRATASA (E.T. Tablada, "La 12"). Podría ser el chofer de la 12 de Noviembre asesinado el 15-dic, porque a esa empresa también le dicen "La 12" y ningún otro medio informa de un segundo asesinato. Por ahora cuenta aparte.

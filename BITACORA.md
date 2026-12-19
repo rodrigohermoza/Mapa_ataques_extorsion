@@ -259,4 +259,9 @@
 - El autor decidió dejar separados a El Rápido y JC Bus (SMP, 14 y 15-feb-2026). También decidió descartar al conductor de la av. Canta (Callao, 19-jul-2025): quedan **356 hechos** (341 en el mapa) y la cobertura en **92 %** (151/164). Vipusa en SJM (1 y 2-oct-2025) queda como un solo hecho. No quedan dudas de esta revisión.
 - **Wayback, parte 4:** 100 notas en 25 min: 53 ya tenían copia, 32 nuevas, 15 errores (12 × 520, 1 × 503, 1 × 429, 1 × 404) que se reintentan en la próxima parte. Van 358 de 442; quedan 84 (una parte).
 - **Wayback, parte 5:** las 84 que faltaban, en 26 min: 40 ya tenían copia, 32 nuevas, 12 errores (9 × 520, 1 × 500, 1 × 429, 1 × 404). Van **430 de 442**; las 12 sin copia son sobre todo de Perú 21 (5) y TV Perú (4).
-- **Para retomar:** `make diario` el fin de semana (las últimas notas son del 9-dic); después, una pasada corta de Wayback para las notas nuevas y las 12 con error; `make archivar-largo` cuando no se use la máquina; ataques por habitante (requiere aprobar la descarga del INEI).
+- **`make diario`** (6 al 18-dic): 292 notas nuevas (5 549). Una consulta falló por la red y se reintentó bien. El archivado se cortó por un 429 de Google tras 7 notas.
+  - De 18 hechos nuevos quedan **13** tras revisarlos: 4 cortes, 7 grupos de uniones o datos fijados y 2 ataques a locales (patio de La 60 en Ate y paradero informal en Comas).
+  - Casos enredados: el chofer de Nuevo Perú (16-dic, Pachacámac) salía tres veces, también como de Los Chinos; la 12 de Noviembre (15-dic) estaba mezclada con San Judas Tadeo (14-dic); y el colectivero de Acho (18-dic), con el bus de EITSA.
+  - Resultado: **369 hechos** (354 en el mapa: 58 con lugar, 289 por distrito, 7 sin ubicar); la cobertura no cambia (92 %, porque el Ministerio Público llega a may-2026).
+  - 5 consultas nuevas a Nominatim. Queda 1 duda en `docs/07-pendientes.md` (EMTRATASA). Sin agentes en esta parte.
+- **Para retomar:** `make diario` el próximo fin de semana; una pasada corta de Wayback para las 7 notas nuevas y las 12 con error; `make archivar-largo` cuando no se use la máquina; ataques por habitante (requiere aprobar la descarga del INEI).
