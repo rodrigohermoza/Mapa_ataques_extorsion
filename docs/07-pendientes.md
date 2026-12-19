@@ -69,4 +69,4 @@
 - [ ] Los lotes llevaban como máximo 5 titulares por hecho (los que guarda `ataques.csv`): un ataque mezclado en un hecho con más notas pudo pasar inadvertido.
 
 ## Tras `make diario` del 18-dic-2026
-- [ ] **Duda para el autor:** SJM, 16-dic-2026: una nota de Exitosa habla del asesinato de un chofer de EMTRATASA (E.T. Tablada, "La 12"). Podría ser el chofer de la 12 de Noviembre asesinado el 15-dic, porque a esa empresa también le dicen "La 12" y ningún otro medio informa de un segundo asesinato. Por ahora cuenta aparte.
+- [x] SJM, 16-dic-2026: la nota de Exitosa sobre un chofer de EMTRATASA (E.T. Tablada, "La 12") se une al asesinato del chofer de la 12 de Noviembre (15-dic), por decisión del autor (2026-12-18): a las dos empresas les dicen "La 12" y ningún otro medio informa de un segundo asesinato. Si aparece uno, se separan.

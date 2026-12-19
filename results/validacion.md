@@ -1,6 +1,6 @@
 # Validación contra el Ministerio Público
 
-Hechos en la base: **369** (todas las fechas).
+Hechos en la base: **368** (todas las fechas).
 
 ## Por periodo (comparable: ago-2024 a may-2026)
 
@@ -30,10 +30,10 @@ Ataques a locales, terminales, patios, paraderos o su vigilancia (columna `blanc
 
 ## Calidad de la extracción
 
-- Con empresa/línea: 238 de 369 (64%)
-- Con distrito: 362 de 369
-- Con muerte mencionada: 133
-- Con código de ruta ATU: 192 de 238 con empresa (81%)
+- Con empresa/línea: 237 de 368 (64%)
+- Con distrito: 361 de 368
+- Con muerte mencionada: 132
+- Con código de ruta ATU: 191 de 237 con empresa (81%)
 
 ## Empresas / líneas con más ataques (todas las fechas)
 

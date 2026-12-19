@@ -27,10 +27,10 @@ Rutas cuya longitud no cuadra (km): en todas, la ficha técnica coincide con el 
 
 ## Cruce con ataques
 
-- Ataques: 369; con código de ruta: 188; con al menos una ruta con trazado: 188.
-- Peso repartido entre rutas: 188.0 (debe ser igual a 188).
+- Ataques: 368; con código de ruta: 187; con al menos una ruta con trazado: 187.
+- Peso repartido entre rutas: 187.0 (debe ser igual a 187).
 - Rutas retiradas que aparecen en ataques (sin trazado actual): ninguna.
-- Rutas con algún ataque: 125 de 494.
+- Rutas con algún ataque: 124 de 494.
 
 ### 15 rutas con más ataques (ponderados)
 
