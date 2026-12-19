@@ -264,4 +264,5 @@
   - Casos enredados: el chofer de Nuevo Perú (16-dic, Pachacámac) salía tres veces, también como de Los Chinos; la 12 de Noviembre (15-dic) estaba mezclada con San Judas Tadeo (14-dic); y el colectivero de Acho (18-dic), con el bus de EITSA.
   - Resultado: **368 hechos** (353 en el mapa: 58 con lugar, 288 por distrito, 7 sin ubicar); la cobertura no cambia (92 %, porque el Ministerio Público llega a may-2026).
   - 5 consultas nuevas a Nominatim. El autor decidió unir la nota de EMTRATASA (16-dic) con el asesinato de la 12 de Noviembre (15-dic). No quedan dudas. Sin agentes en esta parte.
-- **Para retomar:** `make diario` el próximo fin de semana; una pasada corta de Wayback para las 7 notas nuevas y las 12 con error; `make archivar-largo` cuando no se use la máquina; ataques por habitante (requiere aprobar la descarga del INEI).
+- **Wayback, pasada corta:** 19 notas en 8 min: 5 ya tenían copia, 8 nuevas, 6 errores (5 × 520, 1 × 500). Van **443 de 449**; faltan 4 de TV Perú, 1 de Radio Nacional y 1 de Willax.
+- **Para retomar:** `make diario` el próximo fin de semana; `make archivar-largo` cuando no se use la máquina; ataques por habitante (requiere aprobar la descarga del INEI).
