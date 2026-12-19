@@ -249,3 +249,12 @@
 - **Wayback, parte 3:** 100 notas en 97 min (Internet Archive respondió más lento): 40 ya tenían copia, 46 nuevas, 14 errores (9 × 520, 4 sin respuesta, 1 × 302) que se reintentan en la próxima parte. Van 273 de 442; quedan 169 (unas 2 partes).
 - Sin agentes en esta sesión.
 - **Para retomar:** Wayback partes 4 y 5 (quedan 169 notas, mismo comando, en segundo plano); `make diario` el fin de semana (no a la vez que Wayback); `make archivar-largo` cuando no se use la máquina.
+
+## 2026-12-18 · Sesión 12: revisión de los 365 hechos con agentes (D-24)
+- El autor pidió delegar en DeepSeek gratis (OpenCode). El límite gratuito ya estaba alcanzado (429 en el primer lote), así que autorizó usar agentes Haiku.
+- Tres agentes Haiku revisaron los titulares de los 365 hechos en 9 lotes (54 propuestas). Se verificó cada una y se aplicaron solo las que respaldan las notas: 10 descartes, 12 cortes, uniones de duplicados y datos completados en `data/manual/`.
+- Resultado: **357 hechos** (342 urbanos en el mapa: 59 con lugar, 276 por distrito, 7 sin ubicar); cobertura sin mototaxis ni taxis **93 %** (152/164); 80 % de los hechos con empresa tienen código de ruta.
+- `make procesar` hizo 3 consultas nuevas a Nominatim. Nada instalado ni descargado.
+- Mapa: "va hasta el N" usaba el día en que se generaba el mapa (18-dic) y no el de la última nota (9-dic). Ahora usa la última nota (`meta.hasta` en `mapa.py`). Revisado en el navegador, sin errores en la consola.
+- Quedan 3 dudas para el autor en `docs/07-pendientes.md`.
+- **Wayback, parte 4:** en curso al cerrar esta entrada.

@@ -15,3 +15,7 @@ Registro por agente: función, qué hizo, tokens y tiempo.
 | 2026-12-08 | Sonnet (general) | Auditar hechos ago-2024 a jun-2025 | Tras el histórico nuevo: propuso 7 uniones, 10 descartes y correcciones de fecha y muerte (aplicadas las verificadas) | 73 809 | 57 s |
 | 2026-12-08 | Sonnet (general) | Auditar hechos jul-2025 a mar-2026 | Propuso 16 uniones y 18 descartes, y señaló hechos que mezclan dos ataques | 122 046 | 6 min 6 s |
 | 2026-12-08 | Sonnet (general) | Auditar hechos abr-2026 a dic-2026 | Propuso 21 uniones y 17 descartes, y correcciones de muerte y distrito | 97 490 | 4 min 57 s |
+| 2026-12-18 | DeepSeek V4.1 Flash (gratis, OpenCode) | Revisar hechos por lotes | No llegó a trabajar: límite gratuito alcanzado (429) en el primer lote | 0 | 2 s |
+| 2026-12-18 | Haiku (Explore) | Revisar hechos, lotes 1 a 3 | Leyó los titulares de 129 hechos (ago-2024 a oct-2025) y propuso 20 correcciones | 98 287 | 1 min 32 s |
+| 2026-12-18 | Haiku (Explore) | Revisar hechos, lotes 4 a 6 | Ídem, 129 hechos (oct-2025 a jun-2026): 18 propuestas | 116 222 | 2 min |
+| 2026-12-18 | Haiku (Explore) | Revisar hechos, lotes 7 a 9 | Ídem, 119 hechos (jun a dic-2026): 16 propuestas | 127 098 | 2 min 22 s |

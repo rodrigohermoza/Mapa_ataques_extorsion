@@ -178,6 +178,7 @@
 "nombre": "Avenida Óscar Raimundo Benavides, Lima, Lima Metropolitana, Lima, 15081, Perú"
 }
 ],
+"Avenida Benavides, Cercado de Lima, Lima, Perú": [],
 "Avenida Bocanegra del Callao, Callao, Lima, Perú": [
 {
 "lat": -12.0183601,
@@ -343,6 +344,13 @@
 "lat": -12.0634761,
 "lon": -76.9998422,
 "nombre": "Avenida Circunvalación, San Pablo, San Luis, Lima, Lima Metropolitana, Lima, 15019, Perú"
+}
+],
+"Avenida Colonial, Bellavista, Lima, Perú": [
+{
+"lat": -12.0517128,
+"lon": -77.0873252,
+"nombre": "Avenida Óscar Raimundo Benavides, Lima, Lima Metropolitana, Lima, 15081, Perú"
 }
 ],
 "Avenida Colonial, Callao, Lima, Perú": [
@@ -1453,6 +1461,18 @@
 }
 ],
 "Plaza 2 de Mayo, Callao, Lima, Perú": [],
+"Plaza 2 de Mayo, Cercado de Lima, Lima, Perú": [
+{
+"lat": -12.0461825,
+"lon": -77.0423914,
+"nombre": "Plaza 2 de Mayo, Urbanización Cercado de Lima, Lima, Lima Metropolitana, Lima, 15082, Perú"
+},
+{
+"lat": -12.0469042,
+"lon": -77.042542,
+"nombre": "Plaza 2 de Mayo, Avenida Alfonso Ugarte, Urbanización Cercado de Lima, Lima, Lima Metropolitana, Lima, 15082, Perú"
+}
+],
 "Plaza Dos de Mayo, Callao, Lima, Perú": [],
 "Plaza Dos de Mayo, Cercado de Lima, Lima, Perú": [
 {

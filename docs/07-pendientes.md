@@ -44,7 +44,7 @@
 - [x] El Agustino, 12-mar-2026 (2026-12-09): queda en **Los Chinos** (rutas 1185 y 1239), con la nueva columna `queda_empresa` de `hechos_unidos.csv`. La República y ATV dicen "Los Chinos" en su titular; "Simón Bolívar" sale solo en un resumen de Exitosa de tres buses quemados.
 - [x] Callao, óvalo La Perla (11-ago-2026) (2026-12-09): "Sicario asesina a chofer de colectivo en el Callao" (América TV, 12-ago) se parte como hecho aparte con muerte (D-21). La combi del óvalo es otro vehículo y su chofer quedó herido. Es una sola nota: si otra fuente dice que fue la misma combi, se vuelve a unir.
 - [x] Dudosos de transporte público (2026-12-08, D-21): Barrios Altos 7-nov (camioneta particular), SJL 25-abr y San Miguel 30-abr (sin indicio de transporte público) descartados.
-- [x] Ataques contra locales, patios, paraderos o su vigilancia: marcados con la columna `blanco` y un filtro en el mapa (2026-12-08, D-22; 13 casos en `data/manual/hechos_blanco.csv`). Los casos nuevos se marcan a mano.
+- [x] Ataques contra locales, patios, paraderos o su vigilancia: marcados con la columna `blanco` y un filtro en el mapa (2026-12-08, D-22; 13 casos en `data/manual/hechos_blanco.csv`; 15 desde D-24). Los casos nuevos se marcan a mano.
 - [ ] La fecha del hecho es la de la primera nota (publicación), no la del crimen. Se corrige a mano con `hechos_unidos.csv` (grupo de una fila).
 - [x] `recolectar.py` usaba fechas UTC (2026-12-09): desde ahora guarda la fecha de Lima (UTC−5). Las 4 944 notas anteriores conservan la fecha UTC porque el RSS no se guardó con la hora; la tolerancia de ±1 día de `data/manual/` lo cubre.
 - [x] Enlaces de Facebook sin el texto del post en la URL (2026-12-08): `mapa.py` deja solo el número del post, que abre igual.
@@ -59,3 +59,11 @@
 - [x] Rímac, 30-may / 1-jun-2026: el autor decidió separarlos (2026-12-09): el ataque al colectivo (30-may, sin muerte) y el asesinato del colectivero (1-jun) son dos hechos.
 - [x] Callao, 7-jul-2025: "Sicarios asesinan a chofer, a niña de dos años…": el autor decidió dejarlo en la base (2026-12-09).
 - [x] Callao, 12-ago-2026: "Sicario asesina a chofer de colectivo" (América TV) queda aparte con muerte, por decisión del autor (2026-12-09); el colectivo de la av. La Marina es la combi del óvalo La Perla.
+
+## Tras la revisión con agentes Haiku (2026-12-18, D-24)
+- [x] Los 365 hechos revisados por lotes y corregidos a mano (2026-12-18): quedan 357.
+- [ ] **Duda para el autor:** SMP, 14 y 15-feb-2026: el chofer de El Rápido y el de JC Bus están como dos asesinatos. Las notas hablan de un solo chofer muerto en SMP y podrían ser el mismo, pero ninguna lo confirma.
+- [ ] **Duda para el autor:** Callao, 19-jul-2025, "asesinan a joven conductor en la av. Canta": la nota no dice bus, combi, colectivo ni empresa. Con el criterio de D-21 se descartaría.
+- [ ] **Duda para el autor:** SJM, 1 y 2-oct-2025, Vipusa: hoy es un hecho, pero dos titulares del día 2 dicen "nueva balacera" y "por segunda vez".
+- [ ] Siguen sin distrito 7 hechos: los titulares no lo dicen y no tienen texto archivado que lo aclare.
+- [ ] Los lotes llevaban como máximo 5 titulares por hecho (los que guarda `ataques.csv`): un ataque mezclado en un hecho con más notas pudo pasar inadvertido.

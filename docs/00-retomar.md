@@ -1,29 +1,29 @@
 # Retomar
 
-**Última actualización:** 2026-12-09 (sesión 11: filtro ampliado a colectiveros, descartes que borraban ataques corregidos y 2 consultas nuevas, D-23 y P-16; pendientes chicos; sesión 10: hechos partidos a mano D-21, ataques a locales marcados D-22, dudosos descartados y detalles del mapa; antes, sesión 9: D-19, D-20, P-15). Leer primero `../CLAUDE.md`.
+**Última actualización:** 2026-12-18 (sesión 12: revisión de los 365 hechos con agentes Haiku, D-24; sesión 11: filtro ampliado a colectiveros, descartes que borraban ataques corregidos y 2 consultas nuevas, D-23 y P-16; pendientes chicos; sesión 10: hechos partidos a mano D-21, ataques a locales marcados D-22, dudosos descartados y detalles del mapa; antes, sesión 9: D-19, D-20, P-15). Leer primero `../CLAUDE.md`.
 
 ## En una frase
-Base automática de ataques al transporte de Lima y Callao armada desde Google Noticias (365 hechos al 9-dic-2026; 94% de cobertura frente al Ministerio Público sin mototaxis ni taxis), con código de ruta ATU para el 79% de los ataques que mencionan empresa. **Los trazados oficiales de la ATU (445 rutas) ya están en GeoJSON y cruzados con los ataques** (`results/rutas_atu.md`). **Mapa publicado** (https://rodrigohermoza.github.io/Mapa_ataques_extorsion/): 351 ataques urbanos ubicados (59 con lugar aproximado, 276 por distrito; D-12), con rutas candidatas acotadas al distrito y rutas propuestas para los ataques sin código (D-13). Rutas coloreadas por ataques del periodo, distritos coloreados por ataques o por el cambio entre años, tendencia de 3 meses y tabla por año (D-15), con filtro por mes/año y ▶ avance. Los interprovinciales quedan fuera (D-14). Sin datos personales del autor en lo público (D-11).
+Base automática de ataques al transporte de Lima y Callao armada desde Google Noticias (357 hechos, con notas hasta el 9-dic-2026; 93% de cobertura frente al Ministerio Público sin mototaxis ni taxis), con código de ruta ATU para el 80% de los ataques que mencionan empresa. **Los trazados oficiales de la ATU (445 rutas) ya están en GeoJSON y cruzados con los ataques** (`results/rutas_atu.md`). **Mapa publicado** (https://rodrigohermoza.github.io/Mapa_ataques_extorsion/): 342 ataques urbanos, 335 ubicados (59 con lugar aproximado, 276 por distrito; D-12), con rutas candidatas acotadas al distrito y rutas propuestas para los ataques sin código (D-13). Rutas coloreadas por ataques del periodo, distritos coloreados por ataques o por el cambio entre años, tendencia de 3 meses y tabla por año (D-15), con filtro por mes/año y ▶ avance. Los interprovinciales quedan fuera (D-14). Sin datos personales del autor en lo público (D-11).
 
 ## Estado
 **Repositorio:** https://github.com/rodrigohermoza/Mapa_ataques_extorsion (público, rama `main`). Commits con seudónimo (Mapa-crimen). Los titulares de noticias, aunque nombren a víctimas, se quedan públicos (D-08).
 
 **Ataques** (`data/processed/ataques.csv`)
-- Fuente: Google Noticias RSS (`params.json`, 10 consultas cortas: víctima, colectivero, unidad, empresa, Lima Este y Noroeste; D-20, D-23), ago-2024 → hoy. 5 257 notas → 365 hechos (14 interprovinciales, D-14). Duplicados, seguimientos, hechos mezclados y errores corregidos a mano (`data/manual/`, D-18, D-19 y D-21). Sin IA en la tubería.
-- Cobertura frente al Ministerio Público (ataques con víctimas, ago-2024 a may-2026): 154/214 = 72%; **sin mototaxis ni taxis: 154/164 = 94%** (R-01, D-04). Lima Noroeste fiscal 8/18 (era 4/18). Desde D-23 cuentan los colectiveros: el Ministerio Público incluye 36 ataques a colectivos (minivan y auto).
-- 96% con distrito y 63% con empresa; 13 ataques a locales, patios o paraderos marcados en la columna `blanco` (D-22) (10 de ellos, desde el texto archivado: D-17). Columnas `codigos_ruta` y `cruce_ruta` (exacto / familia / oficial / aproximado).
+- Fuente: Google Noticias RSS (`params.json`, 10 consultas cortas: víctima, colectivero, unidad, empresa, Lima Este y Noroeste; D-20, D-23), ago-2024 → hoy. 5 257 notas → 357 hechos (14 interprovinciales, D-14). Duplicados, seguimientos, hechos mezclados y errores corregidos a mano (`data/manual/`, D-18, D-19, D-21 y D-24). Sin IA en la tubería.
+- Cobertura frente al Ministerio Público (ataques con víctimas, ago-2024 a may-2026): 152/214 = 71%; **sin mototaxis ni taxis: 152/164 = 93%** (R-01, D-04). Lima Noroeste fiscal 8/18 (era 4/18). Desde D-23 cuentan los colectiveros: el Ministerio Público incluye 36 ataques a colectivos (minivan y auto).
+- 98% con distrito y 64% con empresa; 15 ataques a locales, patios o paraderos marcados en la columna `blanco` (D-22) (10 de ellos, desde el texto archivado: D-17). Columnas `codigos_ruta` y `cruce_ruta` (exacto / familia / oficial / aproximado).
 - Actualización: **El autor corre `make diario` a mano los fines de semana** (D-06). Retoma desde la última nota bajada.
 
 **Rutas**
 - `data/processed/rutas_atu.csv`: **tabla oficial de 462 rutas** (Plan Regulador 2024, sección 14): código antiguo, código nuevo (1001–1462) y empresa, más los sobrenombres del blog infotransportenlima (386 de 462).
 - `data/processed/lineas.csv`: directorio del blog (410 rutas con sobrenombre y empresa).
-- **171 de 223 ataques con empresa (77%) tienen código de ruta.** Sin cruce: Z Buss, El Mandarino, Etcimosa, Acorsa, Midivisa.
+- **184 de 229 ataques con empresa (80%) tienen código de ruta.** Sin cruce: Z Buss, El Mandarino, Etcimosa, Acorsa, Midivisa.
 - **Trazados oficiales de la ATU** (respuesta SAIP del 24-nov, exp. [n.° reservado]; crudos en `data/raw/atu/`):
   - `rutas_trazados.geojson`: 890 líneas (445 rutas × ida/vuelta) en lat/lon, simplificadas a ~5 m (2.5 MB).
   - `rutas_oficiales.csv`: 445 rutas con RUC, operador, tipo, flota, km, distritos y resolución. `fichas_atu.csv`: vías de cada itinerario (444; la ficha 1030 vino mal, P-09).
   - `ataques_por_ruta.csv`: catálogo de 494 rutas (413 vigentes, 32 nuevas, 49 retiradas) con ataques ponderados / posibles / seguros (D-10). `ataques_por_empresa.csv`: 92 empresas con ataques.
-  - 117 rutas con algún ataque. Más atacadas (ponderado): 1388 San Pedro de Pamplona (6), 1180 Nueva América (5), 1185 Los Chinos (5). Empresas: Santa Catalina (9) y Translima (8).
-  - 3 rutas atacadas ya no están autorizadas (1047, 1196, 1335): sin trazado actual.
+  - 116 rutas con algún ataque. Más atacadas (ponderado): 1388 San Pedro de Pamplona (6), 1185 Los Chinos (5.5), 1180 Nueva América (5). Empresas: Santa Catalina (10) y Translima (10).
+  - Ninguna ruta retirada queda con ataques: todas las atacadas tienen trazado.
 
 **Entorno**
 - Python estándar para todo, salvo `rutas_atu.py` y `fichas_atu.py` (pypdf 7.0.0 en `~/.venvs/Mapa-crimen`; `.venv` es un enlace).
@@ -36,7 +36,8 @@ Base automática de ataques al transporte de Lima y Callao armada desde Google N
 2. Copias en Internet Archive: 273 de 442 hechas; quedan unas 2 partes de 100 (`python3 -I scripts/archivar.py --wayback --primero-ataques --limite 100 > data/raw/wayback_parteN.log 2>&1` en segundo plano; 50 a 100 min cada una según responda Internet Archive; los errores se reintentan solos; no correr `make diario` mientras tanto). Al terminar cada parte: anotar el conteo en `BITACORA.md`, actualizar este número y `docs/07-pendientes.md`, y commit de `data/raw/archivo.jsonl`.
 3. Mapa: hecho (D-15). Idea pendiente: ataques por habitante, que necesitaría la población por distrito del INEI (descarga a aprobar).
 4. Lima Este y Noroeste: hecho (D-20). Hechos mezclados: partidos a mano (D-21).
-5. Ataques a locales: marcados (D-22). Al revisar `make diario`, si sale uno nuevo contra un local, patio o paradero, agregarlo a `data/manual/hechos_blanco.csv`. Lo demás está en `docs/07-pendientes.md`.
+5. Dudas para el autor de la revisión D-24: ver `docs/07-pendientes.md`.
+6. Ataques a locales: marcados (D-22). Al revisar `make diario`, si sale uno nuevo contra un local, patio o paradero, agregarlo a `data/manual/hechos_blanco.csv`. Lo demás está en `docs/07-pendientes.md`.
 
 ## Límites conocidos
 - El RSS de Google no es oficial; puede cambiar.

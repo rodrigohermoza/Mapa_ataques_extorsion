@@ -289,3 +289,15 @@ Siete agentes Sonnet de solo lectura revisaron el código, las rutas, las ubicac
 - **Correcciones a mano tras el cambio:** 4 descartes que borraban ataques (P-16); 9 cortes (molotov de Vipusa en Santa Anita, colectiveros de SJL del 29-may y 24-jun-2025, Etusa 30-may-2025, taxi colectivo del Callao 16-jul-2026, av. Colonial 20-jul, av. Faucett 13-ago, La Perla 15-ago, San Miguel 30-nov-2026); 7 uniones; 3 descartes (Santa Rosa de El Oro en Ecuador, un taxista y un secuestro por falsos colectiveros).
 - **Dudas resueltas por el autor:** Carabayllo 23-oct-2024 cuenta con víctimas (herido); el Rímac 30-may / 1-jun-2026 son dos hechos; el Callao 7-jul-2025 y el colectivo del Callao 12-ago-2026 se quedan como están.
 - **Resultado:** 342 → **365 hechos** (351 en el mapa). Cobertura sin mototaxis ni taxis: 84 % → **94 %** (154/164). Lima Noroeste fiscal 4 → 8 de 18; Lima Este 29 → 33 de 43; Lima Centro 13 → 18 de 21.
+
+## D-24 — Revisión de todos los hechos con agentes y correcciones a mano
+**Fecha:** 2026-12-18 · **Estado:** aplicado (el autor pidió seguir con los pendientes y usar agentes)
+
+- Tres agentes Haiku leyeron los titulares de los 365 hechos en 9 lotes y propusieron errores. Cada propuesta se comprobó contra los titulares, los textos archivados y las notas vecinas antes de tocar `data/manual/`; varias se rechazaron (por ejemplo, "Injertos del Rímac" es una banda, no una empresa). La tubería sigue sin IA.
+- **Fuera de Lima y Callao, descartados:** Ecuador (Cooperativa Zaracay, 8-jul-2025), Ciudad de México (Sara Bustani, 16-abr-2026), Guatemala ("bulevar Los Olivos, zona 18", 22-oct-2026) y Jicamarca, en Huarochirí (Cinco Estrellas, 18-ene-2026; El Mandarino, 17-nov-2026, que además estaba dos veces). El filtro ya quita Jicamarca, pero esos titulares no la nombraban.
+- **No eran ataques al transporte urbano, separados y descartados:** la balacera policial del jirón Chota (26-mar-2026), la agresión de huelguistas del 26-sep-2024, el bus interprovincial de Huaycán (15-ene-2025) y el auto particular de la av. Naciones Unidas (25-oct-2026).
+- **Ataques que estaban escondidos dentro de otro hecho:** Etusa (26-sep-2024, local), Santa Catalina con dinamita (8-jul-2025), el colectivero de la av. Colonial (29-oct-2026) y el chofer de combi asesinado en Comas (15-nov-2026).
+- **Duplicados unidos:** combi Lima–Callao (9-ago-2026), Los Azulitos (17-feb y 24-feb-2026), Translima (13-ago-2025), El Rápido / "La F" (28-oct-2026) y Urbanitos / Los Pitufitos (14-oct-2026).
+- **Notas pasadas a su hecho:** Línea 23 de Santa Catalina (24-sep-2025), Línea 41 (7-ene-2026), Pesqueros (10-feb-2026) y Nueva América (4-jun-2026).
+- **Empresa o distrito completados** en 10 hechos, y el explosivo del paradero de Carabayllo (14-ene-2026) marcado como local.
+- **Resultado:** 365 → **357 hechos** (342 urbanos en el mapa). Cobertura sin mototaxis ni taxis: 94 % → **93 %** (152/164): baja porque algunos casos contaban de más.

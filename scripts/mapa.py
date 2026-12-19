@@ -98,7 +98,10 @@ def main():
             nombres.setdefault(a["k"], a["d"])
     for f in distritos["features"]:
         f["properties"]["distrito"] = nombres.get(f["properties"]["clave"], f["properties"]["distrito"])
-    meta = dict(generado=datetime.date.today().isoformat())
+    # "va hasta el N" y los meses completos dependen de la última nota bajada, no del día en que se genera
+    with (RAIZ / "data" / "raw" / "noticias.jsonl").open(encoding="utf-8") as f:
+        hasta = max(json.loads(l)["fecha"] for l in f)
+    meta = dict(generado=datetime.date.today().isoformat(), hasta=hasta)
     datos = json.dumps({"rutas": rutas, "ataques": ataques, "distritos": distritos, "meta": meta},
                        ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     SALIDA.write_text(PLANTILLA.replace("__DATOS__", datos), encoding="utf-8")
@@ -301,7 +304,7 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19,
 const rend = L.canvas({ padding: .3 });
 // ---------- años completos para comparar ----------
 const ultimo = meses.length - 1;
-const ultCompleto = meses[ultimo] === D.meta.generado.slice(0, 7) ? ultimo - 1 : ultimo;  // el mes en curso no cuenta
+const ultCompleto = meses[ultimo] === D.meta.hasta.slice(0, 7) ? ultimo - 1 : ultimo;  // el mes en curso no cuenta
 const anioB = +meses[ultCompleto].slice(0, 4), anioA = anioB - 1, mesTope = +meses[ultCompleto].slice(5, 7);
 const rangoMeses = mesTope === 1 ? MESES[0] : `${MESES[0]}–${MESES[mesTope - 1]}`;
 const enComparacion = (a, y) => +a.f.slice(0, 4) === y && +a.f.slice(5, 7) <= mesTope;
@@ -444,7 +447,7 @@ function histograma() {
   let s = "";
   cuentaMes.forEach((n, i) => {
     const h = n ? Math.max(2, (base - 12) * n / max) : 0, sel = i >= desde && i <= hasta;
-    s += `<rect x="${(i * bw + gap / 2).toFixed(1)}" y="${(base - h).toFixed(1)}" width="${(bw - gap).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5" fill="${sel ? css("--barra-sel") : css("--barra")}"${i > ultCompleto ? ` fill-opacity=".45" stroke="${css("--text-3")}" stroke-dasharray="2 2"` : ""}><title>${nomMes(i)}: ${n} ataques${i > ultCompleto ? ` (mes en curso, hasta el ${+D.meta.generado.slice(8, 10)})` : ""}</title></rect>`;
+    s += `<rect x="${(i * bw + gap / 2).toFixed(1)}" y="${(base - h).toFixed(1)}" width="${(bw - gap).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5" fill="${sel ? css("--barra-sel") : css("--barra")}"${i > ultCompleto ? ` fill-opacity=".45" stroke="${css("--text-3")}" stroke-dasharray="2 2"` : ""}><title>${nomMes(i)}: ${n} ataques${i > ultCompleto ? ` (mes en curso, hasta el ${+D.meta.hasta.slice(8, 10)})` : ""}</title></rect>`;
   });
   s += `<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="${css("--border")}"/>`;
   const pm = [];  // promedio móvil de 3 meses (solo meses completos)
@@ -462,7 +465,7 @@ function actualizar() {
   const n = enPeriodo.length, lug = enPeriodo.filter(a => a.p === "lugar").length,
         dis = enPeriodo.filter(a => a.p === "distrito").length, mu = enPeriodo.filter(a => a.m).length;
   document.getElementById("periodo-txt").textContent = (desde === hasta ? nomMes(desde) : `${nomMes(desde)} – ${nomMes(hasta)}`) +
-    (hasta > ultCompleto ? ` (${nomMes(hasta)} va hasta el ${+D.meta.generado.slice(8, 10)})` : "");
+    (hasta > ultCompleto ? ` (${nomMes(hasta)} va hasta el ${+D.meta.hasta.slice(8, 10)})` : "");
   document.getElementById("resumen").innerHTML =
     `<b>${n}</b> ataques registrados en noticias en el periodo, <b>${mu}</b> con muertes: ` +
     `${lug} con lugar aproximado, ${dis} solo con distrito y ${n - lug - dis} sin ubicación. Toca un punto, un distrito o una ruta.`;
@@ -590,8 +593,8 @@ document.getElementById("pie").textContent = `Generado el ${D.meta.generado} con
   document.getElementById("t-anios").innerHTML = anios.map(y => {
     const l = A.filter(a => +a.f.slice(0, 4) === y), nm = meses.filter((m, i) => +m.slice(0, 4) === y && i <= ultCompleto).length;
     const ms = meses.filter(m => +m.slice(0, 4) === y), ini = MESES[+ms[0].slice(5, 7) - 1];
-    const fin = ms[ms.length - 1] === D.meta.generado.slice(0, 7)
-      ? `${+D.meta.generado.slice(8, 10)} ${MESES[+D.meta.generado.slice(5, 7) - 1]}` : MESES[+ms[ms.length - 1].slice(5, 7) - 1];
+    const fin = ms[ms.length - 1] === D.meta.hasta.slice(0, 7)
+      ? `${+D.meta.hasta.slice(8, 10)} ${MESES[+D.meta.hasta.slice(5, 7) - 1]}` : MESES[+ms[ms.length - 1].slice(5, 7) - 1];
     const parcial = ms.length < 12 || fin.includes(" ") ? ` <span class="nota">(${ini}–${fin})</span>` : "";
     return `<tr class="${y === anioB ? "anio-actual" : ""}"><td>${y}${parcial}</td><td class="n">${l.length}</td>` +
       `<td class="n">${l.filter(a => a.m).length}</td><td class="n">${nm ? (l.filter(a => a.mi <= ultCompleto).length / nm).toFixed(1) : "–"}</td></tr>`;

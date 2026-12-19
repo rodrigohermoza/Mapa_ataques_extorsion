@@ -2,20 +2,20 @@
 
 Generado por `scripts/proponer_rutas.py`. **No entran al conteo por ruta (D-10)**: son pistas para revisar a mano. Pistas: punto ubicado (rutas a ≤300 m), vías nombradas en la nota que están en la ficha técnica de la ruta, y nombre de la empresa en la razón social oficial; siempre dentro del distrito del ataque.
 
-- Ataques sin código: **175**
-- Con propuesta: alta (≤2 rutas) **3**, media (3–5) **9**, baja (6–10) **10**
-- Con pistas pero más de 10 rutas posibles: 21
-- Sin ninguna pista (solo distrito o nada): 129
+- Ataques sin código: **162**
+- Con propuesta: alta (≤2 rutas) **2**, media (3–5) **10**, baja (6–10) **9**
+- Con pistas pero más de 10 rutas posibles: 19
+- Sin ninguna pista (solo distrito o nada): 119
 - Propuestas descartadas tras leer las notas: 3 (y las confirmadas pasan a `codigos_ruta`; ver `data/manual/rutas_revisadas.csv`, D-16)
 
 | Fecha | Distrito | Empresa (prensa) | Confianza | Rutas | Pistas |
 |---|---|---|---|---|---|
 | 2025-02-26 | Cercado de Lima |  | alta | 1263 1463 | vía Avenida Arequipa |
-| 2026-03-23 | Cercado de Lima | ruta b | alta | 1007 | punto (Jirón Chota); vía Jirón Chota |
 | 2026-07-22 | Callao |  | alta | 1134 | punto (Avenida Argentina); vía Avenida Argentina; vía Avenida Santa Rosa |
 | 2025-12-05 | San Borja |  | media | 1241 | vía Avenida Javier Prado (las demás pistas no coinciden) |
 | 2026-06-16 | Ventanilla | midivisa | media | 1131 1171 1454 | punto (Avenida Pachacútec); vía Avenida Pachacútec |
 | 2026-07-20 | Cercado de Lima |  | media | 1120 | vía Avenida Colonial (las demás pistas no coinciden) |
+| 2026-08-09 | Cercado de Lima |  | media | 1120 | vía Avenida Colonial (las demás pistas no coinciden) |
 | 2026-08-11 | Callao |  | media | 1143 1460 | vía Óvalo de La Perla (las demás pistas no coinciden) |
 | 2026-08-13 | Callao |  | media | 1438 1448 1482 | vía Avenida Faucett |
 | 2026-08-14 | La Perla | etmosa | media | 1448 | vía Avenida Faucett (las demás pistas no coinciden) |
@@ -29,6 +29,5 @@ Generado por `scripts/proponer_rutas.py`. **No entran al conteo por ruta (D-10)*
 | 2026-03-03 | Callao | acorsa | baja | 1227 1433 1440 1448 1455 1457 1460 | punto (Avenida Néstor Gambetta); vía Avenida Néstor Gambetta |
 | 2026-05-02 | Cercado de Lima |  | baja | 1132 1135 1136 1256 1263 1282 | vía Avenida Enrique Meiggs |
 | 2026-05-19 | Comas |  | baja | 1004 1014 1139 1176 1425 1432 1436 1444 | punto (Avenida Revolución); vía Avenida Revolución |
-| 2026-08-09 | Callao |  | baja | 1148 1149 1152 1156 1258 1284 | vía Plaza Dos de Mayo (las demás pistas no coinciden) |
 | 2026-08-19 | Cercado de Lima | planeta | baja | 1075 1112 1252 1280 1369 | vía Plaza Unión (las demás pistas no coinciden) |
 | 2026-10-14 | San Juan de Lurigancho | urbanitos | baja | 1040 1049 1207 1316 1473 1481 1493 | punto (Avenida Central) |
