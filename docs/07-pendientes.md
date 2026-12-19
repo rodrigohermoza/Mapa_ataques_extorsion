@@ -62,7 +62,7 @@
 
 ## Tras la revisión con agentes Haiku (2026-12-18, D-24)
 - [x] Los 365 hechos revisados por lotes y corregidos a mano (2026-12-18): quedan 357.
-- [ ] **Duda para el autor:** SMP, 14 y 15-feb-2026: el chofer de El Rápido y el de JC Bus están como dos asesinatos. Las notas hablan de un solo chofer muerto en SMP y podrían ser el mismo, pero ninguna lo confirma.
+- [x] SMP, 14 y 15-feb-2026: el chofer de El Rápido y el de JC Bus quedan como dos hechos, por decisión del autor (2026-12-18). Podrían ser el mismo, pero ninguna nota lo confirma.
 - [ ] **Duda para el autor:** Callao, 19-jul-2025, "asesinan a joven conductor en la av. Canta": la nota no dice bus, combi, colectivo ni empresa. Con el criterio de D-21 se descartaría.
 - [ ] **Duda para el autor:** SJM, 1 y 2-oct-2025, Vipusa: hoy es un hecho, pero dos titulares del día 2 dicen "nueva balacera" y "por segunda vez".
 - [ ] Siguen sin distrito 7 hechos: los titulares no lo dicen y no tienen texto archivado que lo aclare.
