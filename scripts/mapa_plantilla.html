@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ataques al transporte público en Lima y Callao</title>
+<meta name="description" content="Mapa de ataques a buses, combis y colectivos de Lima y Callao por distrito, ruta y empresa, desde agosto de 2024.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<style>
+:root {
+  color-scheme: light;
+  --surface: #fcfcfb; --panel: #ffffff; --border: #dddcd7; --hover: #f1f0ec;
+  --text-1: #0b0b0b; --text-2: #52514e; --text-3: #6b6a65;
+  --cero: #a5a49e; --tinta: #0b0b0b; --hueco: #ffffff; --enlace: #1c5cab; --foco: #2a78d6;
+  --s1: #86b6ef; --s2: #5598e7; --s3: #2a78d6; --s4: #1c5cab; --s5: #0d366b;
+  --o1: #fbe3d6; --o2: #f7bfa2; --o3: #f1956d; --o4: #eb6834; --o5: #b54a1e; --op-d: .7;
+  --barra: #cfcec8; --barra-sel: #eb6834;
+  --dv-2: #2a78d6; --dv-1: #9ec5f4; --dv0: #e1e0d9; --dv1: #f2a3a2; --dv2: #e34948;
+}
+@media (prefers-color-scheme: dark) { :root {
+  color-scheme: dark;
+  --surface: #1a1a19; --panel: #222221; --border: #3f3f3c; --hover: #2e2e2c;
+  --text-1: #f0efec; --text-2: #c3c2b7; --text-3: #a3a29a;
+  --cero: #5a5a56; --tinta: #ffffff; --hueco: #1a1a19; --enlace: #86b6ef; --foco: #6da7ec;
+  --s1: #184f95; --s2: #256abf; --s3: #3987e5; --s4: #6da7ec; --s5: #b7d3f6;
+  --o1: #3d2418; --o2: #6b351d; --o3: #a2461f; --o4: #d95926; --o5: #f29467; --op-d: .65;
+  --barra: #4a4a47; --barra-sel: #d95926;
+  --dv-2: #3987e5; --dv-1: #1c4f8c; --dv0: #383835; --dv1: #8f3434; --dv2: #e66767;
+}}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: var(--surface); color: var(--text-1);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+#app { display: flex; height: 100vh; height: 100dvh; }
+#panel { width: 380px; flex: none; overflow-y: auto; background: var(--panel);
+  border-right: 1px solid var(--border); padding: 20px 20px 32px; }
+#zona-mapa { flex: 1; position: relative; min-width: 0; min-height: 0; }
+#mapa { position: absolute; inset: 0; background: var(--surface); }
+h1 { font-size: 20px; line-height: 1.25; margin: 0 0 14px; text-wrap: balance; }
+h2 { font-size: 15px; line-height: 1.3; margin: 0 0 6px; }
+p { margin: 0 0 8px; }
+.nota { font-size: 13px; color: var(--text-3); }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+
+/* buscador */
+#caja-buscar { position: relative; margin-bottom: 16px; }
+#buscar { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface); font-size: 16px; }
+#buscar::placeholder { color: var(--text-3); }
+#sugerencias { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 8px 24px rgb(0 0 0 / .18);
+  max-height: 320px; overflow-y: auto; }
+#sugerencias li { padding: 8px 10px; border-radius: 6px; cursor: pointer; }
+#sugerencias li[aria-selected=true], #sugerencias li[role=option]:hover { background: var(--hover); }
+#sugerencias small { display: block; color: var(--text-3); font-size: 12.5px; }
+
+/* cifras y periodo */
+.cifras { display: flex; gap: 28px; margin: 0 0 14px; }
+.cifras div { display: flex; flex-direction: column; }
+.cifras b { font-size: 32px; line-height: 1.1; font-weight: 650; }
+.cifras span { color: var(--text-2); font-size: 14px; }
+.botones { display: flex; gap: 5px; flex-wrap: wrap; }
+.botones button { border: 1px solid var(--border); background: none; border-radius: 999px; padding: 5px 10px; font-size: 13.5px; }
+.botones button:hover { background: var(--hover); }
+.botones button[aria-pressed=true] { background: var(--text-1); border-color: var(--text-1); color: var(--panel); }
+#hist { display: block; width: 100%; height: 72px; margin-top: 10px; cursor: crosshair; touch-action: pan-y; }
+.desde-hasta { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 14px; color: var(--text-2); }
+.desde-hasta select { border: 1px solid var(--border); border-radius: 6px; background: var(--surface); padding: 5px 6px; color: var(--text-1);
+  flex: 1; min-width: 0; }
+#play { border: 1px solid var(--border); background: none; border-radius: 6px; width: 34px; height: 34px; flex: none; }
+#play:hover { background: var(--hover); }
+
+/* vistas */
+#vistas { display: flex; margin: 20px 0 14px; border-bottom: 1px solid var(--border); }
+#vistas button { flex: 1; border: 0; background: none; padding: 9px 2px; color: var(--text-2);
+  border-bottom: 2px solid transparent; margin-bottom: -1px; }
+#vistas button:hover { color: var(--text-1); }
+#vistas button[aria-selected=true] { color: var(--text-1); font-weight: 600; border-bottom-color: var(--text-1); }
+
+/* listas con barra */
+.lista { list-style: none; margin: 0; padding: 0; }
+.lista button { display: grid; grid-template-columns: 1fr auto; gap: 1px 12px; width: 100%; text-align: left; border: 0; background: none;
+  padding: 7px 8px; margin: 0 -8px; width: calc(100% + 16px); border-radius: 6px; }
+.lista button:hover { background: var(--hover); }
+.lista .nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lista .num { font-variant-numeric: tabular-nums; font-weight: 600; }
+.lista .sub { grid-column: 1 / -1; font-size: 13px; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lista .riel { grid-column: 1 / -1; height: 5px; margin-top: 3px; }
+.lista .riel i { display: block; height: 100%; border-radius: 0 3px 3px 0; min-width: 2px; }
+.mas { border: 0; background: none; color: var(--enlace); padding: 8px 0; }
+.mas:hover { text-decoration: underline; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 4px 0 10px; }
+th { text-align: left; font-weight: 600; color: var(--text-2); }
+th, td { padding: 6px 0; border-bottom: 1px solid var(--border); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; padding-left: 10px; }
+
+/* detalle */
+#volver { border: 0; background: none; padding: 4px 0; margin-bottom: 8px; color: var(--enlace); }
+#detalle h2 { font-size: 20px; outline: none; }
+#detalle dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 12px 0; font-size: 14px; }
+#detalle dt { color: var(--text-3); } #detalle dd { margin: 0; }
+.hechos { list-style: none; margin: 14px 0 0; padding: 0; }
+.hechos > li { padding: 11px 0; border-top: 1px solid var(--border); font-size: 14px; }
+.hechos .cab { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; font-size: 15px; }
+.hechos .muerte { flex: none; }
+.muerte::before, .leve::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--tinta);
+  margin-right: 6px; }
+.muerte::before { background: var(--tinta); }
+a { color: var(--enlace); }
+.enlaces { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 3px; }
+.ruta-ir { border: 0; background: none; color: var(--enlace); padding: 0 2px; text-decoration: underline; }
+
+details { border-top: 1px solid var(--border); }
+details:last-of-type { border-bottom: 1px solid var(--border); }
+details:first-of-type { margin-top: 22px; }
+summary { padding: 11px 0; cursor: pointer; font-weight: 600; }
+details > div { padding-bottom: 12px; color: var(--text-2); font-size: 14px; }
+details label { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0; }
+details input[type=checkbox] { margin: 3px 0 0; accent-color: var(--foco); }
+details select { width: 100%; padding: 7px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text-1); }
+
+/* leyenda sobre el mapa */
+#leyenda { position: absolute; z-index: 500; left: 12px; bottom: 26px; width: 264px; padding: 10px 12px; background: var(--panel);
+  border: 1px solid var(--border); border-radius: 8px; font-size: 12.5px; color: var(--text-2); }
+#leyenda b { display: block; color: var(--text-1); margin-bottom: 6px; }
+.clases { display: flex; gap: 2px; }
+.clases div { flex: 1; text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.clases i { display: block; height: 10px; margin-bottom: 2px; }
+.puntos { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 8px; }
+
+.leaflet-tile-pane { filter: grayscale(1) contrast(.85) brightness(1.05); opacity: .55; }
+@media (prefers-color-scheme: dark) { .leaflet-tile-pane { filter: grayscale(1) invert(1) brightness(.75) contrast(.9); opacity: .6; } }
+.leaflet-container { font: inherit; }
+.leaflet-container .leaflet-control-attribution { background: var(--panel); color: var(--text-3); font-size: 10.5px; }
+.leaflet-container .leaflet-control-attribution a { color: inherit; }
+.leaflet-bar a, .leaflet-bar a:hover { background: var(--panel); color: var(--text-1); border-color: var(--border); }
+.leaflet-tooltip { font: 13px/1.4 system-ui, sans-serif; background: var(--panel); color: var(--text-1); border-color: var(--border); }
+.leaflet-tooltip::before { display: none; }
+
+@media (max-width: 760px) {
+  #app { flex-direction: column-reverse; }
+  #panel { width: 100%; height: 56%; border-right: 0; border-top: 1px solid var(--border); padding: 14px 16px 28px; }
+  h1 { font-size: 17px; margin-bottom: 10px; }
+  .cifras b { font-size: 26px; }
+  #leyenda { left: 8px; bottom: 22px; width: 216px; padding: 7px 9px; font-size: 11.5px; }
+  #leyenda b { margin-bottom: 4px; }
+  .puntos { margin-top: 5px; }
+  .botones { gap: 5px; }
+  .botones button { padding: 7px 10px; font-size: 13.5px; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <main id="panel">
+    <h1>Ataques al transporte público en Lima y Callao</h1>
+    <div id="caja-buscar">
+      <input type="search" id="buscar" placeholder="Busca tu ruta, empresa o distrito" autocomplete="off" role="combobox"
+        aria-label="Busca tu ruta, empresa o distrito" aria-expanded="false" aria-controls="sugerencias" aria-autocomplete="list">
+      <ul id="sugerencias" role="listbox" aria-label="Resultados" hidden></ul>
+    </div>
+
+    <div class="cifras" aria-live="polite">
+      <div><b id="n-ataques"></b><span>ataques</span></div>
+      <div><b id="n-muertes"></b><span>con al menos una muerte</span></div>
+    </div>
+    <div class="botones" id="atajos" role="group" aria-label="Periodo"></div>
+    <svg id="hist" role="img" aria-label="Ataques por mes. Arrastra para elegir un periodo, o usa las listas de abajo."></svg>
+    <div class="desde-hasta">
+      <select id="desde" aria-label="Desde"></select> a <select id="hasta" aria-label="Hasta"></select>
+      <button id="play" aria-label="Ver el avance mes a mes" title="Ver el avance mes a mes">▶</button>
+    </div>
+    <p class="nota" id="aviso-mes" style="margin:6px 0 0"></p>
+
+    <section id="detalle" hidden style="margin-top:18px"></section>
+
+    <div id="principal">
+      <div id="vistas" role="tablist" aria-label="Qué ver en el mapa">
+        <button role="tab" data-v="distritos">Distritos</button>
+        <button role="tab" data-v="rutas">Rutas</button>
+        <button role="tab" data-v="empresas">Empresas</button>
+        <button role="tab" data-v="cambio">Evolución</button>
+      </div>
+      <div id="contenido" role="tabpanel"></div>
+    </div>
+
+    <details>
+      <summary>Más opciones</summary>
+      <div>
+        <label><input type="checkbox" id="c-locales" checked> Incluir ataques a locales, patios y paraderos</label>
+        <label><input type="checkbox" id="c-puntos" checked> Mostrar los lugares conocidos en el mapa</label>
+        <label><input type="checkbox" id="c-ceros"> Mostrar también las rutas sin ataques</label>
+        <label for="medida" style="margin-top:12px">Si una empresa tiene varias rutas y la noticia no dice cuál fue</label>
+        <select id="medida">
+          <option value="pond">Repartir el ataque entre ellas</option>
+          <option value="pos">Contarlo entero en cada una</option>
+          <option value="seg">No contarlo</option>
+        </select>
+      </div>
+    </details>
+    <details>
+      <summary>De dónde salen los datos</summary>
+      <div>
+        <p>Son ataques publicados en noticias. Un programa junta los titulares de Google Noticias, sin IA, y agrupa las notas que
+          hablan del mismo hecho. Lo que no salió en las noticias no está aquí, y un aumento puede deberse en parte a más cobertura de la prensa.</p>
+        <p>Los puntos son aproximados: se ubican por la avenida, el paradero o el óvalo que nombra la noticia. La mayoría de las notas solo dice el
+          distrito; esos ataques cuentan en el color del distrito y no tienen punto.</p>
+        <p>La ruta se deduce de la empresa o la línea que nombra la noticia. Los recorridos son los oficiales de la ATU al 5 de noviembre de 2026.
+          Se incluye solo el transporte urbano, no el interprovincial.</p>
+        <p id="pie"></p>
+      </div>
+    </details>
+  </main>
+  <div id="zona-mapa"><div id="mapa"></div><div id="leyenda"></div></div>
+</div>
+<script>
+const D = __DATOS__;
+const $ = id => document.getElementById(id);
+let estilos = getComputedStyle(document.documentElement);
+const css = n => estilos.getPropertyValue(n).trim();
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const plano = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const fmt = v => Number.isInteger(v) ? String(v) : v.toFixed(1);
+const plural = (n, s, p) => `${fmt(n)} ${n === 1 ? s : p}`;
+const ataques = n => plural(n, "ataque", "ataques");
+const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+const LARGOS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const fecha = f => { const [y, m, d] = f.split("-"); return `${+d} ${MESES[+m - 1]} ${y}`; };
+const CORTES = { pond: [0.5, 1, 2, 3.5], pos: [1, 2, 4, 6], seg: [1, 2, 3, 4] };
+const ETIQ = { pond: ["≤0.5", "≤1", "≤2", "≤3.5", ">3.5"], pos: ["1", "2", "3–4", "5–6", "7+"], seg: ["1", "2", "3", "4", "5+"] };
+
+// ---------- meses ----------
+const A = D.ataques, meses = [];
+{ let [y, m] = A[0].f.slice(0, 7).split("-").map(Number); const fin = D.meta.hasta.slice(0, 7);
+  while (true) { const k = `${y}-${String(m).padStart(2, "0")}`; meses.push(k); if (k >= fin) break; m === 12 ? (y++, m = 1) : m++; } }
+A.forEach(a => a.mi = meses.indexOf(a.f.slice(0, 7)));
+const nomMes = i => { const [y, m] = meses[i].split("-"); return `${MESES[+m - 1]} ${y}`; };
+const ultimo = meses.length - 1;
+const diaHasta = +D.meta.hasta.slice(8, 10);
+const finDeMes = new Date(+D.meta.hasta.slice(0, 4), +D.meta.hasta.slice(5, 7), 0).getDate();
+const ultCompleto = diaHasta < finDeMes ? ultimo - 1 : ultimo;  // el mes en curso no entra en las comparaciones
+const anioB = +meses[ultCompleto].slice(0, 4), anioA = anioB - 1, mesTope = +meses[ultCompleto].slice(5, 7);
+const rangoMeses = mesTope === 1 ? "enero" : `${MESES[0]}–${MESES[mesTope - 1]}`;
+
+// ---------- estado ----------
+let desde = 0, hasta = ultimo, medida = "pond", vista = "distritos", sel = null, verTodo = false;
+let base = A, enPeriodo = [], porDistrito = {}, cortesD = [], cambioD = {}, umbralC = 2;
+const conDistrito = {}; D.distritos.features.forEach(f => conDistrito[f.properties.clave] = f.properties.distrito);
+
+// ---------- empresas ----------
+const corto = s => s.replace(/["“”]/g, "").replace(/^(EMPRESA|EMP\.?) DE (TRANSPORTES?|TRANSP|SERVICIOS?|SERV)( (Y|DE) (SERVICIOS?|SERVIC|TRANSPORTES?|TRANSP))?( MULTIPLES)?\.?\s+/i, "")
+  .replace(/\s*\b(SOCIEDAD ANONIMA|S\.?\s?A\.?)(\s*(CERRADA|C\.?))?(\s*-.*)?\s*$/i, "").replace(/^[\s,.-]+/, "")
+  .replace(/^(Y|E) (SERV(ICIOS?|IC)?\b\.?|TURISMOS?|REPRESENTACIONES|INVERSIONES)( MULTIPLES| ESPECIALES)?\s*/i, "") || s;
+const SIGLAS = new Set(["ETUPSA", "SA", "SAC", "SRL", "EIRL", "ETMOSA", "EITSA", "ETSA", "ETUL", "ET", "JC", "CKF", "HTD", "GV", "NG"]), MENORES = new Set(["DE", "DEL", "LA", "LAS", "LOS", "EL", "Y", "E"]);
+const titulo = s => s.split(" ").map((p, i) => SIGLAS.has(p) || /\d/.test(p) || /^([A-ZÑ]\.)+$/.test(p) ? p : i && MENORES.has(p) ? p.toLowerCase()
+  : p.replace(/[A-ZÑÁÉÍÓÚ]+/g, w => w.charAt(0) + w.slice(1).toLowerCase())).join(" ");
+const nomEmp = s => titulo(corto(s).toUpperCase());
+const E = {};
+for (const [cod, r] of Object.entries(D.rutas)) {
+  r.cod = cod; r.apodos = r.apodos.split(" | ").join(", "); const k = r.ruc || r.empresa; if (!k) continue;
+  (E[k] = E[k] || { k, nombre: r.empresa, corto: nomEmp(r.empresa), rutas: [] }).rutas.push(cod); r.emp = k;
+}
+const ataquesDe = e => enPeriodo.filter(a => a.c.some(c => e.rutas.includes(c)));
+
+// ---------- mapa ----------
+const mapa = L.map("mapa", { preferCanvas: true, zoomControl: false }).setView([-12.05, -77.0], innerWidth > 760 ? 11 : 10);
+L.control.zoom({ position: "topright", zoomInTitle: "Acercar", zoomOutTitle: "Alejar" }).addTo(mapa);
+mapa.attributionControl.setPrefix(false);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://leafletjs.com">Leaflet</a> · Rutas: ATU · Distritos: peru-geojson'
+}).addTo(mapa);
+// Un solo lienzo: con varios, el de arriba se queda con los clics. dibujar() agrega distritos → rutas → puntos, en ese orden.
+const rend = L.canvas({ padding: .3, tolerance: 4 });
+const grupoRutas = L.layerGroup().addTo(mapa), grupoPuntos = L.layerGroup().addTo(mapa);
+
+const enComparacion = (a, y) => +a.f.slice(0, 4) === y && +a.f.slice(5, 7) <= mesTope;
+const paso = (k, n) => n <= 1 ? 3 : Math.round(1 + (k - 1) * 4 / (n - 1));  // clase k de n → tono 1..5
+function claseD(v) { if (!v) return 0; let i = 0; while (i < cortesD.length && v > cortesD[i]) i++; return i + 1; }
+const claseC = d => d <= -umbralC ? -2 : d < 0 ? -1 : d === 0 ? 0 : d < umbralC ? 1 : 2;
+const colorD = n => css("--o" + paso(claseD(n), cortesD.length + 1));
+function claseR(v) { if (!v) return 0; const c = CORTES[medida]; let i = 0; while (i < c.length && v > c[i]) i++; return i + 1; }
+const colorR = v => v ? css("--s" + claseR(v)) : css("--cero");
+const GROSOR = [1.5, 2, 2.5, 3, 4, 5];
+
+function estiloD(f) {
+  const k = f.properties.clave; if (!f.geometry && (vista !== "distritos" && vista !== "cambio" || !(porDistrito[k] || cambioD[k])) && !(sel && sel.id === k)) return { opacity: 0, fillOpacity: 0 };
+  const s = { color: css("--text-3"), weight: 1, opacity: .55, fill: true, fillOpacity: 0 };
+  if (sel && sel.t === "d" && sel.id === k) Object.assign(s, { color: css("--tinta"), weight: 3, opacity: 1 });
+  if (sel && (sel.t === "r" || sel.t === "e")) return s;  // se mira una ruta: sin color de distrito
+  if (vista === "distritos" && porDistrito[k]) Object.assign(s, { fillColor: colorD(porDistrito[k].length), fillOpacity: +css("--op-d") });
+  if (vista === "cambio" && cambioD[k]) Object.assign(s, { fillColor: css("--dv" + claseC(cambioD[k].b - cambioD[k].a)), fillOpacity: +css("--op-d") });
+  return s;
+}
+const capaDe = {}, capaDistritos = L.layerGroup();
+for (const f of D.distritos.features) {
+  // Santa Anita y La Punta vienen sin polígono (P-11): se dibujan como un círculo en su centro
+  const k = f.properties.clave, [x, y] = f.properties.centro;
+  const capa = f.geometry ? L.geoJSON(f, { renderer: rend }) : L.circleMarker([y, x], { renderer: rend, radius: 13 });
+  capa.pintar = () => capa.setStyle(estiloD(f)); capa.caja = () => f.geometry ? capa.getBounds() : L.latLngBounds([[y, x]]);
+  capaDe[k] = capa; capaDistritos.addLayer(capa);
+  capa.bindTooltip(() => {
+    if (vista === "cambio") { const c = cambioD[k] || { a: 0, b: 0 };
+      return `<b>${esc(f.properties.distrito)}</b><br>${rangoMeses} ${anioA}: ${c.a}<br>${rangoMeses} ${anioB}: ${c.b}`; }
+    return `<b>${esc(f.properties.distrito)}</b><br>${ataques((porDistrito[k] || []).length)}`;
+  }, { sticky: true });
+  capa.on("click", e => { L.DomEvent.stop(e); elegir("d", k); });
+}
+
+const capas = {};
+for (const [cod, r] of Object.entries(D.rutas)) {
+  if (!r.lineas.length) continue;
+  capas[cod] = L.polyline(r.lineas.map(l => l.map(([x, y]) => [y, x])), { renderer: rend })
+    .bindTooltip(() => `<b>Ruta ${cod}</b> · ${esc(nomEmp(r.empresa))}<br>${ataques(r[medida])}`, { sticky: true })
+    .on("click", e => { L.DomEvent.stop(e); elegir("r", cod); });
+}
+
+function dibujar() {
+  capaDistritos.remove(); grupoRutas.clearLayers(); grupoPuntos.clearLayers();
+  capaDistritos.addTo(mapa); Object.values(capaDe).forEach(c => c.pintar());
+  Object.values(capaDe).filter(c => c.getRadius).forEach(c => c.bringToFront());
+  if (sel && sel.t === "d" && capaDe[sel.id]) capaDe[sel.id].bringToFront();
+  // rutas: solo en sus vistas, o las de lo elegido
+  const propias = sel && sel.t === "r" ? [sel.id] : sel && sel.t === "e" ? E[sel.id].rutas : null;
+  if (propias || vista === "rutas" || vista === "empresas") {
+    const ceros = $("c-ceros").checked;
+    Object.keys(capas).filter(c => propias ? propias.includes(c) : ceros || D.rutas[c][medida])
+      .sort((a, b) => D.rutas[a][medida] - D.rutas[b][medida]).forEach(c => {
+        const v = D.rutas[c][medida];
+        capas[c].setStyle({ color: propias && !v ? css("--s2") : colorR(v), weight: propias ? Math.max(4, GROSOR[claseR(v)]) : GROSOR[claseR(v)], opacity: v || propias ? .9 : .5 });
+        grupoRutas.addLayer(capas[c]);
+      });
+  }
+  // puntos: en distritos, o los de lo elegido
+  if ($("c-puntos").checked && (sel || vista === "distritos")) {
+    const g = {}; (sel ? seleccionados() : enPeriodo).filter(a => a.p === "lugar").forEach(a => { const k = a.lat + "," + a.lon; (g[k] = g[k] || []).push(a); });
+    for (const l of Object.values(g)) {
+      const a = l[0], m = l.some(x => x.m);
+      L.circleMarker([a.lat, a.lon], { renderer: rend, radius: 5 + 1.5 * (l.length - 1), color: m ? css("--hueco") : css("--tinta"),
+        weight: m ? 1.5 : 2, fillColor: m ? css("--tinta") : css("--hueco"), fillOpacity: 1 })
+        .bindTooltip(`<b>${esc(a.l)}</b><br>${esc(a.d || "sin distrito")} · lugar aproximado<br>${ataques(l.length)}${m ? ", con muerte" : ""}`)
+        .on("click", e => { L.DomEvent.stop(e); elegir("p", a.lat + "," + a.lon); }).addTo(grupoPuntos);
+    }
+  }
+  leyenda();
+}
+function leyenda() {
+  const clases = l => `<div class="clases">${l.map(([c, t]) => `<div><i style="background:${c}"></i>${t}</div>`).join("")}</div>`;
+  let h = "";
+  const deRuta = sel && (sel.t === "r" || sel.t === "e");
+  if (vista === "distritos" && !deRuta) {
+    const v = Object.values(porDistrito).map(l => l.length), n = cortesD.length + 1, lim = [0, ...cortesD, Math.max(0, ...v)];
+    h = "<b>Ataques por distrito</b>" + (v.length ? clases(lim.slice(1).map((x, i) => { const d = lim[i] + 1;
+      return [css("--o" + paso(i + 1, n)), d === x ? x : `${d}–${x}`]; })) : "Sin ataques en el periodo");
+  } else if (vista === "cambio" && !deRuta) {
+    const t = umbralC;
+    h = `<b>${anioB} frente a ${anioA} (${rangoMeses})</b>` + clases([[-2, `−${t} o más`], [-1, ""], [0, "igual"], [1, ""], [2, `+${t} o más`]]
+      .map(([c, e]) => [css("--dv" + c), e || "&nbsp;"]));
+  } else h = `<b>Ataques por ruta</b>` + clases(ETIQ[medida].map((e, i) => [css("--s" + (i + 1)), e]));
+  if (grupoPuntos.getLayers().length) h += `<div class="puntos"><span class="muerte">Con muerte</span><span class="leve">Sin muerte</span></div>`;
+  $("leyenda").innerHTML = h;
+}
+
+// ---------- cálculo ----------
+function calcular() {
+  base = $("c-locales").checked ? A : A.filter(a => !a.b);
+  enPeriodo = base.filter(a => a.mi >= desde && a.mi <= hasta);
+  for (const r of Object.values(D.rutas)) r.pond = r.pos = r.seg = 0;
+  porDistrito = {}; cambioD = {};
+  for (const a of enPeriodo) {
+    if (a.k) (porDistrito[a.k] = porDistrito[a.k] || []).push(a);
+    for (const c of a.c) { const r = D.rutas[c]; r.pond += 1 / a.c.length; r.pos++; if (a.c.length === 1) r.seg++; }
+  }
+  for (const r of Object.values(D.rutas)) r.pond = Math.round(r.pond * 1e6) / 1e6;  // 1/3 + 2/3 = 1 exacto
+  const v = Object.values(porDistrito).map(l => l.length).sort((a, b) => a - b);
+  cortesD = v.length ? [...new Set([.2, .4, .6, .8].map(q => v[Math.floor(q * (v.length - 1))]))].filter(x => x < v[v.length - 1]) : [];
+  for (const a of base) if (a.k) { const c = cambioD[a.k] = cambioD[a.k] || { a: 0, b: 0 };
+    if (enComparacion(a, anioA)) c.a++; if (enComparacion(a, anioB)) c.b++; }
+  umbralC = Math.max(2, Math.ceil(Math.max(0, ...Object.values(cambioD).map(c => Math.abs(c.b - c.a))) / 3));
+}
+function histograma() {
+  const cuenta = meses.map((_, i) => base.filter(a => a.mi === i).length);
+  const svg = $("hist"), W = svg.clientWidth || 340, H = 72, piso = H - 16, max = Math.max(1, ...cuenta), bw = W / meses.length, gap = Math.min(2, bw * .25);
+  let s = "";
+  cuenta.forEach((n, i) => {
+    const h = n ? Math.max(2, (piso - 14) * n / max) : 0, curso = i > ultCompleto;
+    s += `<g><rect x="${i * bw}" y="0" width="${bw}" height="${piso}" fill="transparent"/>` +
+      `<rect x="${(i * bw + gap / 2).toFixed(1)}" y="${(piso - h).toFixed(1)}" width="${(bw - gap).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5" ` +
+      `fill="${css(i >= desde && i <= hasta ? "--barra-sel" : "--barra")}"${curso ? ' fill-opacity=".5"' : ""}/>` +
+      `<title>${nomMes(i)}: ${ataques(n)}${curso ? ` (hasta el ${diaHasta})` : ""}</title></g>`;
+  });
+  s += `<line x1="0" x2="${W}" y1="${piso}" y2="${piso}" stroke="${css("--border")}"/>`;
+  [...new Set(meses.map(m => m.slice(0, 4)))].forEach(y => { const i = meses.findIndex(m => m.startsWith(y));
+    s += `<text x="${i * bw + 1}" y="${H - 3}" font-size="11" fill="${css("--text-3")}">${y}</text>`; });
+  const im = cuenta.indexOf(max);
+  if (im >= 0) s += `<text x="${Math.min(W - 8, Math.max(8, (im + .5) * bw))}" y="10" font-size="11" text-anchor="middle" fill="${css("--text-2")}">${max}</text>`;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = s;
+}
+
+// ---------- listas ----------
+function lista(items, vacio) {  // items: {t, id, nom, sub, n, color}
+  if (!items.length) return `<p class="nota">${vacio}</p>`;
+  const max = Math.max(...items.map(x => x.n)), corte = verTodo ? items : items.slice(0, 8);
+  return `<ol class="lista">${corte.map(x => `<li><button data-t="${x.t}" data-id="${esc(x.id)}"><span class="nom">${esc(x.nom)}</span>` +
+    `<span class="num">${fmt(x.n)}</span>${x.sub ? `<span class="sub">${esc(x.sub)}</span>` : ""}` +
+    `<span class="riel"><i style="width:${(100 * x.n / max).toFixed(1)}%;background:${x.color}"></i></span></button></li>`).join("")}</ol>` +
+    (items.length > 8 ? `<button class="mas">${verTodo ? "Ver menos" : `Ver los ${items.length}`}</button>` : "");
+}
+function contenido() {
+  document.querySelectorAll("#vistas button").forEach(b => { const si = b.dataset.v === vista; b.setAttribute("aria-selected", si); b.tabIndex = si ? 0 : -1; });
+  let h = "";
+  if (vista === "distritos") {
+    const it = Object.entries(porDistrito).sort((a, b) => b[1].length - a[1].length)
+      .map(([k, l]) => { const m = l.filter(a => a.m).length; return { t: "d", id: k, nom: l[0].d, n: l.length, sub: m ? `${m} con muerte` : "", color: colorD(l.length) }; });
+    const sin = enPeriodo.filter(a => !a.k).length;
+    h = lista(it, "Sin ataques en este periodo.") + (sin ? `<p class="nota">Otros ${sin} sin distrito conocido.</p>` : "");
+  } else if (vista === "rutas") {
+    const it = Object.values(D.rutas).filter(r => r[medida] > 0).sort((a, b) => b[medida] - a[medida] || b.pos - a.pos)
+      .map(r => ({ t: "r", id: r.cod, nom: `${r.cod}${r.apodos ? ` · ${r.apodos}` : ""}`, sub: nomEmp(r.empresa), n: r[medida], color: colorR(r[medida]) }));
+    const con = enPeriodo.filter(a => a.c.length).length;
+    h = `<p class="nota">Se conoce la ruta en ${con} de ${ataques(enPeriodo.length)}.` +
+      (medida === "pond" ? " Hay decimales porque, si no se sabe cuál de las rutas de la empresa fue, el ataque se reparte entre ellas." : "") + "</p>" +
+      lista(it, "Sin ataques con ruta conocida en este periodo.");
+  } else if (vista === "empresas") {
+    const it = Object.values(E).map(e => ({ e, l: ataquesDe(e) })).filter(x => x.l.length).sort((a, b) => b.l.length - a.l.length)
+      .map(({ e, l }) => ({ t: "e", id: e.k, nom: e.corto, n: l.length, sub: plural(e.rutas.length, "ruta", "rutas"), color: css("--s3") }));
+    h = `<p class="nota">Si el apodo de la noticia corresponde a varias empresas, el ataque aparece en cada una.</p>` + lista(it, "Sin ataques con empresa conocida en este periodo.");
+  } else h = evolucion();
+  $("contenido").innerHTML = h;
+}
+function evolucion() {
+  const suma = (d, h) => base.filter(a => a.mi >= d && a.mi <= h).length;
+  const u3 = suma(ultCompleto - 2, ultCompleto), p3 = suma(ultCompleto - 5, ultCompleto - 3);
+  const ca = base.filter(a => enComparacion(a, anioA)), cb = base.filter(a => enComparacion(a, anioB));
+  const pct = (a, b) => a ? ` (${b > a ? "+" : b < a ? "−" : ""}${Math.abs(Math.round(100 * (b - a) / a))} %)` : "";
+  const filas = [...new Set(meses.map(m => +m.slice(0, 4)))].map(y => {
+    const l = base.filter(a => +a.f.slice(0, 4) === y), idx = meses.map((m, i) => +m.slice(0, 4) === y ? i : -1).filter(i => i >= 0);
+    const comp = idx.filter(i => i <= ultCompleto).length, parcial = idx.length < 12 ? `<br><span class="nota">${MESES[+meses[idx[0]].slice(5, 7) - 1]}–${MESES[+meses[idx[idx.length - 1]].slice(5, 7) - 1]}</span>` : "";
+    return `<tr><td>${y}${parcial}</td><td class="n">${l.length}</td><td class="n">${l.filter(a => a.m).length}</td>` +
+      `<td class="n">${comp ? (l.filter(a => a.mi <= ultCompleto).length / comp).toFixed(1) : "–"}</td></tr>`; }).join("");
+  const d = Object.entries(cambioD).map(([k, c]) => ({ k, ...c, d: c.b - c.a })).filter(x => x.d).sort((x, y) => y.d - x.d);
+  const fila = x => `<li><button data-t="d" data-id="${esc(x.k)}"><span class="nom">${esc(conDistrito[x.k] || x.k)}</span>` +
+    `<span class="num">${x.d > 0 ? "+" : "−"}${Math.abs(x.d)}</span><span class="sub">${x.a} → ${x.b}</span></button></li>`;
+  const sube = d.filter(x => x.d > 0).slice(0, 5), baja = d.filter(x => x.d < 0).reverse().slice(0, 5);
+  return `<p>${mesTope === 1 ? "En enero" : `De enero a ${LARGOS[mesTope - 1]}`}: <b>${ca.length}</b> ataques en ${anioA} y <b>${cb.length}</b> en ${anioB}${pct(ca.length, cb.length)}.</p>` +
+    `<p>Últimos 3 meses completos: <b>${u3}</b>, frente a ${p3} en los 3 anteriores${pct(p3, u3)}.</p>` +
+    `<table><thead><tr><th>Año</th><th class="n">Ataques</th><th class="n">Con muerte</th><th class="n">Por mes</th></tr></thead><tbody>${filas}</tbody></table>` +
+    (sube.length ? `<h2 style="margin-top:18px">Donde más subió</h2><ol class="lista">${sube.map(fila).join("")}</ol>` : "") +
+    (baja.length ? `<h2 style="margin-top:14px">Donde más bajó</h2><ol class="lista">${baja.map(fila).join("")}</ol>` : "") +
+    `<p class="nota" style="margin-top:10px">Esta vista compara años completos hasta ${MESES[mesTope - 1]}; no cambia con el periodo de arriba.</p>`;
+}
+
+// ---------- detalle ----------
+function seleccionados() {
+  if (!sel) return [];
+  if (sel.t === "d") return porDistrito[sel.id] || [];
+  if (sel.t === "r") return enPeriodo.filter(a => a.c.includes(sel.id));
+  if (sel.t === "e") return ataquesDe(E[sel.id]);
+  return enPeriodo.filter(a => a.p === "lugar" && a.lat + "," + a.lon === sel.id);
+}
+const irRuta = c => `<button class="ruta-ir" data-t="r" data-id="${esc(c)}">${esc(c)}</button>`;
+function hecho(a) {
+  const det = [a.r ? `La noticia menciona: ${esc(a.r)}` : "", a.b ? "Contra un local, patio o paradero" : "",
+    a.e ? `Empresa en la noticia: ${esc(a.e)}` : "",
+    a.c.length && !(sel.t === "r" && a.c.length === 1) ? `${a.c.length > 1 ? "Rutas posibles" : "Ruta"}: ${a.c.map(irRuta).join(", ")}` : "",
+    a.pr ? `Podría ser de la ruta ${a.pr.map(irRuta).join(", ")} (sin confirmar, no se cuenta)` : ""].filter(Boolean);
+  const enl = a.u.map((u, i) => /^https?:/.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc((a.n || [])[i] || `Nota ${i + 1}`)}</a>` : "").join("");
+  return `<li><div class="cab"><span>${fecha(a.f)}</span>${a.m ? '<span class="muerte">Con muerte</span>' : ""}</div>` +
+    `<div>${esc(a.l ? `${a.l}, ${a.d || "sin distrito"}` : a.d || "Distrito desconocido")}</div>` +
+    det.map(x => `<div class="nota">${x}</div>`).join("") + `<div class="enlaces">${enl}</div></li>`;
+}
+function detalle() {
+  $("detalle").hidden = !sel; $("principal").hidden = !!sel;
+  if (!sel) return;
+  const l = seleccionados().slice().reverse(), m = l.filter(a => a.m).length;
+  let tit = "", sub = "", extra = "";
+  if (sel.t === "d") tit = conDistrito[sel.id] || sel.id;
+  if (sel.t === "p") { const a = A.find(a => a.lat + "," + a.lon === sel.id); tit = a.l; sub = `${a.d || "Sin distrito"} · lugar aproximado`; }
+  if (sel.t === "r") {
+    const r = D.rutas[sel.id]; tit = `Ruta ${sel.id}${r.apodos ? ` · ${r.apodos}` : ""}`;
+    sub = `<button class="ruta-ir" data-t="e" data-id="${esc(r.emp)}">${esc(nomEmp(r.empresa))}</button>`;
+    extra = `<dl><dt>Recorrido</dt><dd>${esc(titulo(r.distrito_inicio))} – ${esc(titulo(r.distrito_fin))}${r.km_trazado ? `, ${(+r.km_trazado).toFixed(1)} km ida y vuelta` : ""}</dd>` +
+      (r.carroceria ? `<dt>Vehículo</dt><dd>${esc(titulo(r.carroceria))}${r.flota_requerida ? `, flota de ${esc(r.flota_requerida)}` : ""}</dd>` : "") +
+      (r.estado !== "vigente" ? `<dt>Estado</dt><dd>${esc(titulo(r.estado.toUpperCase()))}${capas[sel.id] ? "" : " (sin recorrido en el mapa)"}</dd>` : "") + "</dl>";
+    if (r.estado === "retirada" && !r.distrito_inicio) extra = `<p class="nota">Ruta retirada, sin recorrido en el mapa.</p>`;
+  }
+  if (sel.t === "e") { const e = E[sel.id]; tit = e.corto; sub = esc(e.nombre);
+    extra = `<dl><dt>Rutas</dt><dd>${e.rutas.map(irRuta).join(", ")}</dd></dl>`; }
+  const varias = sel.t === "r" ? l.filter(a => a.c.length > 1).length : 0;
+  $("detalle").innerHTML = `<button id="volver">← Volver</button><h2 tabindex="-1">${esc(tit)}</h2>${sub ? `<p class="nota">${sub}</p>` : ""}` +
+    `<p>${l.length ? `<b>${ataques(l.length)}</b> en el periodo${m ? `, ${m} con muerte` : ""}.` : "Sin ataques registrados en el periodo."}` +
+    `${varias ? ` En ${varias} no se sabe si fue esta ruta u otra de la misma empresa o apodo.` : ""}</p>${extra}` +
+    (l.length ? `<ol class="hechos">${l.map(hecho).join("")}</ol>` : "");
+}
+function encuadrar() {
+  const b = L.latLngBounds([]);
+  if (sel.t === "d" && capaDe[sel.id]) b.extend(capaDe[sel.id].caja());
+  else if (sel.t === "p") b.extend(sel.id.split(",").map(Number));
+  else (sel.t === "r" ? [sel.id] : E[sel.id].rutas).forEach(c => capas[c] && b.extend(capas[c].getBounds()));
+  if (b.isValid()) mapa.fitBounds(b, { padding: [30, 30], maxZoom: 14 });
+}
+let scrollPrevio = 0;
+function elegir(t, id) {
+  if (!sel) scrollPrevio = $("panel").scrollTop;
+  sel = { t, id }; parar(); actualizar(); encuadrar();
+  $("detalle").scrollIntoView({ block: "start" }); $("detalle").querySelector("h2").focus({ preventScroll: true });
+}
+function volver() { sel = null; actualizar(); $("panel").scrollTop = scrollPrevio; mapa.setView([-12.05, -77.0], innerWidth > 760 ? 11 : 10); }
+addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "volver") volver();
+  else if (b.classList.contains("mas")) { verTodo = !verTodo; contenido(); }
+  else if (b.dataset.t) elegir(b.dataset.t, b.dataset.id);
+});
+addEventListener("keydown", e => { if (e.key === "Escape" && sel && document.activeElement !== $("buscar")) volver(); });
+
+// ---------- buscador ----------
+const INDICE = [
+  ...D.distritos.features.map(f => ({ t: "d", id: f.properties.clave, nom: f.properties.distrito, sub: "Distrito", q: plano(f.properties.distrito) })),
+  ...Object.values(E).map(e => ({ t: "e", id: e.k, nom: e.corto, sub: `Empresa · ${plural(e.rutas.length, "ruta", "rutas")}`, q: plano(e.nombre) })),
+  ...Object.values(D.rutas).map(r => ({ t: "r", id: r.cod, nom: `Ruta ${r.cod}${r.apodos ? ` · ${r.apodos}` : ""}`, sub: nomEmp(r.empresa), q: plano(`${r.cod} ruta ${r.cod} ${r.apodos} ${r.empresa}`) }))];
+let hallados = [], activo = -1;
+function sugerir() {
+  const q = plano($("buscar").value.trim()), ul = $("sugerencias");
+  activo = -1; $("buscar").removeAttribute("aria-activedescendant");
+  if (!q) { ul.hidden = true; $("buscar").setAttribute("aria-expanded", "false"); hallados = []; return; }
+  const palabras = q.split(/\s+/), nota = x => (x.q.startsWith(q) ? 0 : x.q.includes(" " + q) ? 1 : 2);
+  hallados = INDICE.filter(x => palabras.every(p => x.q.includes(p))).sort((a, b) => nota(a) - nota(b)).slice(0, 12);
+  ul.innerHTML = hallados.map((x, i) => `<li role="option" id="s${i}" data-i="${i}" aria-selected="false">${esc(x.nom)}<small>${esc(x.sub)}</small></li>`).join("")
+    || `<li class="nota">Nada con ese nombre. Prueba con el código o el apodo de la línea.</li>`;
+  ul.hidden = false; $("buscar").setAttribute("aria-expanded", "true");
+}
+function cerrarSug() { $("sugerencias").hidden = true; $("buscar").setAttribute("aria-expanded", "false"); }
+function tomar(i) { const x = hallados[i]; if (!x) return; $("buscar").value = ""; hallados = []; cerrarSug(); elegir(x.t, x.id); }
+$("buscar").oninput = sugerir;
+$("buscar").onfocus = () => { if ($("buscar").value) sugerir(); };
+$("buscar").onblur = () => setTimeout(cerrarSug, 150);
+$("buscar").onkeydown = e => {
+  if (e.key === "Enter") { e.preventDefault(); tomar(Math.max(0, activo)); }
+  else if (e.key === "Escape") cerrarSug();
+  else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && hallados.length) {
+    e.preventDefault(); activo = (activo + (e.key === "ArrowDown" ? 1 : activo < 0 ? 0 : -1) + hallados.length) % hallados.length;
+    [...$("sugerencias").children].forEach((li, i) => { li.setAttribute("aria-selected", i === activo); if (i === activo) li.scrollIntoView({ block: "nearest" }); });
+    $("buscar").setAttribute("aria-activedescendant", "s" + activo);
+  } };
+$("sugerencias").onpointerdown = e => e.preventDefault();
+$("sugerencias").onclick = e => { const li = e.target.closest("li[data-i]"); if (li) tomar(+li.dataset.i); };
+
+// ---------- periodo ----------
+function atajo(txt, d, h) { const b = document.createElement("button"); b.textContent = txt; b.dataset.d = d; b.dataset.h = h;
+  b.onclick = () => { parar(); desde = d; hasta = h; actualizar(); }; $("atajos").appendChild(b); }
+atajo("Todo", 0, ultimo);
+atajo("Último año", Math.max(0, ultimo - 11), ultimo);
+[...new Set(meses.map(m => m.slice(0, 4)))].forEach(y => { const i = meses.findIndex(m => m.startsWith(y)); atajo(y, i, i + meses.filter(m => m.startsWith(y)).length - 1); });
+$("desde").innerHTML = $("hasta").innerHTML = meses.map((_, i) => `<option value="${i}">${nomMes(i)}</option>`).join("");
+$("desde").onchange = e => { parar(); desde = +e.target.value; hasta = Math.max(hasta, desde); actualizar(); };
+$("hasta").onchange = e => { parar(); hasta = +e.target.value; desde = Math.min(hasta, desde); actualizar(); };
+let arrastre = null;
+const mesEn = e => { const r = $("hist").getBoundingClientRect(); return Math.max(0, Math.min(ultimo, Math.floor((e.clientX - r.left) / r.width * meses.length))); };
+$("hist").onpointerdown = e => { parar(); desde = hasta = arrastre = mesEn(e); actualizar(); $("hist").setPointerCapture(e.pointerId); };
+$("hist").onpointermove = e => { if (arrastre === null) return; const i = mesEn(e), d = Math.min(arrastre, i), h = Math.max(arrastre, i);
+  if (d !== desde || h !== hasta) { desde = d; hasta = h; actualizar(); } };
+$("hist").onpointerup = $("hist").onpointercancel = () => { arrastre = null; };
+let timer = null;
+function pintarPlay() { $("play").textContent = timer ? "❚❚" : "▶"; const t = timer ? "Pausar" : "Ver el avance mes a mes"; $("play").title = t; $("play").setAttribute("aria-label", t); }
+function parar() { if (timer) { clearInterval(timer); timer = null; pintarPlay(); } }
+$("play").onclick = () => {
+  if (timer) return parar();
+  desde = hasta = 0; actualizar();
+  timer = setInterval(() => { hasta++; actualizar(); if (hasta >= ultimo) parar(); }, 700); pintarPlay();
+};
+
+// ---------- todo junto ----------
+function actualizar() {
+  calcular(); histograma(); contenido(); detalle(); dibujar();
+  $("desde").value = desde; $("hasta").value = hasta;
+  $("n-ataques").textContent = enPeriodo.length; $("n-muertes").textContent = enPeriodo.filter(a => a.m).length;
+  $("aviso-mes").textContent = hasta > ultCompleto ? `Datos hasta el ${fecha(D.meta.hasta)}.` : "";
+  document.querySelectorAll("#atajos button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.d === desde && +b.dataset.h === hasta));
+}
+$("vistas").onclick = e => { const b = e.target.closest("button"); if (b) { vista = b.dataset.v; verTodo = false; contenido(); dibujar(); } };
+$("vistas").onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
+  const l = [...$("vistas").children], b = l[(l.findIndex(x => x.dataset.v === vista) + d + l.length) % l.length]; b.click(); b.focus(); };
+["c-locales", "c-puntos", "c-ceros"].forEach(id => $(id).onchange = actualizar);
+$("medida").onchange = e => { medida = e.target.value; actualizar(); };
+addEventListener("resize", histograma);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { estilos = getComputedStyle(document.documentElement); actualizar(); });
+$("pie").textContent = `Página generada el ${fecha(D.meta.generado)}.`;
+actualizar();
+</script>
+</body>
+</html>

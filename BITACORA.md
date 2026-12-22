@@ -283,7 +283,7 @@
   - tres asesinatos que la base perdía (Callao 2-oct-2026, vigilante de la W 30-jun-2026, colectivero del Cercado 16-oct-2026);
   - "bus baleado" contaba como herido (9 hechos) y "balean a chofer" no (14 hechos);
   - 19 notas de ataques descartadas por nombrar un paro o a un vigilante;
-  - los 14 ataques de Santa Anita no salían en la vista por defecto del mapa;
+  - 13 de los 14 ataques de Santa Anita no salían en la vista por defecto del mapa;
   - 10 copias de Internet Archive eran de otra noticia; se vaciaron para pedirlas de nuevo;
   - ventanas de búsqueda fallidas que no se volvían a pedir, y corridas simultáneas que se pisaban.
 - **Resultado:** 366 → **374 hechos** (359 urbanos: 65 con lugar, 287 por distrito, 7 sin ubicar), **134 con muerte**; cobertura sin mototaxis ni taxis **95 %** (156/164).
