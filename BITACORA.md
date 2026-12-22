@@ -289,4 +289,6 @@
 - **Resultado:** 366 → **374 hechos** (359 urbanos: 65 con lugar, 287 por distrito, 7 sin ubicar), **134 con muerte**; cobertura sin mototaxis ni taxis **95 %** (156/164).
 - **Rediseño de la página (D-25):** buscador arriba, una sola cosa en el mapa según la pestaña (Distritos, Rutas, Empresas, Evolución) y detalle con botón Volver. Revisado en el navegador: escritorio y celular, claro y oscuro, sin errores en la consola.
 - 8 consultas nuevas a Nominatim. Nada instalado ni descargado. Agentes: 2 (`docs/08-agentes.md`).
-- **Para retomar:** Wayback, parte 7 (137 sin intentar y 16 por reintentar); `make diario` el fin de semana; `make archivar-largo`; ataques por habitante (requiere aprobar la descarga del INEI).
+- **Publicado** con aprobación del autor (commit `07c2bec`): la página en línea quedó idéntica a `results/mapa.html`.
+- **Wayback, parte 7:** lanzada el 22-dic a las 18:02 en segundo plano (100 notas; avance en `data/raw/wayback_parte7.log`). A las 18:14 iba en 15: 10 copias nuevas, 3 que ya existían y 2 errores (520 y 503). Falta contar el resultado y subir `data/raw/archivo.jsonl`.
+- **Para retomar:** cerrar la parte 7 y lanzar la 8 con lo que quede; `make diario` el fin de semana; `make archivar-largo`; ataques por habitante (requiere aprobar la descarga del INEI).

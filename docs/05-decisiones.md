@@ -304,7 +304,7 @@ Siete agentes Sonnet de solo lectura revisaron el código, las rutas, las ubicac
 - **Resultado:** 365 → **356 hechos** (341 urbanos en el mapa). Cobertura sin mototaxis ni taxis: 94 % → **92 %** (151/164): baja porque algunos casos contaban de más.
 
 ## D-25 — Qué cuenta como víctima, y rediseño de la página
-**Fecha:** 2026-12-22 · **Estado:** aplicado en local (el autor pidió buscar errores y simplificar la página)
+**Fecha:** 2026-12-22 · **Estado:** aplicado y publicado (el autor lo pidió y aprobó la publicación)
 
 - **Víctimas** (`hay_lesion` en `extraer.py`): un vehículo no es una víctima. "Bus baleado" ya no cuenta como herido; "chofer baleado" y "balean a chofer" sí, salvo que un titular diga que salió ileso. Solo la primera regla bajaba la cobertura a 88 %; con las dos y las notas recuperadas queda en 95 %.
 - **Paros y vigilantes:** una nota que nombra un paro o a un vigilante se acepta si el titular dice claramente que hubo un ataque ("balean", "asesinan", "matan"…).
