@@ -276,3 +276,17 @@
 - Resultado: **366 hechos** (351 en el mapa: 65 con lugar, 279 por distrito, 7 sin ubicar); cobertura **92 %** (151/164), sin cambios. Nominatim tardó más de lo usual por los lugares nuevos de los textos; ya están en la caché.
 - Sin agentes en esta parte. Nada instalado ni descargado.
 - **Para retomar:** Wayback para las 131 notas archivadas hoy (1 o 2 partes); `make diario` el próximo fin de semana; otra noche de `make archivar-largo` cuando no se use la máquina; ataques por habitante (requiere aprobar la descarga del INEI).
+
+## 2026-12-22 · Sesión 13: búsqueda, auditoría del código y rediseño de la página (D-25, P-18)
+- **`make diario`** (15 al 22-dic): 68 notas nuevas (5 617) y ningún ataque nuevo. El único hecho que salió mezclaba el bus de EITSA (17-dic) con el colectivero de Acho (18-dic); se corrigió. Google cortó el archivado tras 6 notas (429); 4 textos nuevos (338).
+- **Auditoría con dos agentes Sonnet** sobre una copia, sin red. Cada hallazgo se comprobó antes de corregir (detalle en P-18):
+  - tres asesinatos que la base perdía (Callao 2-oct-2026, vigilante de la W 30-jun-2026, colectivero del Cercado 16-oct-2026);
+  - "bus baleado" contaba como herido (9 hechos) y "balean a chofer" no (14 hechos);
+  - 19 notas de ataques descartadas por nombrar un paro o a un vigilante;
+  - los 14 ataques de Santa Anita no salían en la vista por defecto del mapa;
+  - 10 copias de Internet Archive eran de otra noticia; se vaciaron para pedirlas de nuevo;
+  - ventanas de búsqueda fallidas que no se volvían a pedir, y corridas simultáneas que se pisaban.
+- **Resultado:** 366 → **374 hechos** (359 urbanos: 65 con lugar, 287 por distrito, 7 sin ubicar), **134 con muerte**; cobertura sin mototaxis ni taxis **95 %** (156/164).
+- **Rediseño de la página (D-25):** buscador arriba, una sola cosa en el mapa según la pestaña (Distritos, Rutas, Empresas, Evolución) y detalle con botón Volver. Revisado en el navegador: escritorio y celular, claro y oscuro, sin errores en la consola.
+- 8 consultas nuevas a Nominatim. Nada instalado ni descargado. Agentes: 2 (`docs/08-agentes.md`).
+- **Para retomar:** Wayback, parte 7 (137 sin intentar y 16 por reintentar); `make diario` el fin de semana; `make archivar-largo`; ataques por habitante (requiere aprobar la descarga del INEI).

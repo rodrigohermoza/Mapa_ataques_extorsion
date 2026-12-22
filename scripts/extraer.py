@@ -88,8 +88,30 @@ NO_HECHO = re.compile(r"(captur|detien|detenid|\bcaen?\b|desarticul|prision|cond
                       r"acatan paro|paro de transport|paralizan|paralizacion|retoman|reanudan|"
                       r"suspenden? (?:el )?servicio|suspenden? (?:sus )?operaciones|mapa de la violencia|"
                       r"barristas|hinchas)")
-LESION = re.compile(r"(herid|hieren|hirieron|lesion|grave|baleado|baleada|hospital|internad|uci\b|disparo en|recibio)")
+# "Balean bus en Lurín a un día del paro", "asesinan a vigilante de la W": el ataque es la noticia (P-18)
+CONTEXTO = re.compile(r"(acatan paro|paro de transport|paralizan|paralizacion|vigilante)")
+ATAQUE_CLARO = re.compile(r"\b(balean|atacan a balazos|atacado a balazos|asesinan|matan|disparan|acribillan)\b")
+LESION = re.compile(r"(herid|hieren|hirieron|lesion|grave|baleado|baleada|hospital|internad|uci\b|disparo en|recibio (?:\w+ ){0,3}(?:bala|disparo|impacto))")
 MOTOTAXI = re.compile(r"mototaxi")
+
+_VEH = r"(?:bus|buses|omnibus|microbus|combis?|custer|coaster|unidad|unidades|vehiculos?)"
+_PER = r"(?:chofer\w*|conductor\w*|cobrador\w*|colectivero\w*|transportista\w*|pasajer\w*)"
+
+
+def hay_lesion(t):
+    """LESION, pero "bus baleado" no es un herido (P-18): en cada "baleado" manda el sustantivo más cercano
+    hacia atrás. "Chofer de bus baleado" sí cuenta; "bus lleno de pasajeros fue baleado", no."""
+    t = re.sub(rf"\b(?:llen\w+ de|replet\w+ de|con|recogia) pasajer\w+(?: a bordo)?", " ", t)
+    t = re.sub(rf"\b({_PER}) (?:de|del|en) (?:un |una |la |el )?{_VEH}\b", r"\1", t)
+
+    def quitar(m):
+        previos = re.findall(rf"\b(?:{_VEH}|{_PER})\b", t[:m.start()])
+        return " " if previos and re.fullmatch(_VEH, previos[-1]) else m.group(0)
+    # "balean a chofer" (activa) es un herido, igual que "chofer baleado"
+    if re.search(rf"\bbalea\w* a (?:un |una |otro |joven )?{_PER}\b", t) and not re.search(r"\bileso|salv\w+ de morir", t):
+        return True
+    return bool(LESION.search(re.sub(r"\bbalead[oa]s?\b", quitar, t)))
+
 
 ROLES = [("cobrador", r"cobrador"), ("chofer", r"chofer|conductor|conductora|transportista"),
          ("pasajero", r"pasajer")]
@@ -138,7 +160,8 @@ SINONIMOS = {"zbuss": "z buss", "chino": "el chino", "chinos": "el chino", "etuc
              "tigrillo": "el tigrillo", "losrojitos": "rojitos", "cruz": "cruz del centro",
              "triangulito": "el triangulo", "eltriangulito": "el triangulo", "machupicchu": "machu picchu",
              "mandarinos": "el mandarino", "mariscalcastilla": "mariscal ramon castilla",
-             "etulasa": "etul4sa", "etul4": "etul4sa", "etupsa73": "etupsa"}
+             "etulasa": "etul4sa", "etul4": "etul4sa", "etupsa73": "etupsa",
+             "loschinos": "el chino", "consorcioroma": "roma"}
 
 
 def limpiar_empresa(s):
@@ -206,8 +229,9 @@ def extraer(nota):
     titulo = re.sub(r"\s+-\s+[^-]{2,60}$", "", nota["titulo"])  # quitar " - Medio"
     t = norm(titulo)
     r = dict(fecha=nota["fecha"], medio=nota["medio"], titulo=titulo, url=nota["url"])
+    t_no = CONTEXTO.sub(" ", t) if ATAQUE_CLARO.search(t) else t
     r["relevante"] = bool(TRANSPORTE.search(t) and ATAQUE.search(t)
-                          and not NO_HECHO.search(t) and not ACCIDENTE.search(t)
+                          and not NO_HECHO.search(t_no) and not ACCIDENTE.search(t)
                           and not FUERA_DE_LIMA.search(VIA_CIUDAD.sub(" ", t)))
     r["distrito"] = elegir_distrito(t)
     r["empresa"] = ("cruz del sur" if "cruz del sur" in t else
@@ -217,7 +241,7 @@ def extraer(nota):
     r["roles"] = ";".join(n for n, p in ROLES if re.search(p, t_rol))
     r["muerte"] = bool(MUERTE.search(NO_MUERTE.sub(" ", t)))
     # el Ministerio Público solo cuenta ataques con fallecidos o lesionados
-    r["con_victimas"] = bool(r["muerte"] or LESION.search(t))
+    r["con_victimas"] = bool(r["muerte"] or hay_lesion(t))
     r["unidad"] = next((n for n, p in UNIDAD if re.search(p, t)), "")
     return r
 
@@ -268,7 +292,7 @@ def unir_a_mano(hechos):
             if final.get("queda_victimas"):
                 destino["_victimas"] = final["queda_victimas"] == "True"
             if final.get("queda_empresa"):
-                destino["_empresas"] = collections.Counter({final["queda_empresa"]: len(destino["_notas"])})
+                destino["_empresas"] = collections.Counter({SINONIMOS.get(final["queda_empresa"].replace(" ", ""), final["queda_empresa"]): len(destino["_notas"])})
         else:
             print(f"  aviso: hechos_unidos {g} no tiene queda_fecha; se deja la del primer hecho")
     return [h for i, h in enumerate(hechos) if i not in quitar]
@@ -471,11 +495,11 @@ def agrupar(notas):
             hubo_muerte=h.get("_muerte", sum(x["muerte"] for x in ns) >= max(1, len(ns) / 4)),
             # si la muerte se fijó a mano en False, solo cuentan las notas con heridos (D-23)
             con_victimas=(h["_victimas"] if "_victimas" in h else
-                          any(LESION.search(norm(x["titulo"])) for x in ns) if h.get("_muerte") is False
+                          any(hay_lesion(norm(x["titulo"])) for x in ns) if h.get("_muerte") is False
                           else any(x["con_victimas"] for x in ns)), n_notas=len(ns),
             blanco=h.get("_blanco", "unidad"),
             titular=max(ns, key=lambda x: len(x["titulo"]))["titulo"],
-            urls=" ".join(x["url"] for x in ns[:5]),
+            urls=" ".join(x["url"] for x in ns),  # todas: ubicar.py y archivar.py las leen; mapa.py muestra 3
             _todas=[x["url"] for x in ns],  # todas las notas (no se escribe): para las correcciones a mano
         ))
         e, t = filas[-1]["empresa"], " ".join(norm(x["titulo"]) for x in ns)
@@ -505,6 +529,9 @@ def empresa_del_texto(filas):
             e = json.loads(l)
             if e.get("texto") == "ok":
                 id_de_guid[e["guid"]] = e["id"]
+    faltan = sum(not (raiz / "data" / "raw" / "articulos" / f"{i}.json").exists() for i in id_de_guid.values())
+    if faltan:
+        print(f"  AVISO: faltan {faltan} textos en data/raw/articulos/ (solo en disco); algunos hechos perderán la empresa")
     nuevas = 0
     for f in filas:
         f["empresa_fuente"] = "titular" if f["empresa"] else ""

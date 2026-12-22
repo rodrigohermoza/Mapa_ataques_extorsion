@@ -16,6 +16,7 @@ Uso:
 """
 import argparse
 import datetime as dt
+import fcntl
 import hashlib
 import html
 import json
@@ -34,6 +35,7 @@ PARAMS = json.loads((RAIZ / "params.json").read_text(encoding="utf-8"))
 PAUSA = PARAMS.get("pausa_segundos", 1.5)
 PAUSA_WAYBACK = PARAMS.get("pausa_wayback_segundos", 6)
 PAUSA_GOOGLE = PARAMS.get("pausa_google_segundos", 8)  # más rápido → Google bloquea (429) tras ~30 notas
+ESPERA_WAYBACK = 5 * 60  # tras un 429 de Internet Archive; a los 3 seguidos se detiene
 ESPERA_INICIAL, ESPERA_MAX = 30 * 60, 4 * 3600  # --paciente: espera tras un 429 (se duplica)
 UA = "Mozilla/5.0 (Macintosh) mapa-crimen/0.1"
 MAX_HTML = 5_000_000  # no leer páginas de más de 5 MB
@@ -48,6 +50,8 @@ def curl(url, datos=None, max_s=30):
     try:
         r = subprocess.run(cmd, capture_output=True, timeout=max_s + 10)
     except subprocess.TimeoutExpired:
+        return 0, "", b""
+    if r.returncode:  # descarga cortada: aunque diga 200, el cuerpo está incompleto
         return 0, "", b""
     cuerpo, _, fin = r.stdout.rpartition(b"\n")
     try:
@@ -131,6 +135,19 @@ def texto_articulo(crudo):
     return limpio(titulo), fecha.strip(), limpio(cuerpo)
 
 
+def misma_nota(url, copia):
+    """¿La copia es de esta nota? Algunos medios redirigen las notas viejas a otra, y Facebook a su login (P-18).
+    Facebook cambia /posts/ por /videos/ y el número: ahí manda el texto del enlace."""
+    final = re.sub(r"^.*?/web/\d+[a-z_]*/", "", copia)
+    tramos = lambda u: [x for x in urllib.parse.unquote(urllib.parse.urlparse(u).path).lower().split("/") if x]
+    a, b = tramos(url), tramos(final)
+    if b[:1] in (["login"], ["login.php"]):
+        return False
+    if a == b or {x for x in a if len(x) >= 20} & {x for x in b if len(x) >= 20}:
+        return True
+    return bool(set(re.findall(r"\d{6,}", url)) & set(re.findall(r"\d{6,}", final)))
+
+
 def wayback(url):
     """Enlace a una copia en Internet Archive: usa la existente o pide una nueva (Save Page Now)."""
     cod, _, cuerpo = curl("https://archive.org/wayback/available?url=" + urllib.parse.quote(url, safe=""))
@@ -143,7 +160,7 @@ def wayback(url):
     time.sleep(PAUSA_WAYBACK)
     cod, final, _ = curl("https://web.archive.org/save/" + url, max_s=120)
     if cod == 200 and "/web/" in final:
-        return final, "nueva"
+        return (final, "nueva") if misma_nota(url, final) else ("", "redirige a otra")
     return "", f"error {cod}"
 
 
@@ -202,6 +219,11 @@ def main():
                     help="ante un 429 de Google, esperar (30 min, luego el doble, hasta 4 h) y seguir, en vez de parar")
     ap.add_argument("--horas", type=float, default=12, help="con --paciente: tiempo máximo total de la corrida")
     a = ap.parse_args()
+    candado = ESTADO.with_suffix(".lock").open("w")  # dos corridas a la vez se borran lo que guarda la otra
+    try:
+        fcntl.flock(candado, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        sys.exit("Ya hay otro archivar.py corriendo (pgrep -fl archivar.py). Cuando termine, correr make procesar.")
     hechos = cargar_estado()
     notas = [json.loads(l) for l in NOTICIAS.open(encoding="utf-8")]
     if a.wayback:
@@ -209,7 +231,7 @@ def main():
                       and not hechos[n["guid"]]["wayback"]]
     else:
         pendientes = [n for n in notas if n["guid"] not in hechos
-                      or hechos[n["guid"]]["texto"] == "sin enlace real"
+                      or hechos[n["guid"]]["texto"] in ("sin enlace real", "http 0")  # http 0: falló la red
                       or (a.reintentar and hechos[n["guid"]]["texto"] != "ok")]
     pendientes.sort(key=lambda n: n["fecha"], reverse=True)  # lo más reciente primero
     if a.primero_ataques:
@@ -223,7 +245,7 @@ def main():
     print(f"{len(pendientes)} notas por {'copiar en Wayback' if a.wayback else 'archivar'} "
           f"({len(hechos)} en el registro)")
     t0 = time.time()
-    espera, seguidas = ESPERA_INICIAL, 0
+    espera, seguidas, frenos = ESPERA_INICIAL, 0, 0
     i = 0
     while i < len(pendientes):
         n = pendientes[i]
@@ -231,6 +253,13 @@ def main():
         if a.wayback:
             e = hechos[n["guid"]]
             e["wayback"], e["wayback_estado"] = wayback(e["url_real"])
+            frenos = frenos + 1 if e["wayback_estado"] == "error 429" else 0
+            if frenos == 3:
+                guardar_estado(hechos)
+                print("Internet Archive limitó las consultas (429) tres veces seguidas. Se detiene; seguir otro día.")
+                break
+            if frenos:
+                time.sleep(ESPERA_WAYBACK)
         else:
             try:
                 e = archivar_texto(n, hechos)

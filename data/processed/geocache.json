@@ -434,6 +434,7 @@
 "nombre": "Avenida Comandante Pérez Salmón, Condominio Villanova 2, Callao, Lima Metropolitana, Callao, 07011, Perú"
 }
 ],
+"Avenida Dos de Mayo, Callao, Lima, Perú": [],
 "Avenida Dos de Mayo, Villa El Salvador, Lima, Perú": [],
 "Avenida Dos, Callao, Lima, Perú": [],
 "Avenida Dos, Villa El Salvador, Lima, Perú": [],
@@ -1378,6 +1379,7 @@
 }
 ],
 "Avenida Óscar R, Cercado de Lima, Lima, Perú": [],
+"Calle 15 de Agosto, Cercado de Lima, Lima, Perú": [],
 "Calle Antonio, San Martín de Porres, Lima, Perú": [
 {
 "lat": -12.010981,
@@ -1524,6 +1526,7 @@
 "nombre": "jirón Juan Crespo y Castillo, Urbanización Industrial Wiese, Lima, Lima Metropolitana, Lima, 07006, Perú"
 }
 ],
+"Jirón Crespo, Cercado de Lima, Lima, Perú": [],
 "Jirón Educación, Independencia, Lima, Perú": [
 {
 "lat": -11.9912913,
@@ -1544,6 +1547,7 @@
 "Jirón Miro Quesada, Callao, Lima, Perú": [],
 "Jirón Miro Quesada, Villa El Salvador, Lima, Perú": [],
 "Jirón Miroquesada, Callao, Lima, Perú": [],
+"Jirón Miró Quesada, Callao, Lima, Perú": [],
 "Jirón Pérez de Tudela, Cercado de Lima, Lima, Perú": [],
 "Jirón Pérez, Cercado de Lima, Lima, Perú": [],
 "Jirón Saco Oliveros, Cercado de Lima, Lima, Perú": [],
@@ -1579,6 +1583,7 @@
 "Paradero Próceres de San Juan de Miraflores, San Juan de Miraflores, Lima, Perú": [],
 "Paradero Senati, Los Olivos, Lima, Perú": [],
 "Paradero Soyuz, Santiago de Surco, Lima, Perú": [],
+"Paradero Tres Regiones, Puente Piedra, Lima, Perú": [],
 "Paradero Vega, Carabayllo, Lima, Perú": [],
 "Paradero Velasco, Comas, Lima, Perú": [],
 "Paradero de Acho, Lima, Perú": [],
@@ -1620,6 +1625,23 @@
 "Paradero de Miraflores Luego, San Juan de Miraflores, Lima, Perú": [],
 "Paradero de Pro, Los Olivos, Lima, Perú": [],
 "Paradero de Puente Nuevo, Cercado de Lima, Lima, Perú": [],
+"Paradero de SJL, San Juan de Lurigancho, Lima, Perú": [
+{
+"lat": -11.9559808,
+"lon": -76.9932873,
+"nombre": "Paradero 16 Avenida Bayovar, Avenida José Carlos Mariátegui, Arriba Perú, Bayóvar, San Juan de Lurigancho, Lima, Lima Me"
+},
+{
+"lat": -11.9684967,
+"lon": -76.9697751,
+"nombre": "Paradero de los Rojos y Paradero de Mini vans., Avenida Héroes del Cenepa, Santa María, San Juan de Lurigancho, Lima, Li"
+},
+{
+"lat": -11.9663197,
+"lon": -77.0073261,
+"nombre": "Paradero 2 de huascar., Avenida La Libertad, Urbanización Los Jazmines, Huáscar, San Juan de Lurigancho, Lima, Lima Metr"
+}
+],
 "Paradero de Villa Poeta, Pachacámac, Lima, Perú": [],
 "Paradero de la Panamericana Sur, San Juan de Miraflores, Lima, Perú": [],
 "Parque Cahuide, Ate, Lima, Perú": [
@@ -1722,7 +1744,20 @@
 "nombre": "Puente Provisional Ingreso al Aeropuerto, Avenida Morales Duarez, Todos Unidos, Callao, Lima Metropolitana, Callao, 0702"
 }
 ],
+"Puente Morales Duárez, Cercado de Lima, Lima, Perú": [],
 "Puente Nuevo, Cercado de Lima, Lima, Perú": [],
+"Puente Nuevo, El Agustino, Lima, Perú": [
+{
+"lat": -12.0298581,
+"lon": -76.9998979,
+"nombre": "Puente Nuevo, Avenida 1 de Mayo, Urbanización Residencial Primavera, El Agustino, Lima, Lima Metropolitana, Lima, 15401,"
+},
+{
+"lat": -12.0297256,
+"lon": -76.9998897,
+"nombre": "Puente Nuevo, Vía de Evitamiento, Urbanización Residencial Primavera, El Agustino, Lima, Lima Metropolitana, Lima, 15401"
+}
+],
 "Puente Nuevo, Lima, Perú": [
 {
 "lat": -12.0298581,

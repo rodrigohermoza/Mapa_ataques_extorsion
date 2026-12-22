@@ -32,8 +32,8 @@
 - [x] Óvalo Cocharcas 19-nov: SJM y VES eran el mismo hecho (2026-12-07, D-18).
 - [x] Proponer rutas a los ataques sin código (2026-12-05, D-13): `proponer_rutas.py`. De 161, 10 tienen propuesta (3 de confianza alta); 134 no tienen ninguna pista además del distrito. Mejorará conforme se archiven textos.
 - [ ] Opcional: pedir a la ATU la ficha correcta de la ruta 1030 (P-09).
-- [ ] Archivar el texto de todas las notas (`make archivar-largo`, D-09): 334 textos de 5 549 notas al 19-dic-2026; Google frena cada ~200 notas (P-08, P-12). Volver a correr dejando pasar unas horas (~6 h con pausa de 8 s; se puede cortar y retomar).
-- [ ] Copias en Internet Archive (por partes de 100, ~50 min cada una: `python3 -I scripts/archivar.py --wayback --primero-ataques --limite 100 > data/raw/wayback_parteN.log 2>&1` en segundo plano). Al 18-dic-2026: 443 de 580 notas con enlace real tienen copia; 131 se archivaron el 19-dic y aún no pasan por Wayback, y 6 dan error (4 de TV Perú, 1 de Radio Nacional y 1 de Willax). Los errores 520 de Internet Archive se reintentan solos en la siguiente parte.
+- [ ] Archivar el texto de todas las notas (`make archivar-largo`, D-09): 338 textos de 5 617 notas al 22-dic-2026; Google frena cada ~200 notas (P-08, P-12). Volver a correr dejando pasar unas horas (~6 h con pausa de 8 s; se puede cortar y retomar).
+- [ ] Copias en Internet Archive (por partes de 100, ~50 min cada una: `python3 -I scripts/archivar.py --wayback --primero-ataques --limite 100 > data/raw/wayback_parteN.log 2>&1` en segundo plano). Al 22-dic-2026: 433 de 586 notas con enlace real tienen copia; 137 aún no pasan por Wayback y 16 se reintentan: 10 copias que eran de otra noticia (P-18) y 6 que dan error (4 de TV Perú, 1 de Radio Nacional y 1 de Willax). Los errores 520 de Internet Archive se reintentan solos en la siguiente parte.
 - [ ] Ver si se puede sacar el texto de La República (página armada con JavaScript); por ahora solo Wayback.
 - [ ] Opcional: trazados de OSM para las ~53 rutas que existen.
 - [x] Mapa: distritos coloreados, cambio entre años, tendencia de 3 meses y tabla por año (2026-12-05, D-15).
@@ -70,3 +70,9 @@
 
 ## Tras `make diario` del 18-dic-2026
 - [x] SJM, 16-dic-2026: la nota de Exitosa sobre un chofer de EMTRATASA (E.T. Tablada, "La 12") se une al asesinato del chofer de la 12 de Noviembre (15-dic), por decisión del autor (2026-12-18): a las dos empresas les dicen "La 12" y ningún otro medio informa de un segundo asesinato. Si aparece uno, se separan.
+
+## Tras la auditoría del 22-dic-2026 (P-18, D-25)
+- [ ] 5-feb-2025: "balean bus lleno de pasajeros en Lurín y dejan varios heridos" (Infobae) y "Balean bus en Chorrillos a un día del paro" (Exitosa) entran como hechos propios. Podrían ser el bus de Chama atacado ese día en Pachacámac; los titulares no lo aclaran y no hay textos archivados.
+- [ ] 1-nov-2025, Chorrillos: "Chofer de la Línea T es baleado" (La República) se quita con el descarte de la suspensión de la Línea T. Parece el mismo ataque que el de la línea 52 de ese día; confirmar.
+- [ ] "La Estrella" (Ancón, 18-feb-2026, y otro) cruza con rutas de tres empresas de nombre parecido; revisar el reparto.
+- [ ] Interprovinciales: el filtro bota los titulares que dicen "interprovincial", así que `ataques.csv` no los tiene todos (D-14). No afecta al mapa.

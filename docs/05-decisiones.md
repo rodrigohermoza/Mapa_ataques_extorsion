@@ -302,3 +302,18 @@ Siete agentes Sonnet de solo lectura revisaron el código, las rutas, las ubicac
 - **Empresa o distrito completados** en 10 hechos, y el explosivo del paradero de Carabayllo (14-ene-2026) marcado como local.
 - **Decisiones del autor (2026-12-18):** El Rápido y JC Bus (SMP, 14 y 15-feb-2026) quedan como dos hechos; el conductor de la av. Canta (Callao, 19-jul-2025) se descarta; Vipusa en SJM (1 y 2-oct-2025) queda como un hecho.
 - **Resultado:** 365 → **356 hechos** (341 urbanos en el mapa). Cobertura sin mototaxis ni taxis: 94 % → **92 %** (151/164): baja porque algunos casos contaban de más.
+
+## D-25 — Qué cuenta como víctima, y rediseño de la página
+**Fecha:** 2026-12-22 · **Estado:** aplicado en local (el autor pidió buscar errores y simplificar la página)
+
+- **Víctimas** (`hay_lesion` en `extraer.py`): un vehículo no es una víctima. "Bus baleado" ya no cuenta como herido; "chofer baleado" y "balean a chofer" sí, salvo que un titular diga que salió ileso. Solo la primera regla bajaba la cobertura a 88 %; con las dos y las notas recuperadas queda en 95 %.
+- **Paros y vigilantes:** una nota que nombra un paro o a un vigilante se acepta si el titular dice claramente que hubo un ataque ("balean", "asesinan", "matan"…).
+- **Todas las notas:** `ataques.csv` guarda todas las direcciones de cada hecho (antes 5), para ubicarlo y archivarlo mejor. El mapa sigue mostrando 3.
+- **Página** (`scripts/mapa_plantilla.html`, separada de `mapa.py`):
+  - el buscador va primero y encuentra rutas, apodos, empresas y distritos;
+  - el mapa muestra una sola variable a la vez; antes mezclaba distritos, rutas y puntos;
+  - los puntos van en negro o blanco para que se lean sobre el color del distrito;
+  - las opciones avanzadas y el método quedan plegados, y "repartidos 1/n" se explica con palabras;
+  - los enlaces dicen el medio en vez de "nota 1".
+- **Se quitó:** "solo límites" y "ocultar" distritos, los círculos por distrito (salvo Santa Anita y La Punta, sin polígono), la línea de promedio de 3 meses del histograma (la cifra sigue en Evolución), el RUC en el detalle y el borde punteado de los ataques a locales (ahora lo dice el detalle).
+- La página no enlaza al repositorio: la dirección de GitHub lleva datos del autor (D-11).

@@ -60,6 +60,8 @@ LUGAR = re.compile(rf"\b({TIPO})\s+{NOMBRE}")
 # vías de muchos km: decir solo "en la Panamericana" no ubica el ataque
 SIN_NOMBRE = {"panamericana", "panamericana norte", "panamericana sur", "carretera central", "ramiro prialé",
               "ramiro priale", "vía expresa", "via expresa"}
+# Nominatim solo conoce una vía homónima en otra zona del distrito (la del Callao centro, con Miró Quesada, no sale)
+HOMONIMOS = {("CALLAO", "AVENIDA 2 DE MAYO"), ("CALLAO", "AVENIDA DOS DE MAYO")}
 NO_LUGAR = {"PUENTE PIEDRA", "SJL", "VES", "SMP", "LIMA", "CALLAO"}
 
 
@@ -221,6 +223,25 @@ def textos_por_ataque():
 
 
 # ---------- Nominatim ----------
+_COMUNES = set("DE DEL LA LAS LOS EL Y AVENIDA JIRON CALLE OVALO PARADERO PUENTE PLAZA URBANIZACION MERCADO".split())
+_NUMEROS = {"UNO": "1", "DOS": "2", "TRES": "3", "CINCO": "5", "OCHO": "8", "NUEVE": "9"}
+
+
+def mismo_lugar(pedido, devuelto):
+    """Nominatim a veces devuelve otra vía que comparte una palabra ("José Gá…" → "Malecón José Olaya", P-18).
+    Si comparte solo una parte del nombre, no es la misma. Si no comparte nada, es un nombre alternativo de
+    OpenStreetMap ("Pista Nueva" → "Defensores de Lima") y vale."""
+    pals = lambda s: {_NUMEROS.get(w, w) for w in re.findall(r"[A-Z0-9]+", norm(s))} - _COMUNES
+    a, b = pals(pedido), pals(devuelto.split(",")[0])
+    return a <= b or not a & b
+
+
+def guardar_cache(cache):
+    tmp = CACHE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(cache, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+    tmp.replace(CACHE)
+
+
 def geocodificar(consulta, cache, estado):
     if consulta in cache:
         return cache[consulta]
@@ -236,8 +257,16 @@ def geocodificar(consulta, cache, estado):
         res = [{"lat": float(x["lat"]), "lon": float(x["lon"]), "nombre": x.get("display_name", "")[:120]}
                for x in json.loads(r.stdout)]
     except (ValueError, KeyError, TypeError):
-        return None  # error de red o límite: no se guarda, se reintenta otra vez
+        # error de red o límite: no se guarda, se reintenta en otra corrida
+        estado["fallos"] = estado.get("fallos", 0) + 1
+        if estado["fallos"] >= 3:
+            estado["sin_red"] = True
+            print("  AVISO: Nominatim falló 3 veces seguidas; el resto de lugares nuevos queda para otra corrida")
+        return None
+    estado["fallos"] = 0
     cache[consulta] = res
+    if estado["consultas"] % 10 == 0:
+        guardar_cache(cache)  # si se corta la corrida, no se repiten las consultas
     return res
 
 
@@ -285,10 +314,11 @@ def main():
             nom_d = NOMBRE_MAPA.get(d, a["distrito"])
             for lugar in lugares(" \n".join(ts))[:4]:
                 resto = re.sub(r"^(?:de|del)\s+", "", lugar.split(" ", 1)[1]) if " de" in lugar else ""
-                if ALIAS.get(norm(resto), norm(resto)) in distritos:
+                if ALIAS.get(norm(resto), norm(resto)) in distritos or norm(resto) in NO_LUGAR \
+                        or (d, norm(lugar)) in HOMONIMOS:
                     continue  # "paradero de Comas" no dice dónde: es solo el distrito
                 res = geocodificar(f"{lugar}, {nom_d}, Lima, Perú", cache, estado) or []
-                ok = [r for r in res if en_distrito(r["lon"], r["lat"], d)]
+                ok = [r for r in res if en_distrito(r["lon"], r["lat"], d) and mismo_lugar(lugar, r["nombre"])]
                 cods = [c for c in a["codigos_ruta"].split() if c in rutas]
                 elegido = None
                 for r in ok:
@@ -306,7 +336,7 @@ def main():
             cods = [c for c in a["codigos_ruta"].split() if c in rutas]
             for lugar in lugares(" \n".join(ts))[:4] if cods else []:
                 res = geocodificar(f"{lugar}, Lima, Perú", cache, estado) or []
-                for r in res:
+                for r in (r for r in res if mismo_lugar(lugar, r["nombre"])):
                     dm = min(dist_a_ruta(r["lon"], r["lat"], rutas[c]) for c in cods)
                     if dm <= 500:  # más estricto: sin distrito no hay otro control
                         fila.update(lat=round(r["lat"], 5), lon=round(r["lon"], 5), precision="lugar",
@@ -316,7 +346,7 @@ def main():
                     break
         filas.append(fila)
 
-    CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+    guardar_cache(cache)
     with (P / "ataques_ubicados.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(filas[0]))
         w.writeheader()

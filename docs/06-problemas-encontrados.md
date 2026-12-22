@@ -155,3 +155,23 @@ Con 157 textos nuevos aparecieron lugares cortados o rotos:
 - **Problema:** los textos de El Comercio empiezan con "Empresa Editora El Comercio. Todos los derechos reservados". Al buscar la empresa en el texto (D-17), dos hechos quedaron con "editora el comercio". Además, el aviso ocupaba parte de los 800 caracteres que se leen.
 - **Solución:** `extraer.py` quita ese aviso antes de buscar (`AVISO_LEGAL`).
 - **Otro caso:** un titular con el apodo de un chofer entre comillas ("combi '…'") se tomó como empresa. Se corrigió a mano (Liventur). Al revisar hechos nuevos conviene desconfiar de las empresas que salen una sola vez y no cruzan con ninguna ruta.
+
+## P-18 — Errores hallados en la auditoría del 22-dic-2026
+**Fecha:** 2026-12-22 · **Estado:** corregidos
+
+**Datos**
+- **Asesinatos perdidos.** `queda_muerte=False` de la combi de Etfocam (29-sep-2026) se aplicaba también al chofer asesinado en el Callao el 2-oct, que estaba en el mismo hecho (26 de 38 notas). Un descarte borraba al vigilante de la W (30-jun-2026; se repite P-16). El colectivero del Cercado (16-oct-2026) estaba dentro de otro ataque. Se partieron.
+- **De Luxe y Translima** (13 y 14-ago-2025) eran un solo hecho; la nota de La República, que el filtro botaba por decir "paralizan", mostró que son dos.
+- **Víctimas mal contadas** y notas botadas por el filtro: ver D-25.
+- **Lugar equivocado:** Nominatim devolvía otra vía que comparte una palabra ("José Gá…" → "Malecón José Olaya", a 14 km). Ahora el nombre debe coincidir (`mismo_lugar`). La av. Dos de Mayo del Callao centro no está en Nominatim y se descarta la homónima.
+- **`validacion.md`** se generaba antes de acotar las rutas por distrito y mostraba códigos ya descartados. `validar.py` corre ahora después de `cruce_rutas.py`.
+
+**Procesos**
+- **Ventanas perdidas:** `--diario` retoma desde la última nota de cualquier consulta; si una consulta fallaba, sus días no se volvían a pedir. Ahora quedan en `data/raw/ventanas_pendientes.json` (solo en disco) y se piden primero en la siguiente corrida, también si se corta con Ctrl+C.
+- **Copias de otra noticia:** RPP y Exitosa redirigen notas viejas, y Facebook a su página de acceso; `archivar.py` lo aceptaba. Ahora compara la dirección (`misma_nota`).
+- **Dos corridas a la vez** de `archivar.py` se borraban lo guardado: la segunda se detiene con un aviso.
+- **Límites de uso:** ante un 429 de Internet Archive espera 5 min y para al tercero seguido; Nominatim para tras 3 fallos y guarda su caché cada 10 consultas.
+- Las descargas cortadas ya no pasan por completas, y los fallos de red ("http 0") se reintentan solos.
+
+**Página**
+- Santa Anita no tiene polígono (P-11) y la vista por defecto ocultaba los círculos: 13 de sus 14 ataques no se veían. Ahora sale como un círculo con el color de su clase.

@@ -10,7 +10,7 @@ Generado por `scripts/cruce_rutas.py` (`make procesar`). Fuente: respuesta SAIP 
 | Rutas sin ficha técnica válida | 1030 (el PDF «RUTA 1030» que envió la ATU es copia de la ficha 1130) |
 | Rutas con ida y vuelta | 445 de 445 |
 | Coordenadas dentro de Lima y Callao | sí (lat -12.494 a -11.726, lon -77.176 a -76.667) |
-| Ataques con rutas candidatas acotadas al distrito del ataque (D-13) | 72 |
+| Ataques con rutas candidatas acotadas al distrito del ataque (D-13) | 74 |
 | Longitud del trazado vs. campo LONGITUD (±5 %) | 440 de 445 coinciden |
 | Código antiguo distinto entre Plan 2024 y shapefile | 0  |
 | Catálogo unificado | 494 rutas: 413 vigentes, 32 nuevas, 49 retiradas |
@@ -27,10 +27,10 @@ Rutas cuya longitud no cuadra (km): en todas, la ficha técnica coincide con el 
 
 ## Cruce con ataques
 
-- Ataques: 366; con código de ruta: 188; con al menos una ruta con trazado: 188.
-- Peso repartido entre rutas: 188.0 (debe ser igual a 188).
+- Ataques: 374; con código de ruta: 192; con al menos una ruta con trazado: 192.
+- Peso repartido entre rutas: 192.0 (debe ser igual a 192).
 - Rutas retiradas que aparecen en ataques (sin trazado actual): ninguna.
-- Rutas con algún ataque: 126 de 494.
+- Rutas con algún ataque: 128 de 494.
 
 ### 15 rutas con más ataques (ponderados)
 
@@ -64,10 +64,10 @@ Rutas cuya longitud no cuadra (km): en todas, la ficha técnica coincide con el 
 | EMPRESA DE TRANSPORTES Y SERVICIOS NUEVA AMERICA S.A. | 20160058430 | 3 | 5.00 | 5 |
 | EMPRESA DE TRANSPORTES UNIDOS DE PASAJEROS S.A 73 | 20134161176 | 3 | 5.00 | 5 |
 | EMPRESA DE TRANSPORTES UNIDOS SOCIEDAD ANONIMA  - ETUSA | 20123526385 | 3 | 4.50 | 5 |
+| EMPRESA DE TRANSPORTES LA UNIDAD DE VILLA S.A. | 20142622701 | 4 | 4.00 | 4 |
 | EMPRESA TRANSP. SALAMANCA PARRAL S.A. | 20109580083 | 1 | 4.00 | 4 |
 | EMPRESA DE TRANSPORTES 41 S.A. | 20136831314 | 1 | 4.00 | 4 |
 | EMPRESA DE TRANSPORTES Y SERVICIOS MULTIPLES SAN GENARO S.A. | 20160314452 | 3 | 4.00 | 4 |
 | EMPRESA DE TRANSP Y SERVIC EL RAPIDO S.A | 20123356366 | 2 | 3.67 | 8 |
 | EMPRESA DE SERVICIOS MULTIPLES "EL CONDOR" SOCIEDAD ANONIMA  | 20258494696 | 1 | 3.50 | 7 |
 | EMPRESA DE TRANSPORTES  LAS FLORES  S.A. | 20172781005 | 1 | 3.50 | 4 |
-| CORPORACION ROMA INTERNATIONAL SOCIEDAD ANONIMA CERRADA | 20543857492 | 2 | 3.00 | 3 |

@@ -23,6 +23,7 @@ import xml.etree.ElementTree as ET
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 SALIDA = RAIZ / "data" / "raw" / "noticias.jsonl"
+PENDIENTES = RAIZ / "data" / "raw" / "ventanas_pendientes.json"  # solo en disco: lo que falló o quedó a medias
 PARAMS = json.loads((RAIZ / "params.json").read_text(encoding="utf-8"))
 CONSULTAS = PARAMS["consultas"]
 PAUSA = PARAMS.get("pausa_segundos", 1.5)
@@ -75,6 +76,19 @@ def cargar_vistos():
         for linea in SALIDA.open(encoding="utf-8"):
             vistos.add(json.loads(linea)["guid"])
     return vistos
+
+
+def leer_pendientes():
+    return [tuple(x) for x in json.loads(PENDIENTES.read_text(encoding="utf-8"))] if PENDIENTES.exists() else []
+
+
+def anotar_pendientes(ventanas):
+    if not ventanas:
+        PENDIENTES.unlink(missing_ok=True)
+        return
+    tmp = PENDIENTES.with_suffix(".tmp")
+    tmp.write_text(json.dumps(ventanas, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp.replace(PENDIENTES)
 
 
 def guardar(notas, vistos, consulta_id):
@@ -136,17 +150,31 @@ def main():
         a.desde = (dt.date.fromisoformat(ultima) - dt.timedelta(days=3)) if ultima \
             else dt.date.today() - dt.timedelta(days=7)
         print(f"Actualizando desde {a.desde} (última nota: {ultima})")
-    if a.desde:
-        d = a.desde
-        while d < a.hasta:
-            h = min(d + dt.timedelta(days=7), a.hasta)
-            nuevas = sum(ventana(cid, c, d, h, vistos, fallos) for cid, c in consultas.items())
-            print(f"{d} → {h}: {nuevas} nuevas (total {len(vistos)})", flush=True)
-            d = h
-    else:
+    if not a.desde:
         ap.error("usar --diario o --desde AAAA-MM-DD")
+    # --diario retoma desde la última nota de CUALQUIER consulta: si una falló o se cortó la corrida, sus días
+    # no se volvían a pedir. Por eso cada ventana queda anotada hasta que responde (P-18).
+    plan, d = [v for v in leer_pendientes() if v[0] in CONSULTAS], a.desde
+    if plan:
+        print(f"Primero, {len(plan)} ventanas pendientes de otra corrida")
+    while d < a.hasta:
+        h = min(d + dt.timedelta(days=7), a.hasta)
+        plan += [(cid, d.isoformat(), h.isoformat()) for cid in consultas]
+        d = h
+    plan = list(dict.fromkeys(plan))
+    anotar_pendientes(plan)
+    nuevas = 0
+    for i, (cid, d1, d2) in enumerate(plan):
+        malas = []
+        nuevas += ventana(cid, CONSULTAS[cid], dt.date.fromisoformat(d1), dt.date.fromisoformat(d2), vistos, malas)
+        fallos += malas
+        anotar_pendientes([f for f in fallos if f[2]] + plan[i + 1:])
+        if i + 1 == len(plan) or plan[i + 1][1:] != (d1, d2):
+            print(f"{d1} → {d2}: {nuevas} nuevas (total {len(vistos)})", flush=True)
+            nuevas = 0
     if fallos:
-        print(f"Ventanas fallidas: {fallos}", file=sys.stderr)
+        print(f"AVISO: {len(fallos)} ventanas fallaron y se pedirán de nuevo en la próxima corrida: {fallos}",
+              file=sys.stderr)
 
 
 if __name__ == "__main__":

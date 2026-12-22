@@ -17,8 +17,8 @@ procesar:
 	$(PY) scripts/trazados_atu.py
 	$(PYV) scripts/fichas_atu.py
 	$(PY) scripts/extraer.py
-	$(PY) scripts/validar.py > /dev/null
 	$(PY) scripts/cruce_rutas.py
+	$(PY) scripts/validar.py > /dev/null  # después: cruce_rutas.py acota los códigos de ataques.csv
 	$(PY) scripts/ubicar.py
 	$(PY) scripts/proponer_rutas.py
 	$(PY) scripts/mapa.py

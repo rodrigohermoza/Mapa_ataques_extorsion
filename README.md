@@ -12,8 +12,8 @@ más; este proyecto intenta responder eso con datos abiertos.
 2. **Rutas:** la tabla oficial de rutas de la ATU (Plan Regulador 2024) y los trazados oficiales de las rutas
    autorizadas, obtenidos por la Ley de Transparencia (Ley 27806).
 3. **Cruce:** cada ataque con empresa se une a su código de ruta y a su recorrido.
-4. **Validación:** se compara con los totales del Ministerio Público. Cubre unos 7 de cada 10 ataques con víctimas a
-   buses y combis.
+4. **Validación:** se compara con los totales del Ministerio Público. La base tiene 156 ataques con
+   víctimas frente a los 164 oficiales comparables (agosto de 2024 a mayo de 2026, sin mototaxis ni taxis).
 
 El análisis es **agregado** (por línea y zona): no identifica a víctimas ni a autores.
 
