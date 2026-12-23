@@ -290,5 +290,7 @@
 - **Rediseño de la página (D-25):** buscador arriba, una sola cosa en el mapa según la pestaña (Distritos, Rutas, Empresas, Evolución) y detalle con botón Volver. Revisado en el navegador: escritorio y celular, claro y oscuro, sin errores en la consola.
 - 8 consultas nuevas a Nominatim. Nada instalado ni descargado. Agentes: 2 (`docs/08-agentes.md`).
 - **Publicado** con aprobación del autor (commit `07c2bec`): la página en línea quedó idéntica a `results/mapa.html`.
-- **Wayback, parte 7:** lanzada el 22-dic a las 18:02 en segundo plano (100 notas; avance en `data/raw/wayback_parte7.log`). A las 18:14 iba en 15: 10 copias nuevas, 3 que ya existían y 2 errores (520 y 503). Falta contar el resultado y subir `data/raw/archivo.jsonl`.
-- **Para retomar:** cerrar la parte 7 y lanzar la 8 con lo que quede; `make diario` el fin de semana; `make archivar-largo`; ataques por habitante (requiere aprobar la descarga del INEI).
+- **Wayback, parte 7** (22-dic, 18:02 a ~23:03): de 100 notas, **58 con copia** (32 nuevas y 26 que ya existían) y 42 sin ella: 18 "error 0" (sin respuesta), 11 "520", 9 que redirigen a otra noticia, 2 "503", 1 "404" y 1 "523". Total: **491 de 586** (antes 433).
+  - Tardó 5 h porque la Mac durmió desde las 18:42 (tapa cerrada, con batería); probablemente también explica los "error 0".
+  - De las 10 copias que eran de otra noticia (P-18): 3 ya tienen la correcta, 6 vuelven a redirigir y 1 dio "error 0". Las 491 copias guardadas apuntan a su nota (comprobado con `misma_nota`).
+- **Para retomar:** lanzar la parte 8 de Wayback (95 notas), con la Mac enchufada y la tapa abierta; `make diario` el fin de semana; `make archivar-largo`; ataques por habitante (requiere aprobar la descarga del INEI).
