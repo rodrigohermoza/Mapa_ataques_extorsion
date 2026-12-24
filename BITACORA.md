@@ -294,3 +294,13 @@
   - Tardó 5 h porque la Mac durmió desde las 18:42 (tapa cerrada, con batería); probablemente también explica los "error 0".
   - De las 10 copias que eran de otra noticia (P-18): 3 ya tienen la correcta, 6 vuelven a redirigir y 1 dio "error 0". Las 491 copias guardadas apuntan a su nota (comprobado con `misma_nota`).
 - **Para retomar:** lanzar la parte 8 de Wayback (95 notas), con la Mac enchufada y la tapa abierta; `make diario` el fin de semana; `make archivar-largo`; ataques por habitante (requiere aprobar la descarga del INEI).
+
+## 2026-12-24 · Sesión 14: página para quien entra por primera vez, casos contra el texto y fuentes nuevas (D-26, P-19)
+- El autor pidió rediseñar la página para un visitante nuevo, revisar los casos, mejorar el código y buscar fuentes más fáciles de verificar, con subagentes. Se trabajó sobre una copia y se le presentó antes de aplicar; aprobó publicarla el mismo día.
+- **Página (D-26):** ahora se lee de arriba abajo: qué pasa, buscador, si va en aumento, dónde, lista de ataques y cómo se sabe. Cada distrito, línea y empresa tiene ficha con dirección propia. Pesa 0.6 MB (antes 2.9); los recorridos van aparte en `results/rutas.js`.
+- **Casos:** los 99 hechos con texto archivado se contrastaron con sus notas. 34 hechos corregidos (25 fechas, 5 víctimas, 6 roles, 3 empresas, 1 distrito, 1 local) y 1 descartado (chofer de una empresa de encomiendas). Quedan 275 hechos sin texto que contrastar.
+- **Código (P-19):** "sin dejar heridos", "línea 50"/"línea 505", 22 rutas sin apodo en el buscador, y `make probar`.
+- **Resultado:** 374 → **373 hechos** (358 urbanos: 65 con lugar, 287 por distrito, 6 sin ubicar), **133 con muerte**. Frente al Ministerio Público: 156 ataques con víctimas contra 164 comparables.
+- **Fuentes:** ver E en `docs/04-datos-fuentes.md`. No hay una base abierta, oficial y por hecho.
+- Sin consultas a Nominatim. Nada instalado. Una herramienta de lectura guardó sola un PDF de 1.8 MB en la carpeta temporal de la sesión; no se abrió ni entró al proyecto. Agentes: 4 (`docs/08-agentes.md`).
+- **Para retomar:** Wayback parte 8 (el autor pidió no lanzarla todavía); decidir las fuentes nuevas; dudas de `docs/07-pendientes.md`.

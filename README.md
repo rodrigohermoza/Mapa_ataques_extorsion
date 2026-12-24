@@ -12,8 +12,9 @@ más; este proyecto intenta responder eso con datos abiertos.
 2. **Rutas:** la tabla oficial de rutas de la ATU (Plan Regulador 2024) y los trazados oficiales de las rutas
    autorizadas, obtenidos por la Ley de Transparencia (Ley 27806).
 3. **Cruce:** cada ataque con empresa se une a su código de ruta y a su recorrido.
-4. **Validación:** se compara con los totales del Ministerio Público. La base tiene 156 ataques con
-   víctimas frente a los 164 oficiales comparables (agosto de 2024 a mayo de 2026, sin mototaxis ni taxis).
+4. **Comparación:** se pone al lado de los totales del Ministerio Público. La base tiene 156 ataques con
+   víctimas frente a los 164 oficiales comparables (agosto de 2024 a mayo de 2026, sin mototaxis ni taxis). Son
+   cantidades parecidas; no se ha comparado caso por caso.
 
 El análisis es **agregado** (por línea y zona): no identifica a víctimas ni a autores.
 
@@ -22,6 +23,7 @@ Solo Python estándar, más `pypdf` para leer los PDF de la ATU.
 ```bash
 make diario     # trae noticias nuevas y regenera todo
 make procesar   # solo regenera tablas y mapa
+make probar     # revisa reglas, correcciones y página
 ```
 Resultados en `results/`. Documentación, decisiones y límites en [`docs/`](docs/README.md); estado actual en
 [`docs/00-retomar.md`](docs/00-retomar.md).

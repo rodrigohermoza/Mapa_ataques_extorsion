@@ -51,7 +51,7 @@ def main():
     lin = ["# Validación contra el Ministerio Público", "",
            f"Hechos en la base: **{len(filas)}** (todas las fechas).", "",
            "## Por periodo (comparable: ago-2024 a may-2026)", "",
-           "| Periodo | Base propia (con víctimas) | Ministerio Público (con víctimas) | Cobertura |", "|---|---|---|---|"]
+           "| Periodo | Base propia (con víctimas) | Ministerio Público (con víctimas) | Base / oficial |", "|---|---|---|---|"]
     por_p = collections.Counter(periodo(f["fecha"]) for f in filas if f["con_victimas"] == "True")
     for p, o in OFICIAL_PERIODO.items():
         lin.append(f"| {p} | {por_p[p]} | {o} | {por_p[p] / o:.0%} |")
@@ -60,6 +60,8 @@ def main():
     lin.append(f"| **Total** | **{tot_b}** | **{tot_o}** | **{tot_b / tot_o:.0%}** |")
     sin_moto = tot_o - 45 - 5  # el boletín cuenta 45 ataques a mototaxis y 5 a taxis; aquí no se buscan
     lin.append(f"| Total sin mototaxis ni taxis | {tot_b} | {sin_moto} | **{tot_b / sin_moto:.0%}** |")
+    lin += ["", "Es un cociente de cantidades, no una comparación caso por caso: un ataque que falta aquí puede quedar "
+            "compensado por otro que el Ministerio Público no cuenta. No dice qué parte de los ataques oficiales está en la base (P-19)."]
     sin_v = sum(1 for f in filas if periodo(f["fecha"]) and f["con_victimas"] != "True")
     loc_v = sum(1 for f in filas if periodo(f["fecha"]) and f["con_victimas"] == "True" and f.get("blanco") == "local")
     loc = sum(1 for f in filas if f.get("blanco") == "local")

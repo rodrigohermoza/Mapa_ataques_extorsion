@@ -101,6 +101,8 @@ _PER = r"(?:chofer\w*|conductor\w*|cobrador\w*|colectivero\w*|transportista\w*|p
 def hay_lesion(t):
     """LESION, pero "bus baleado" no es un herido (P-18): en cada "baleado" manda el sustantivo más cercano
     hacia atrás. "Chofer de bus baleado" sí cuenta; "bus lleno de pasajeros fue baleado", no."""
+    t = re.sub(r"\b(?:sin (?:dejar |causar |registrar )?|no (?:hubo|dejo|hay|se reportan|se registraron) )(?:personas )?"
+               r"(?:herid|victima|lesionad)\w*", " ", t)  # "sin dejar heridos" (P-19)
     t = re.sub(rf"\b(?:llen\w+ de|replet\w+ de|con|recogia) pasajer\w+(?: a bordo)?", " ", t)
     t = re.sub(rf"\b({_PER}) (?:de|del|en) (?:un |una |la |el )?{_VEH}\b", r"\1", t)
 
@@ -253,7 +255,8 @@ def unir_a_mano(hechos):
     Un grupo de una sola fila no une nada: solo corrige la fecha o el distrito de ese hecho.
     `queda_muerte` (True/False, opcional) fija si hubo muerte cuando el conteo de notas se equivoca.
     `queda_empresa` (opcional) fija la empresa cuando las notas no coinciden (gana sobre el titular).
-    `queda_victimas` (True/False, opcional) fija si hubo víctimas (muertos o heridos) cuando los titulares no lo dicen."""
+    `queda_victimas` (True/False, opcional) fija si hubo víctimas (muertos o heridos) cuando los titulares no lo dicen.
+    `queda_roles` (opcional, separados por ";"; "-" = ninguno) fija a quién alcanzó el ataque."""
     arch = pathlib.Path(__file__).resolve().parent.parent / "data" / "manual" / "hechos_unidos.csv"
     if not arch.exists():
         return hechos
@@ -291,6 +294,8 @@ def unir_a_mano(hechos):
                 destino["_muerte"] = final["queda_muerte"] == "True"
             if final.get("queda_victimas"):
                 destino["_victimas"] = final["queda_victimas"] == "True"
+            if final.get("queda_roles"):
+                destino["_roles"] = final["queda_roles"].strip("-")
             if final.get("queda_empresa"):
                 destino["_empresas"] = collections.Counter({SINONIMOS.get(final["queda_empresa"].replace(" ", ""), final["queda_empresa"]): len(destino["_notas"])})
         else:
@@ -361,6 +366,8 @@ def misma_empresa(a, b):
     if a == b:
         return True
     ka, kb = clave_empresa(a), clave_empresa(b)
+    if ka.startswith("linea") and kb.startswith("linea"):  # "línea 50" no es "línea 505" (P-19)
+        return ka == kb
     if ka == kb or (min(len(ka), len(kb)) >= 5 and (ka.startswith(kb) or kb.startswith(ka))):
         return True
     ca, cb = codigos_exactos(a), codigos_exactos(b)
@@ -490,7 +497,7 @@ def agrupar(notas):
             id=f"A-{i:04d}", fecha=h["fecha"], distrito=h["distrito"],
             empresa=h["_empresas"].most_common(1)[0][0] if h["_empresas"] else "",
             unidad=unidades.most_common(1)[0][0] if unidades else "",
-            roles=";".join(r for r, _ in roles.most_common()),
+            roles=h.get("_roles", ";".join(r for r, _ in roles.most_common())),
             # mayoría relativa: en hechos de muchas notas, una nota que cita otro crimen no basta
             hubo_muerte=h.get("_muerte", sum(x["muerte"] for x in ns) >= max(1, len(ns) / 4)),
             # si la muerte se fijó a mano en False, solo cuentan las notas con heridos (D-23)

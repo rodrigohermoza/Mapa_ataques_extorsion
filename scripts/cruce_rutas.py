@@ -44,6 +44,7 @@ def escribir(nombre, filas):
 def main():
     oficiales = {r["ruta"]: r for r in leer("rutas_oficiales.csv")}
     plan = {r["codigo"]: r for r in leer("rutas_atu.csv")}
+    blog = {r["codigo"]: r["apodos"] for r in leer("lineas.csv")}  # apodos de las rutas nuevas (1463+), que no están en el Plan (P-19)
     fichas = {r["ruta"]: r for r in leer("fichas_atu.csv")}
     ataques = leer("ataques.csv")
     geo = json.loads((P / "rutas_trazados.geojson").read_text(encoding="utf-8"))
@@ -57,7 +58,7 @@ def main():
             "ruta": cod, "estado": estado,
             "codigo_antiguo": (o or {}).get("codigo_antiguo") or p.get("codigo_antiguo", ""),
             "empresa": o["operador"] if o else p.get("empresa", ""),
-            "ruc": (o or {}).get("ruc", ""), "apodos": p.get("apodos_blog", ""),
+            "ruc": (o or {}).get("ruc", ""), "apodos": p.get("apodos_blog") or blog.get(cod, ""),
             "tipo_ruta": (o or {}).get("tipo_ruta", ""), "carroceria": (o or {}).get("carroceria", ""),
             "flota_requerida": (o or {}).get("flota_requerida", ""),
             "km_trazado": (o or {}).get("km_trazado", ""),

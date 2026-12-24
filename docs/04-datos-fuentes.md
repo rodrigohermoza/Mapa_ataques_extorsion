@@ -141,5 +141,19 @@ Vías para recopilar (todas gratis):
 - Cruce con ataques (sobrenombre del blog + razón social oficial): **176 de 215 ataques con empresa (82%) con código de ruta**. Sin cruce: Z Buss, El Mandarino, Etcimosa, Acorsa, Midivisa (no figuran en la tabla con ese nombre; pueden ser informales u operar con otra razón social).
 - **Fichas técnicas** (recorrido, flota, longitud por ruta): el Plan las enlaza a un SharePoint de la ATU (`atugobpe.sharepoint.com/sites/PLANREGULADORDERUTAS/...FICHAS TECNICAS`) que pide inicio de sesión (HTTP 403). Las versiones públicas están en gob.pe (Res. 282-2024: 15.7 MB; Res. 055-2025: 4.9 + 4.7 MB), pero la página bloquea el acceso (418) y no se encontró el enlace directo al CDN.
 
+## E. Fuentes revisadas el 2026-12-24
+No se halló una base abierta, oficial y por hecho. Las cifras usan definiciones distintas: no mezclarlas.
+
+| Fuente | Qué da | Acceso | Uso |
+|---|---|---|---|
+| RSS y sitemaps directos: [Andina](https://andina.pe/agencia/rss), [Infobae Perú](https://www.infobae.com/arc/outboundfeeds/rss/category/peru/), [La República](https://larepublica.pe/rss/sociedad.xml), [Trome](https://trome.com/arc/outboundfeeds/rss/?outputType=xml), [Exitosa](https://www.exitosanoticias.pe/sitemapNews.xml) | Titular, fecha y **enlace real**; solo horas o días recientes | Abierto, comprobado | Descubrir. RPP también tiene RSS, pero su robots.txt excluye a bots de IA |
+| [Mapa de Latina](https://latinanoticias.pe/lima/el-mapa-de-la-muerte-mas-de-220-ataques-a-balazos-contra-el-transporte-publico-en-lima-y-callao-en-el-ultimo-ano_20261018/) | 222 ataques por hecho, oct-2025 a oct-2026 | La nota no da la dirección del mapa (salió en un QR) | La mejor lista para comparar caso por caso, si se consigue |
+| [Observatorio del Crimen y la Violencia](https://www.observatoriodelcrimenylaviolencia.com/) (BCP y CHS) | 131 homicidios y tentativas contra transportistas (ene–may 2026) y 251 casos (ene–ago), nacional | Informes PDF (1.8 MB el 6.º). Visto en el navegador: no se encontró una base por hecho | Comparar totales |
+| Ministerio Público | 164 atentados del 1-ene al 27-oct-2026, 93 muertos ([Infobae](https://www.infobae.com/peru/2026/10/31/93-transportistas-asesinados-y-124-heridos-en-2026-mientras-bandas-criminales-recaudan-millones-mediante-extorsiones/)) | Solo por prensa; gob.pe bloquea (418) | Comparar totales |
+| Policía Nacional | Lima, ene–nov 2026: 171 atentados y 105 muertos ([Ojo](https://ojo.pe/ciudad/ataques-a-choferes-dejan-105-fallecidos-noticia/)) | Solo por prensa | Comparar totales |
+| SINADEF, denuncias del MININTER, ACLED, GDELT | No identifican estos ataques, o no se pudo comprobar | — | Poco útiles hoy |
+
+Las cifras de prensa las leyó un agente; cotejarlas antes de publicarlas.
+
 ## C. Capas de contexto
 - Límites distritales (INEI / GADM / OSM), población por distrito (censo 2017, INEI).

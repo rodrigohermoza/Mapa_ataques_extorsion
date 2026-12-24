@@ -317,3 +317,15 @@ Siete agentes Sonnet de solo lectura revisaron el código, las rutas, las ubicac
   - los enlaces dicen el medio en vez de "nota 1".
 - **Se quitó:** "solo límites" y "ocultar" distritos, los círculos por distrito (salvo Santa Anita y La Punta, sin polígono), la línea de promedio de 3 meses del histograma (la cifra sigue en Evolución), el RUC en el detalle y el borde punteado de los ataques a locales (ahora lo dice el detalle).
 - La página no enlaza al repositorio: la dirección de GitHub lleva datos del autor (D-11).
+
+## D-26 — Página pensada para quien entra por primera vez
+**Fecha:** 2026-12-24 · **Estado:** aplicado y publicado (el autor lo pidió y aprobó la publicación)
+
+- **Orden:** qué es esto y tres cifras (ataques, con muerte, últimos 30 días) → "¿Pasó en tu distrito o en tu línea?" → gráfico por mes con la conclusión en el título → dónde ocurren (lista y mapa) → lista de ataques → "¿Cómo sabemos esto?".
+- **Una ficha por distrito, ruta y empresa**, con dirección propia (`#distrito-comas`, `#ruta-1185`): se puede compartir y el botón de atrás funciona. Siempre cuenta todo el tiempo.
+- **Mapa:** el número va escrito sobre el distrito. En pantallas táctiles queda fijo hasta que se pide moverlo, para no atrapar el dedo. Los puntos salen solo en las fichas.
+- **Señal de respaldo:** cada ataque dice cuántos medios lo publicaron y enlaza la copia de Internet Archive si existe. No se usa la palabra "verificado": varios medios pueden repetir una sola fuente. Facebook va al final.
+- **Cuando no hay datos** dice "no encontramos noticias", no "no hubo ataques".
+- **Empresas:** se presentan como las atacadas, y se avisa que las más grandes aparecen más.
+- **Se quitó de la página** (sigue en los CSV): el selector de reparto 1/n, posibles o seguros (D-10; el color de las rutas sigue usando 1/n), los decimales, las rutas sin ataques, el avance ▶ (D-15), las listas "desde/hasta" (ahora se toca un mes) y la casilla para excluir locales (D-22; ahora es un filtro de la lista).
+- Referencias: Gun Violence Archive (cifras y fecha de corte), Mass Shooting Tracker (definir qué cuenta), Our World in Data (titulares que responden), CrimeMapping (buscar primero), Nielsen Norman Group (lista antes que mapa en el celular; máximo dos niveles).

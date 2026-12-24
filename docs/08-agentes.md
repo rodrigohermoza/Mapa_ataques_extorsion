@@ -21,3 +21,7 @@ Registro por agente: función, qué hizo, tokens y tiempo.
 | 2026-12-18 | Haiku (Explore) | Revisar hechos, lotes 7 a 9 | Ídem, 119 hechos (jun a dic-2026): 16 propuestas | 127 098 | 2 min 22 s |
 | 2026-12-22 | Sonnet (general) | Auditar extracción, validación y correcciones a mano | Sobre una copia y sin red: 10 errores confirmados y 2 sospechas (asesinatos perdidos, víctimas mal contadas, filtro) | 252 236 | 5 min 17 s |
 | 2026-12-22 | Sonnet (general) | Auditar recolección, archivo, ubicación y procesos | Ídem, con respuestas simuladas: 11 errores confirmados (copias de otra noticia, ventanas perdidas, corridas simultáneas) | 168 303 | 2 min 40 s |
+| 2026-12-24 | Sonnet (general) | Buscar ejemplos de diseño | Leyó 12 páginas de referencia y dio 8 recomendaciones; 10 sitios no abrieron | 95 423 | 1 min 47 s |
+| 2026-12-24 | Sonnet (general) | Buscar fuentes | Revisó observatorios, RSS, datos abiertos y prensa; sin base por hecho abierta | 143 603 | 2 min 32 s |
+| 2026-12-24 | Sonnet (general) | Auditar código y proceso | Sobre una copia: 5 errores pequeños, lectura correcta del 95 % y 5 mejoras | 184 914 | 3 min 5 s |
+| 2026-12-24 | Sonnet (general) | Contrastar casos con los textos | 99 hechos con texto: unas 45 correcciones propuestas; se aplicaron las comprobadas | 303 279 | 5 min 53 s |

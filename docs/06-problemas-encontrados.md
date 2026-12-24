@@ -175,3 +175,14 @@ Con 157 textos nuevos aparecieron lugares cortados o rotos:
 
 **Página**
 - Santa Anita no tiene polígono (P-11) y la vista por defecto ocultaba los círculos: 13 de sus 14 ataques no se veían. Ahora sale como un círculo con el color de su clase.
+
+## P-19 — Fechas de publicación, falsos heridos y rutas que no se encontraban
+**Fecha:** 2026-12-24 · **Estado:** corregidos
+
+- **Fecha:** muchos ataques ocurren de noche y se publican al día siguiente; 25 hechos tenían la fecha de la noticia. Corregidos con el texto en `hechos_unidos.csv`. Los hechos sin texto archivado pueden tener el mismo error de un día.
+- **"Sin dejar heridos"** contaba como herido (`hay_lesion`): 1 hecho.
+- **"Línea 50" y "línea 505"** se tomaban por la misma empresa (`misma_empresa`): 1 hecho juntaba dos notas ajenas.
+- **22 rutas nuevas (1463 a 1494) sin apodo:** "La 50", "El Triángulo" o "La Sol de Oro" no salían al buscarlas. `cruce_rutas.py` toma ahora el apodo de `lineas.csv` si la ruta no está en el Plan Regulador.
+- **El "95 % de cobertura" se leía mal:** es 156/164, un cociente de cantidades. No se comparó caso por caso, y las reglas se ajustaron mirando esa cifra. `validacion.md`, la página y los documentos ya lo dicen así.
+- **Sin pruebas automáticas:** `make probar` revisa las reglas, las correcciones a mano y la página; corre al final de `make procesar`.
+- **Los id `A-0001` cambian** al regenerar: no sirven para citar un hecho. Pendiente.
