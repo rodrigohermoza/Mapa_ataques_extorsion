@@ -10,7 +10,7 @@ Generado por `scripts/cruce_rutas.py` (`make procesar`). Fuente: respuesta SAIP 
 | Rutas sin ficha técnica válida | 1030 (el PDF «RUTA 1030» que envió la ATU es copia de la ficha 1130) |
 | Rutas con ida y vuelta | 445 de 445 |
 | Coordenadas dentro de Lima y Callao | sí (lat -12.494 a -11.726, lon -77.176 a -76.667) |
-| Ataques con rutas candidatas acotadas al distrito del ataque (D-13) | 73 |
+| Ataques con rutas candidatas acotadas al distrito del ataque (D-13) | 74 |
 | Longitud del trazado vs. campo LONGITUD (±5 %) | 440 de 445 coinciden |
 | Código antiguo distinto entre Plan 2024 y shapefile | 0  |
 | Catálogo unificado | 494 rutas: 413 vigentes, 32 nuevas, 49 retiradas |
@@ -27,8 +27,8 @@ Rutas cuya longitud no cuadra (km): en todas, la ficha técnica coincide con el 
 
 ## Cruce con ataques
 
-- Ataques: 373; con código de ruta: 192; con al menos una ruta con trazado: 192.
-- Peso repartido entre rutas: 192.0 (debe ser igual a 192).
+- Ataques: 374; con código de ruta: 193; con al menos una ruta con trazado: 193.
+- Peso repartido entre rutas: 193.0 (debe ser igual a 193).
 - Rutas retiradas que aparecen en ataques (sin trazado actual): ninguna.
 - Rutas con algún ataque: 129 de 494.
 

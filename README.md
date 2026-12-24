@@ -7,7 +7,7 @@ más; este proyecto intenta responder eso con datos abiertos.
 **Mapa:** https://rodrigohermoza.github.io/Mapa_ataques_extorsion/
 
 ## Cómo se arma
-1. **Ataques:** titulares de Google Noticias desde agosto de 2024. Las notas que cuentan el mismo hecho se agrupan y de
+1. **Ataques:** titulares de Google Noticias desde agosto de 2024 y, desde diciembre de 2026, los canales de cinco medios. Las notas que cuentan el mismo hecho se agrupan y de
    ellas se extraen el distrito y la empresa con reglas, sin IA. Cada nota se archiva por si el medio la borra.
 2. **Rutas:** la tabla oficial de rutas de la ATU (Plan Regulador 2024) y los trazados oficiales de las rutas
    autorizadas, obtenidos por la Ley de Transparencia (Ley 27806).

@@ -11,6 +11,13 @@
     "q5b_noroeste": "(chofer OR cobrador OR bus OR combi OR cúster) (balean OR asesinan OR atacan OR atentado) (\"San Martín de Porres\" OR \"Los Olivos\" OR Independencia OR Ventanilla)",
     "q5c_noroeste": "(chofer OR cobrador OR bus OR combi OR cúster OR colectivero) (balean OR asesinan OR atacan OR atentado) (\"Santa Rosa\" OR \"Mi Perú\" OR Ventanilla OR Ancón)"
   },
+  "canales": {
+    "directo_andina": ["Agencia Andina", "https://andina.pe/agencia/rss"],
+    "directo_infobae": ["Infobae", "https://www.infobae.com/arc/outboundfeeds/rss/category/peru/"],
+    "directo_republica": ["La República", "https://larepublica.pe/rss/sociedad.xml"],
+    "directo_trome": ["Trome.com", "https://trome.com/arc/outboundfeeds/rss/?outputType=xml"],
+    "directo_exitosa": ["Exitosa Noticias", "https://www.exitosanoticias.pe/sitemapNews.xml"]
+  },
   "pausa_segundos": 1.5,
   "pausa_google_segundos": 8,
   "pausa_wayback_segundos": 6,

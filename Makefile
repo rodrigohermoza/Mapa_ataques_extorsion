@@ -2,7 +2,7 @@
 PY = python3 -I
 PYV = .venv/bin/python -I  # venv del proyecto (pypdf)
 
-.PHONY: diario probar procesar historico archivar archivar-largo wayback ver
+.PHONY: diario directo probar procesar historico archivar archivar-largo wayback ver
 
 # Fines de semana: trae lo nuevo desde la última nota bajada y regenera todo (~20–60 s)
 diario:
@@ -24,6 +24,11 @@ procesar:
 	$(PY) scripts/mapa.py
 	$(PY) scripts/probar.py
 	@echo "Listo: ataques.csv, ataques_por_ruta.csv, results/validacion.md, results/rutas_atu.md y results/mapa.html"
+
+# Titulares recientes de los canales de cinco medios (~10 s). Guardan de unas horas a 3 días: correrlo entre
+# semana evita perder notas; make diario también los lee.
+directo:
+	$(PY) scripts/recolectar.py --directo
 
 # Pruebas de las reglas y de la página (~10 s, sin red). También corren al final de make procesar
 probar:

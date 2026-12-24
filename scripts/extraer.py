@@ -110,6 +110,8 @@ def hay_lesion(t):
         previos = re.findall(rf"\b(?:{_VEH}|{_PER})\b", t[:m.start()])
         return " " if previos and re.fullmatch(_VEH, previos[-1]) else m.group(0)
     # "balean a chofer" (activa) es un herido, igual que "chofer baleado"
+    if re.search(r"\blo (?:balean|balearon)\b", t):  # "¡Lo balearon…!": es una persona
+        return True
     if re.search(rf"\bbalea\w* a (?:un |una |otro |joven )?{_PER}\b", t) and not re.search(r"\bileso|salv\w+ de morir", t):
         return True
     return bool(LESION.search(re.sub(r"\bbalead[oa]s?\b", quitar, t)))

@@ -79,9 +79,13 @@
 - [ ] `.github/workflows/pages.yml`: GitHub avisa que las acciones usan Node.js 20, ya retirado. Hoy funcionan; subir sus versiones cuando salgan las nuevas.
 
 ## Tras la sesión 14 (2026-12-24, D-26, P-19)
-- [ ] Fuentes nuevas (elige el autor): RSS directos de medios en `make diario`; conseguir el mapa de Latina y compararlo caso por caso; solicitud de acceso a la información al Ministerio Público por la lista de los 214 casos (fecha, distrito, empresa, sin nombres).
+- [ ] Fuentes nuevas (elige el autor): conseguir el mapa de Latina y compararlo caso por caso; solicitud de acceso a la información al Ministerio Público por la lista de los 214 casos (fecha, distrito, empresa, sin nombres).
 - [ ] SJM, 14-dic-2026: ¿San Judas Tadeo (Exitosa) o Simón Bolívar (la policía, según dos notas)? Queda San Judas Tadeo.
 - [ ] Callao, 17-jun-2026: cúster quemada "de la empresa HR", según una sola nota (Infobae). Queda sin empresa.
 - [ ] Identificadores estables por hecho, para poder citarlo o corregirlo.
 - [ ] Archivar primero una nota por cada hecho que aún no tiene enlace real (unos 240): daría textos para contrastar fecha y víctimas.
 - [ ] Revisar a mano una muestra de 40 hechos con víctimas para medir cuántos están bien.
+- [x] RSS directos de cinco medios en `make diario` (2026-12-24, D-27).
+- [ ] ¿Cuentan los disparos a la **vivienda** de un transportista extorsionado (SMP, 24-dic-2026)? Hoy quedan fuera: D-22 solo incluye locales de la empresa.
+- [ ] ¿Correr `make directo` solo, una o dos veces al día? Sin eso, Andina, Infobae y Trome casi no aportan.
+- [ ] Reintentar el texto de las notas de La República: el 24-dic ya se pudo leer.

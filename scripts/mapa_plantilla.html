@@ -232,7 +232,7 @@ footer { padding: 36px 0 48px; }
       <p>Como referencia, entre agosto de 2024 y mayo de 2026 el Ministerio Público contó 214 ataques con muertos o heridos, o 164 sin mototaxis ni taxis.
         En ese periodo aquí hay __COMPARABLES__. Las cantidades se parecen, pero no se han comparado caso por caso.</p></div></details>
     <details><summary>¿Cómo se juntan las noticias?</summary><div>
-      <p>Un programa revisa los titulares de Google Noticias, sin inteligencia artificial, y agrupa las notas que hablan del mismo hecho. Después se corrigen a mano los
+      <p>Un programa revisa los titulares de Google Noticias y los canales de cinco medios, sin inteligencia artificial, y agrupa las notas que hablan del mismo hecho. Después se corrigen a mano los
         errores que se encuentran. La fecha suele ser la de la primera noticia, que puede ser un día después del ataque.</p>
       <p>Si varios medios publicaron el hecho, lo decimos. Eso no lo confirma del todo, porque pueden repetir la misma fuente. «Copia» abre la nota guardada en Internet Archive, por si el medio la borra.</p></div></details>
     <details><summary>¿Cómo se sabe la línea?</summary><div>
@@ -259,13 +259,13 @@ const chico = matchMedia("(max-width: 800px)"), tactil = matchMedia("(pointer: c
 
 // ---------- meses ----------
 const A = D.ataques, meses = [];
-{ let [y, m] = A[0].f.slice(0, 7).split("-").map(Number); const fin = D.meta.hasta.slice(0, 7);
+{ let [y, m] = A[0].f.slice(0, 7).split("-").map(Number); const fin = D.meta.canales.slice(0, 7);
   while (true) { const k = `${y}-${String(m).padStart(2, "0")}`; meses.push(k); if (k >= fin) break; m === 12 ? (y++, m = 1) : m++; } }
 A.forEach(a => a.mi = meses.indexOf(a.f.slice(0, 7)));
 const nomMes = i => { const [y, m] = meses[i].split("-"); return `${LARGOS[m - 1]} de ${y}`; };
-const ultimo = meses.length - 1, diaHasta = +D.meta.hasta.slice(8, 10);
+const ultimo = meses.length - 1, iHasta = meses.indexOf(D.meta.hasta.slice(0, 7)), diaHasta = +D.meta.hasta.slice(8, 10);
 const finDeMes = new Date(+D.meta.hasta.slice(0, 4), +D.meta.hasta.slice(5, 7), 0).getDate();
-const ultCompleto = diaHasta < finDeMes ? ultimo - 1 : ultimo;  // el mes en curso no entra en las comparaciones
+const ultCompleto = diaHasta < finDeMes ? iHasta - 1 : iHasta;  // el mes en curso no entra en las comparaciones
 const anioB = +meses[ultCompleto].slice(0, 4), anioA = anioB - 1, mesTope = +meses[ultCompleto].slice(5, 7);
 const enComparacion = (a, y) => +a.f.slice(0, 4) === y && +a.f.slice(5, 7) <= mesTope;
 const rango = mesTope === 1 ? "enero" : `enero a ${LARGOS[mesTope - 1]}`;
@@ -426,7 +426,7 @@ function histograma() {
   let s = "";
   tot.forEach((l, i) => {
     const n = l.length, m = l.filter(a => a.m).length, hn = y(n), hm = y(m), dentro = i >= desde && i <= hasta, x = i * bw + gap / 2, w = bw - gap;
-    const t = `${nomMes(i)}: ${ataques(n)}, ${m} con muerte${i > ultCompleto ? ` (hasta el día ${diaHasta})` : ""}`;
+    const t = `${nomMes(i)}: ${ataques(n)}, ${m} con muerte${i > ultCompleto ? " (mes sin terminar)" : ""}`;
     s += `<g data-mes="${i}" tabindex="0" role="button" aria-label="${t}" opacity="${dentro ? 1 : .35}"><title>${t}</title><rect class="toque" x="${i * bw}" y="0" width="${bw}" height="${piso}" fill="transparent"/>` +
       (n > m ? `<rect x="${x}" y="${piso - hn}" width="${w}" height="${Math.max(0, hn - hm - (m ? 2 : 0))}" rx="2" fill="${css("--sin")}"/>` : "") +
       (m ? `<rect x="${x}" y="${piso - hm}" width="${w}" height="${hm}" rx="2" fill="${css("--muerte")}"/>` : "") +
@@ -436,7 +436,7 @@ function histograma() {
   ANIOS.forEach(a => { const i = meses.findIndex(m => m.startsWith(a)); s += `<text x="${i * bw + 1}" y="${H - 6}" font-size="13" fill="${css("--t3")}">${a}</text>`; });
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = s;
   $("nota-hist").innerHTML = desde === hasta ? `Abajo se ve solo ${nomMes(desde)}: ${ataques(enPeriodo.length)}. <button class="liga" data-todo>Ver todos los meses</button>`
-    : `${ultCompleto < ultimo ? `${LARGOS[+meses[ultimo].slice(5) - 1][0].toUpperCase() + LARGOS[+meses[ultimo].slice(5) - 1].slice(1)} va hasta el día ${diaHasta}. ` : ""}Toca un mes para ver solo sus ataques.`;
+    : `${ultCompleto < ultimo ? `${LARGOS[+meses[ultimo].slice(5) - 1][0].toUpperCase() + LARGOS[+meses[ultimo].slice(5) - 1].slice(1)} aún no termina. ` : ""}Toca un mes para ver solo sus ataques.`;
 }
 
 // ---------- ¿dónde? ----------
@@ -575,9 +575,9 @@ function actualizar() {
   document.querySelectorAll("#periodos button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.d === desde && +b.dataset.h === hasta));
   document.querySelectorAll("#vistas button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === vista));
 }
-const corte30 = new Date(Date.parse(D.meta.hasta) - 29 * 864e5).toISOString().slice(0, 10);
+const corte30 = new Date(Date.parse(D.meta.canales) - 29 * 864e5).toISOString().slice(0, 10);
 $("n-ataques").textContent = A.length; $("n-muertes").textContent = A.filter(a => a.m).length; $("n-mes").textContent = A.filter(a => a.f >= corte30).length;
-$("al-dia").textContent = `Noticias revisadas hasta el ${fecha(D.meta.hasta)}. Pueden faltar casos.`;
+$("al-dia").textContent = `Noticias revisadas hasta el ${fecha(D.meta.hasta)}${D.meta.canales > D.meta.hasta ? ` (en algunos medios, hasta el ${fecha(D.meta.canales)})` : ""}. Pueden faltar casos.`;
 $("pie").textContent = `Página generada el ${fecha(D.meta.generado)}. Fuentes: noticias publicadas, Autoridad de Transporte Urbano (rutas) y OpenStreetMap (mapa).`;
 aumento(); calcular();
 $("ejemplos").innerHTML = "<span>Por ejemplo:</span>" + Object.entries(porDistrito).sort((a, b) => b[1].length - a[1].length).slice(0, 4).map(([k, l]) => boton("d", k, l[0].d)).join("");

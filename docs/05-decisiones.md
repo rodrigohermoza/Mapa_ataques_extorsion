@@ -329,3 +329,12 @@ Siete agentes Sonnet de solo lectura revisaron el código, las rutas, las ubicac
 - **Empresas:** se presentan como las atacadas, y se avisa que las más grandes aparecen más.
 - **Se quitó de la página** (sigue en los CSV): el selector de reparto 1/n, posibles o seguros (D-10; el color de las rutas sigue usando 1/n), los decimales, las rutas sin ataques, el avance ▶ (D-15), las listas "desde/hasta" (ahora se toca un mes) y la casilla para excluir locales (D-22; ahora es un filtro de la lista).
 - Referencias: Gun Violence Archive (cifras y fecha de corte), Mass Shooting Tracker (definir qué cuenta), Our World in Data (titulares que responden), CrimeMapping (buscar primero), Nielsen Norman Group (lista antes que mapa en el celular; máximo dos niveles).
+
+## D-27 — Canales directos de cinco medios
+**Fecha:** 2026-12-24 · **Estado:** aprobado por el autor
+
+- Andina, Infobae Perú, La República (Sociedad), Trome (RSS) y Exitosa (sitemap de noticias). Lista en `canales` de `params.json`. Los cinco lo permiten en su `robots.txt`.
+- **Ventaja:** traen el enlace real; el texto se archiva sin pasar por Google, que corta tras pocas notas. `archivar.py` las procesa primero.
+- **Límite:** solo guardan lo reciente (el 24-dic: Andina 3 h, Infobae 7 h, Trome 1 día, La República 2 y Exitosa 3). Con `make diario` solo los fines de semana se pierde casi toda la semana: **`make directo` entre semana** lo evita. Google sigue siendo la fuente completa.
+- Solo se guardan los titulares que nombran transporte y ataque. La misma nota (medio y titular) no entra dos veces.
+- **No cuentan para "la última nota bajada"**: si contaran, `--diario` se saltaría en Google los días ya vistos en estos canales. La página lo dice aparte ("en algunos medios, hasta el…").

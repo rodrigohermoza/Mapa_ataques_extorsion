@@ -116,13 +116,16 @@ def main():
             nombres.setdefault(a["k"], a["d"])
     for f in distritos["features"]:
         f["properties"]["distrito"] = nombres.get(f["properties"]["clave"], f["properties"]["distrito"])
+    # Los canales directos no cuentan: solo cubren cinco medios y las últimas horas (D-27).
     # "va hasta el N" y los meses completos dependen de la última nota bajada, no del día en que se genera
     with (RAIZ / "data" / "raw" / "noticias.jsonl").open(encoding="utf-8") as f:
-        hasta = max(json.loads(l)["fecha"] for l in f)
+        notas = [(n["fecha"], n["consulta"].startswith("directo")) for n in map(json.loads, f)]
+    hasta = max(fecha for fecha, directa in notas if not directa)
+    canales = max(fecha for fecha, _ in notas)  # hasta dónde llegan los canales directos
     # los que se pueden poner al lado del boletín del Ministerio Público (validar.py), sin interprovinciales
     comparables = sum(a["con_victimas"] == "True" and a["ambito"] == "urbano" and "2024-08" <= a["fecha"][:7] <= "2026-05"
                       for a in hechos.values())
-    meta = dict(generado=datetime.date.today().isoformat(), hasta=hasta)
+    meta = dict(generado=datetime.date.today().isoformat(), hasta=hasta, canales=canales)
     datos = json.dumps({"rutas": rutas, "ataques": ataques, "distritos": distritos, "meta": meta},
                        ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     SALIDA.write_text(PLANTILLA.read_text(encoding="utf-8").replace("__COMPARABLES__", str(comparables))

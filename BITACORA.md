@@ -304,3 +304,11 @@
 - **Fuentes:** ver E en `docs/04-datos-fuentes.md`. No hay una base abierta, oficial y por hecho.
 - Sin consultas a Nominatim. Nada instalado. Una herramienta de lectura guardó sola un PDF de 1.8 MB en la carpeta temporal de la sesión; no se abrió ni entró al proyecto. Agentes: 4 (`docs/08-agentes.md`).
 - **Para retomar:** Wayback parte 8 (el autor pidió no lanzarla todavía); decidir las fuentes nuevas; dudas de `docs/07-pendientes.md`.
+
+## 2026-12-24 · Sesión 14b: canales directos de cinco medios (D-27)
+- El autor aprobó publicar la página nueva (commit `1fcff78`; la página en línea quedó idéntica a la local) y agregar los RSS de Andina, Infobae, La República, Trome y Exitosa a `make diario`.
+- `recolectar.py` los lee antes que Google (`--directo` o `make directo`, ~10 s). Primera corrida: 4 notas nuevas (5 621), las 4 con enlace real y texto (342 archivos de texto en disco).
+- **Un ataque nuevo:** Carabayllo, 23-dic, chofer de Cruz del Centro herido. Descartados el conductor de un auto particular (Comas, 23-dic) y los disparos a la vivienda de una familia transportista (SMP, 24-dic; por confirmar).
+- La nota de La República dio su texto completo: antes salía "sin cuerpo". Conviene reintentar las antiguas (`make archivar`).
+- "¡Lo balearon…!" ahora cuenta como herido.
+- **Resultado:** **374 hechos** (359 urbanos), 133 con muerte. No se corrió `make diario`: Google sigue revisado hasta el 22-dic.

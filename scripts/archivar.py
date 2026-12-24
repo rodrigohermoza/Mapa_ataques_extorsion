@@ -181,11 +181,18 @@ def guardar_estado(hechos):
     tmp.replace(ESTADO)
 
 
+def de_google(n):
+    return urllib.parse.urlparse(n["url"]).hostname == "news.google.com"
+
+
 def archivar_texto(n, hechos):
     nid = hashlib.sha1(n["guid"].encode()).hexdigest()[:12]
     e = hechos.get(n["guid"]) or {"guid": n["guid"], "id": nid, "medio": n["medio"], "fecha": n["fecha"],
                                   "url_real": "", "texto": "", "chars": 0, "wayback": "", "wayback_estado": ""}
     e["archivado"] = dt.date.today().isoformat()
+    if not e["url_real"] and not de_google(n):  # canal directo del medio: el enlace ya es el real (D-27)
+        e["url_real"] = n["url"]
+        time.sleep(PAUSA)
     if not e["url_real"]:
         e["url_real"] = enlace_real(n["url"]) or ""
         time.sleep(PAUSA_GOOGLE / 2)
@@ -239,6 +246,8 @@ def main():
         with (RAIZ / "data" / "processed" / "ataques.csv").open(encoding="utf-8") as f:
             de_ataques = {u for r in csv.DictReader(f) for u in r["urls"].split()}
         pendientes.sort(key=lambda n: n["url"] not in de_ataques)  # estable: mantiene el orden por fecha
+    if not a.wayback:
+        pendientes.sort(key=de_google)  # las directas no dependen de Google: van antes de que corte (429)
     if a.limite:
         pendientes = pendientes[:a.limite]
     TEXTOS.mkdir(parents=True, exist_ok=True)
