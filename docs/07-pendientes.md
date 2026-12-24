@@ -32,9 +32,9 @@
 - [x] Óvalo Cocharcas 19-nov: SJM y VES eran el mismo hecho (2026-12-07, D-18).
 - [x] Proponer rutas a los ataques sin código (2026-12-05, D-13): `proponer_rutas.py`. De 161, 10 tienen propuesta (3 de confianza alta); 134 no tienen ninguna pista además del distrito. Mejorará conforme se archiven textos.
 - [ ] Opcional: pedir a la ATU la ficha correcta de la ruta 1030 (P-09).
-- [ ] Archivar el texto de todas las notas (`make archivar-largo`, D-09): 338 textos de 5 617 notas al 22-dic-2026; Google frena cada ~200 notas (P-08, P-12). Volver a correr dejando pasar unas horas (~6 h con pausa de 8 s; se puede cortar y retomar).
-- [ ] Copias en Internet Archive (por partes de 100, ~50 min cada una: `python3 -I scripts/archivar.py --wayback --primero-ataques --limite 100 > data/raw/wayback_parteN.log 2>&1` en segundo plano). Parte 7 cerrada el 22-dic-2026: 491 de 586 notas con enlace real tienen copia. Quedan 95 para la parte 8: 50 sin pasar por Wayback y 45 por reintentar, 9 de ellas porque redirigen a otra noticia (P-18). Correrla con la Mac enchufada y la tapa abierta. Los errores 520 de Internet Archive se reintentan solos en la siguiente parte.
-- [ ] Ver si se puede sacar el texto de La República (página armada con JavaScript); por ahora solo Wayback.
+- [ ] Archivar el texto de todas las notas (`make archivar-largo`, D-09): 342 textos de 5 621 notas al 24-dic-2026; Google frena cada ~200 notas (P-08, P-12). Volver a correr dejando pasar unas horas (~6 h con pausa de 8 s; se puede cortar y retomar).
+- [ ] Copias en Internet Archive (por partes de 100, ~50 min cada una: `python3 -I scripts/archivar.py --wayback --primero-ataques --limite 100 > data/raw/wayback_parteN.log 2>&1` en segundo plano). Parte 7 cerrada el 22-dic-2026: 491 de 590 notas con enlace real tienen copia. Quedan 99 para la parte 8 (el autor pidió no lanzarla todavía): 54 sin pasar por Wayback y 45 por reintentar, 9 de ellas porque redirigen a otra noticia (P-18). Correrla con la Mac enchufada y la tapa abierta. Los errores 520 de Internet Archive se reintentan solos en la siguiente parte.
+- [x] Texto de La República: el 24-dic-2026 ya se pudo leer (ver el final de este archivo).
 - [ ] Opcional: trazados de OSM para las ~53 rutas que existen.
 - [x] Mapa: distritos coloreados, cambio entre años, tendencia de 3 meses y tabla por año (2026-12-05, D-15).
 - [ ] Opcional: ataques por habitante (población por distrito del INEI; pedir aprobación para la descarga).
@@ -65,7 +65,7 @@
 - [x] SMP, 14 y 15-feb-2026: el chofer de El Rápido y el de JC Bus quedan como dos hechos, por decisión del autor (2026-12-18). Podrían ser el mismo, pero ninguna nota lo confirma.
 - [x] Callao, 19-jul-2025, "asesinan a joven conductor en la av. Canta": descartado por decisión del autor (2026-12-18); la nota no dice bus, combi, colectivo ni empresa (criterio de D-21).
 - [x] SJM, 1 y 2-oct-2025, Vipusa: queda como un solo hecho, por decisión del autor (2026-12-18), aunque dos titulares del día 2 dicen "nueva balacera" y "por segunda vez".
-- [ ] Siguen sin distrito 7 hechos: los titulares no lo dicen y no tienen texto archivado que lo aclare.
+- [ ] Siguen sin distrito 6 hechos: los titulares no lo dicen y no tienen texto archivado que lo aclare.
 - [ ] Los lotes llevaban como máximo 5 titulares por hecho (los que guarda `ataques.csv`): un ataque mezclado en un hecho con más notas pudo pasar inadvertido.
 
 ## Tras `make diario` del 18-dic-2026
@@ -88,4 +88,4 @@
 - [x] RSS directos de cinco medios en `make diario` (2026-12-24, D-27).
 - [ ] ¿Cuentan los disparos a la **vivienda** de un transportista extorsionado (SMP, 24-dic-2026)? Hoy quedan fuera: D-22 solo incluye locales de la empresa.
 - [x] `make directo` lo corre el autor a mano (2026-12-24); no se programa.
-- [ ] Reintentar el texto de las notas de La República: el 24-dic ya se pudo leer.
+- [ ] Reintentar el texto de 33 notas de La República (8 ya lo tienen). Ya tienen enlace real, así que no necesitan a Google; pero `--reintentar` las mezcla con las que sí y se detiene con el primer 429: agregar antes una opción que tome solo las que ya tienen enlace.

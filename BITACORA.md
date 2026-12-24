@@ -312,3 +312,5 @@
 - La nota de La República dio su texto completo: antes salía "sin cuerpo". Conviene reintentar las antiguas (`make archivar`).
 - "¡Lo balearon…!" ahora cuenta como herido.
 - **Resultado:** **374 hechos** (359 urbanos), 133 con muerte. No se corrió `make diario`: Google sigue revisado hasta el 22-dic.
+- `make directo` lo corre el autor a mano; no se programa.
+- **Para retomar:** `docs/00-retomar.md`, "Próximos pasos". Wayback parte 8 pendiente (99 notas); el autor pidió no lanzarla todavía.
