@@ -87,5 +87,5 @@
 - [ ] Revisar a mano una muestra de 40 hechos con víctimas para medir cuántos están bien.
 - [x] RSS directos de cinco medios en `make diario` (2026-12-24, D-27).
 - [ ] ¿Cuentan los disparos a la **vivienda** de un transportista extorsionado (SMP, 24-dic-2026)? Hoy quedan fuera: D-22 solo incluye locales de la empresa.
-- [ ] ¿Correr `make directo` solo, una o dos veces al día? Sin eso, Andina, Infobae y Trome casi no aportan.
+- [x] `make directo` lo corre el autor a mano (2026-12-24); no se programa.
 - [ ] Reintentar el texto de las notas de La República: el 24-dic ya se pudo leer.

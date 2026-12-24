@@ -335,6 +335,6 @@ Siete agentes Sonnet de solo lectura revisaron el código, las rutas, las ubicac
 
 - Andina, Infobae Perú, La República (Sociedad), Trome (RSS) y Exitosa (sitemap de noticias). Lista en `canales` de `params.json`. Los cinco lo permiten en su `robots.txt`.
 - **Ventaja:** traen el enlace real; el texto se archiva sin pasar por Google, que corta tras pocas notas. `archivar.py` las procesa primero.
-- **Límite:** solo guardan lo reciente (el 24-dic: Andina 3 h, Infobae 7 h, Trome 1 día, La República 2 y Exitosa 3). Con `make diario` solo los fines de semana se pierde casi toda la semana: **`make directo` entre semana** lo evita. Google sigue siendo la fuente completa.
+- **Límite:** solo guardan lo reciente (el 24-dic: Andina 3 h, Infobae 7 h, Trome 1 día, La República 2 y Exitosa 3). Con `make diario` solo los fines de semana se pierde casi toda la semana: **`make directo` entre semana** lo evita; el autor lo corre a mano, sin programarlo. Google sigue siendo la fuente completa.
 - Solo se guardan los titulares que nombran transporte y ataque. La misma nota (medio y titular) no entra dos veces.
 - **No cuentan para "la última nota bajada"**: si contaran, `--diario` se saltaría en Google los días ya vistos en estos canales. La página lo dice aparte ("en algunos medios, hasta el…").
